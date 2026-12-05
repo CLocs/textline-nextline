@@ -34,6 +34,8 @@ export type AuthEnv = {
 const MAGIC_TTL_MINUTES = 15;
 const SESSION_TTL_DAYS = 30;
 const LINK_COOLDOWN_MS = 60_000;
+/** Unexpired links, including ones already used, count toward this. */
+const MAGIC_LINK_CAP = 5;
 
 function resolveLinkOrigin(
   env: AuthEnv,
@@ -114,6 +116,17 @@ export async function requestMagicLink(
 ): Promise<{ ok: true } | { error: string; status: number }> {
   const email = normalizeEmail(emailRaw);
   if (!email) return { error: "Invalid email", status: 400 };
+
+  const issued = await env.DB
+    .prepare(
+      `SELECT COUNT(*) AS n FROM magic_tokens
+       WHERE email = ? AND expires_at > ?`,
+    )
+    .bind(email, new Date().toISOString())
+    .first<{ n: number }>();
+  if (Number(issued?.n) >= MAGIC_LINK_CAP) {
+    return { error: "Please wait a moment before requesting another link", status: 429 };
+  }
 
   const recent = await env.DB
     .prepare(
@@ -320,6 +333,14 @@ export async function claimAnonymousStars(
     return { claimed: 0 };
   }
 
+  const account = await db
+    .prepare(`SELECT id FROM users WHERE id = ?`)
+    .bind(anonymousPlayerId)
+    .first<{ id: string }>();
+  if (account) {
+    return { error: "This browser identity was already claimed by another account", status: 409 };
+  }
+
   const existing = await db
     .prepare(`SELECT user_id FROM player_claims WHERE anonymous_player_id = ?`)
     .bind(anonymousPlayerId)
@@ -351,7 +372,10 @@ export async function claimAnonymousStars(
   }
 
   await db
-    .prepare(`DELETE FROM stars WHERE player_id = ?`)
+    .prepare(
+      `DELETE FROM stars WHERE player_id = ?
+         AND NOT EXISTS (SELECT 1 FROM users WHERE users.id = stars.player_id)`,
+    )
     .bind(anonymousPlayerId)
     .run();
 
@@ -370,7 +394,13 @@ export async function claimAnonymousStars(
         .bind(quote.title_id, quote.line_index, userId, quote.quoted_at)
         .run();
     }
-    await db.prepare(`DELETE FROM quotes WHERE player_id = ?`).bind(anonymousPlayerId).run();
+    await db
+      .prepare(
+        `DELETE FROM quotes WHERE player_id = ?
+           AND NOT EXISTS (SELECT 1 FROM users WHERE users.id = quotes.player_id)`,
+      )
+      .bind(anonymousPlayerId)
+      .run();
   } catch (error) {
     console.error("quote claim skipped", error);
   }
