@@ -1,8 +1,13 @@
 import { formatBlockText } from "../text.js";
 import { slugify } from "../slug.js";
-import { parseEpisodeMeta } from "../content/libraryGroups.js";
+import { parseEpisodeMeta, stripLangSuffix } from "../content/libraryGroups.js";
+import { parseTitleYear } from "../content/titleMatch.js";
 import type { Line, Title, TitleMeta } from "../../types/content.js";
 import type { TranscriptMakerWork } from "../../types/transcriptMaker.js";
+
+function positiveId(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isInteger(value) && value > 0 ? value : undefined;
+}
 
 export class ImportError extends Error {
   constructor(message: string) {
@@ -34,13 +39,20 @@ export function parseTranscriptMakerWork(raw: unknown): TranscriptMakerWork {
 }
 
 function metaFromWork(work: TranscriptMakerWork): TitleMeta | undefined {
+  const shown = stripLangSuffix(work.title.trim());
   const episode =
-    parseEpisodeMeta(work.title) ?? parseEpisodeMeta(work.sourceFilename);
-  const year = work.film?.year;
-  if (!episode && year === undefined) return undefined;
+    parseEpisodeMeta(work.title) ??
+    parseEpisodeMeta(work.sourceFilename) ??
+    parseEpisodeMeta(shown);
+  const filmYear = work.film?.year;
+  const titleYear = episode ? null : parseTitleYear(shown).year;
+  const year = filmYear ?? (titleYear ?? undefined);
+  const tmdbId = positiveId(work.film?.tmdbId);
+  if (!episode && year === undefined && tmdbId === undefined) return undefined;
   return {
     ...episode,
     ...(year !== undefined ? { year } : {}),
+    ...(tmdbId !== undefined ? { tmdbId } : {}),
   };
 }
 
@@ -59,9 +71,10 @@ export function workToTitle(work: TranscriptMakerWork, importedAt = new Date()):
     throw new ImportError("Transcript needs at least 2 non-empty lines to play.");
   }
 
+  const rawTitle = parsed.title.trim();
   return {
-    id: slugify(parsed.title),
-    title: parsed.title.trim(),
+    id: slugify(rawTitle),
+    title: stripLangSuffix(rawTitle),
     sourceFilename: parsed.sourceFilename,
     importedAt: importedAt.toISOString(),
     lineCount: playable.length,

@@ -10,8 +10,7 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 
 ## Next
 
-1. **Content C3 hygiene** — strip leftover `.en` from Simpsons S4 titles/ids without breaking star `titleId`s; persist `year` / `tmdbId`. Details: [CONTENT.md](CONTENT.md#c3--import--movie-catalog-hygiene-this-repo-).
-2. **Security L1** — session TTL / logout, Bearer on runs/shares/me, Google JWT checks, magic-link rate limit, claim-anonymous cannot steal stars. Do this before inviting a much larger circle. Ladder: [Open spikes](#open-spikes).
+1. **Security L1** — session TTL / logout, Bearer on runs/shares/me, Google JWT checks, magic-link rate limit, claim-anonymous cannot steal stars. Do this before inviting a much larger circle. Ladder: [Open spikes](#open-spikes).
 
 ## Status
 
@@ -29,12 +28,13 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 | Send streaks from Curate | Shipped |
 | **2.12 Home widget** | Not started. PWA icon and the daily streak already exist. The tile needs a native shell |
 | **Keep it going** | **Now** |
-| C3 hygiene; security L1 | Next |
+| C3 hygiene | Shipped. Display titles lost `.en`; ids stayed. `year` / `tmdbId` copy from the export |
+| Security L1 | Next |
 | **Rights — one site, no shrink** | **Now.** No ads, no launch campaign. PD pilot on the live catalog. Split only before ads or a campaign. [Rights](#rights) |
 | Rooms, popular-line room, Steam, YouTube titles, GIF billing | Open / later |
 | C0 – C1.5 Letterboxd queue, batch convert, `.sub` | Shipped — [CONTENT.md](CONTENT.md) |
 | C2 SRT acquisition | Inbox drop works; OpenSubtitles optional |
-| C3 Import hygiene | Next content polish |
+| C3 Import hygiene | Shipped — [CONTENT.md](CONTENT.md) |
 | C4 Ongoing Letterboxd delta | Whenever you re-export |
 
 Pilot: only `dascolin@gmail.com` and nalongi can star or love lines. Everyone else can still play.
