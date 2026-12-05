@@ -18,6 +18,16 @@ export type PlayCounts = {
   dailiesPlayed: number;
   perfectWeight: number;
   dmsCorrect: number;
+  /** Finished minis with 9 or 10 correct. A retry still counts. A perfect is separate. */
+  sharpPlays: number;
+};
+
+export const EMPTY_PLAY_COUNTS: PlayCounts = {
+  minisPlayed: 0,
+  dailiesPlayed: 0,
+  perfectWeight: 0,
+  dmsCorrect: 0,
+  sharpPlays: 0,
 };
 
 type RunRow = {
@@ -39,6 +49,11 @@ function isNonNegInt(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= 0;
 }
 
+/** A finished mini whose score line is 9 or 10 correct. Shorter games never reach it. */
+export function isSharpMini(line: { length: string; correctCount: number }): boolean {
+  return line.length === "mini" && (line.correctCount === 9 || line.correctCount === 10);
+}
+
 /** Every question right, first try, with no miss and no skip. */
 export function isPerfectLine(line: ScoreLine): boolean {
   return (
@@ -52,7 +67,8 @@ export function isPerfectLine(line: ScoreLine): boolean {
 /**
  * Mini-games are length "mini" only. Full episodes stay out, and so does the weight
  * of a perfect full episode. Daily games are separate rows. A perfect adds its
- * correct answers, so a perfect 10 outweighs a perfect 3.
+ * correct answers, so a perfect 10 outweighs a perfect 3. A sharp mini is 9 or 10
+ * correct, including a second try. That does not add to the perfect weight.
  */
 export function playCounts(input: {
   runs: RunLine[];
@@ -61,9 +77,11 @@ export function playCounts(input: {
 }): PlayCounts {
   let minisPlayed = 0;
   let perfectWeight = 0;
+  let sharpPlays = 0;
   for (const run of input.runs) {
     if (run.length !== "mini") continue;
     minisPlayed += 1;
+    if (isSharpMini(run)) sharpPlays += 1;
     if (isPerfectLine(run)) perfectWeight += run.correctCount;
   }
   for (const daily of input.dailies) {
@@ -74,6 +92,7 @@ export function playCounts(input: {
     dailiesPlayed: input.dailies.length,
     perfectWeight,
     dmsCorrect: input.dmsCorrect,
+    sharpPlays,
   };
 }
 
@@ -133,6 +152,76 @@ export async function recordDailyPlay(
       new Date().toISOString(),
     )
     .run();
+}
+
+type RunRowWithUser = RunRow & { user_id: string };
+type DailyRowWithUser = DailyRow & { user_id: string };
+
+function placeholders(count: number): string {
+  return Array.from({ length: count }, () => "?").join(", ");
+}
+
+/** Same rules as `fetchPlayCounts`, one pass for a friend list. Unknown ids get zeros. */
+export async function fetchPlayCountsForUsers(
+  db: D1Database,
+  userIds: string[],
+): Promise<Map<string, PlayCounts>> {
+  const grouped = new Map<string, { runs: RunLine[]; dailies: ScoreLine[]; dmsCorrect: number }>();
+  for (const userId of userIds) {
+    grouped.set(userId, { runs: [], dailies: [], dmsCorrect: 0 });
+  }
+  if (userIds.length === 0) return new Map();
+
+  const marks = placeholders(userIds.length);
+  const runs = await db
+    .prepare(
+      `SELECT user_id, length, correct_count, wrong_count, skip_count, question_total
+       FROM runs WHERE user_id IN (${marks})`,
+    )
+    .bind(...userIds)
+    .all<RunRowWithUser>();
+  const dailies = await db
+    .prepare(
+      `SELECT user_id, correct_count, wrong_count, skip_count, question_total
+       FROM daily_plays WHERE user_id IN (${marks})`,
+    )
+    .bind(...userIds)
+    .all<DailyRowWithUser>();
+  const dms = await db
+    .prepare(
+      `SELECT recipient_user_id AS user_id, COUNT(*) AS n
+       FROM line_inbox
+       WHERE guessed_right = 1 AND recipient_user_id IN (${marks})
+       GROUP BY recipient_user_id`,
+    )
+    .bind(...userIds)
+    .all<{ user_id: string; n: number }>();
+
+  for (const row of runs.results ?? []) {
+    grouped.get(row.user_id)?.runs.push({
+      length: row.length,
+      correctCount: Number(row.correct_count) || 0,
+      wrongCount: Number(row.wrong_count) || 0,
+      skipCount: Number(row.skip_count) || 0,
+      questionTotal: Number(row.question_total) || 0,
+    });
+  }
+  for (const row of dailies.results ?? []) {
+    grouped.get(row.user_id)?.dailies.push({
+      correctCount: Number(row.correct_count) || 0,
+      wrongCount: Number(row.wrong_count) || 0,
+      skipCount: Number(row.skip_count) || 0,
+      questionTotal: Number(row.question_total) || 0,
+    });
+  }
+  for (const row of dms.results ?? []) {
+    const bucket = grouped.get(row.user_id);
+    if (bucket) bucket.dmsCorrect = Number(row.n) || 0;
+  }
+
+  const counts = new Map<string, PlayCounts>();
+  for (const [userId, bucket] of grouped) counts.set(userId, playCounts(bucket));
+  return counts;
 }
 
 export async function fetchPlayCounts(db: D1Database, userId: string): Promise<PlayCounts> {

@@ -3,7 +3,18 @@ import type { FriendListItem } from "../src/lib/friends/api.js";
 import { bestFriends, friendInitials, HOME_FRIEND_LIMIT } from "../src/lib/friends/faces.js";
 
 function friend(displayName: string, streak: number): FriendListItem {
-  return { userId: displayName.toLowerCase(), displayName, streak, avatarAt: null };
+  return {
+    userId: displayName.toLowerCase(),
+    displayName,
+    streak,
+    avatarAt: null,
+    minisPlayed: 0,
+    dailiesPlayed: 0,
+    perfectWeight: 0,
+    dmsCorrect: 0,
+    sharpPlays: 0,
+    countsKnown: true,
+  };
 }
 
 describe("best friends for home", () => {

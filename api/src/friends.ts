@@ -1,6 +1,7 @@
 import { createShareId, daysFromNow, isExpired, sha256Hex } from "./crypto.js";
 import type { User } from "./auth.js";
 import { currentDailyStreak } from "./dailyStreak.js";
+import { EMPTY_PLAY_COUNTS, fetchPlayCountsForUsers, type PlayCounts } from "./playCounts.js";
 
 export const FRIEND_CAP = 50;
 export const INVITE_TTL_DAYS = 30;
@@ -15,7 +16,7 @@ export type FriendListItem = {
   displayName: string;
   streak: number;
   avatarAt: string | null;
-};
+} & PlayCounts;
 
 export type InvitePreview = {
   displayName: string;
@@ -249,7 +250,7 @@ export async function listFriends(db: D1Database, userId: string): Promise<Frien
       last_completed_on: string | null;
     }>();
 
-  return (result.results ?? []).map((row) => ({
+  const friends = (result.results ?? []).map((row) => ({
     userId: row.user_id,
     displayName: publicName(row.display_name),
     avatarAt: row.avatar_at ?? null,
@@ -257,6 +258,14 @@ export async function listFriends(db: D1Database, userId: string): Promise<Frien
       streak: typeof row.streak === "number" ? row.streak : 0,
       lastCompletedOn: row.last_completed_on ?? null,
     }),
+  }));
+  const counts = await fetchPlayCountsForUsers(
+    db,
+    friends.map((friend) => friend.userId),
+  );
+  return friends.map((friend) => ({
+    ...friend,
+    ...(counts.get(friend.userId) ?? EMPTY_PLAY_COUNTS),
   }));
 }
 

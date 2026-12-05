@@ -33,7 +33,18 @@ export type FriendListItem = {
   displayName: string;
   streak: number;
   avatarAt: string | null;
+  minisPlayed: number;
+  dailiesPlayed: number;
+  perfectWeight: number;
+  dmsCorrect: number;
+  sharpPlays: number;
+  /** False when this payload has no badge counts yet. The streak still shows. */
+  countsKnown: boolean;
 };
+
+function countField(value: unknown): number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0 ? value : 0;
+}
 
 export type InvitePreview = {
   displayName: string;
@@ -95,6 +106,18 @@ export async function fetchFriends(): Promise<FriendListItem[] | { error: string
     displayName: friend.displayName,
     streak: typeof friend.streak === "number" && friend.streak > 0 ? friend.streak : 0,
     avatarAt: typeof friend.avatarAt === "string" && friend.avatarAt ? friend.avatarAt : null,
+    minisPlayed: countField(friend.minisPlayed),
+    dailiesPlayed: countField(friend.dailiesPlayed),
+    perfectWeight: countField(friend.perfectWeight),
+    dmsCorrect: countField(friend.dmsCorrect),
+    sharpPlays: countField(friend.sharpPlays),
+    countsKnown: [
+      friend.minisPlayed,
+      friend.dailiesPlayed,
+      friend.perfectWeight,
+      friend.dmsCorrect,
+      friend.sharpPlays,
+    ].every((value) => countField(value) === value),
   }));
 }
 

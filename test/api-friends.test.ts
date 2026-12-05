@@ -4,6 +4,14 @@ import { currentDailyStreak } from "../api/src/dailyStreak.js";
 import { canonicalPair, normalizeInviteToken } from "../api/src/friends.js";
 import { sha256Hex } from "../api/src/crypto.js";
 
+const EMPTY_COUNTS = {
+  minisPlayed: 0,
+  dailiesPlayed: 0,
+  perfectWeight: 0,
+  dmsCorrect: 0,
+  sharpPlays: 0,
+};
+
 const ALICE_ID = "11111111-1111-4111-8111-111111111111";
 const BOB_ID = "22222222-2222-4222-8222-222222222222";
 const ORIGIN = "http://localhost:5173";
@@ -290,7 +298,7 @@ describe("friends API", () => {
     const list = await handleRequest(jsonRequest("/api/friends", { token: "sess-bob" }), envFor(db));
     const data = (await list.json()) as { friends: Array<{ userId: string; displayName: string }> };
     expect(data.friends).toEqual([
-      { userId: ALICE_ID, displayName: "Alice", streak: 0, avatarAt: null },
+      { userId: ALICE_ID, displayName: "Alice", streak: 0, avatarAt: null, ...EMPTY_COUNTS },
     ]);
     expect(JSON.stringify(data)).not.toContain("@example.com");
   });
@@ -311,7 +319,7 @@ describe("friends API", () => {
       friends: Array<{ userId: string; displayName: string; streak: number }>;
     };
     expect(bobList.friends).toEqual([
-      { userId: ALICE_ID, displayName: "Alice", streak: 4, avatarAt: null },
+      { userId: ALICE_ID, displayName: "Alice", streak: 4, avatarAt: null, ...EMPTY_COUNTS },
     ]);
     expect(JSON.stringify(bobList)).not.toContain("lastCompletedOn");
 
@@ -323,7 +331,7 @@ describe("friends API", () => {
       friends: Array<{ userId: string; displayName: string; streak: number }>;
     };
     expect(aliceList.friends).toEqual([
-      { userId: BOB_ID, displayName: "Bob", streak: 0, avatarAt: null },
+      { userId: BOB_ID, displayName: "Bob", streak: 0, avatarAt: null, ...EMPTY_COUNTS },
     ]);
   });
 
