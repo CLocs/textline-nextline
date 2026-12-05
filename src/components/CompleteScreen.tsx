@@ -4,6 +4,7 @@ import { questionTotal, type GameRun } from "../lib/game/session";
 import { fetchSharedRuns, type SharedRun } from "../lib/auth/api";
 import { rateRun, shareCompletedRun, type Thumb } from "../lib/runs/api";
 import { DailyMailPrompt } from "./DailyMailPrompt";
+import { FavoriteQuote } from "./FavoriteQuote";
 
 type Props = {
   title: Title;
@@ -60,6 +61,8 @@ export function CompleteScreen({
   const [shareBusy, setShareBusy] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
 
+  const favoriteLines =
+    run.length === "mini" && run.endReason === "finished" ? (run.questionQueue ?? []) : [];
   const effectiveShareId = createdShareId ?? shareId ?? null;
   const canShareMini =
     run.length === "mini" &&
@@ -148,6 +151,10 @@ export function CompleteScreen({
           <dd>{run.skipCount}</dd>
         </div>
       </dl>
+
+      {favoriteLines.length > 0 ? (
+        <FavoriteQuote title={title} lineIndices={favoriteLines} />
+      ) : null}
 
       {persistedRunId && (
         <>

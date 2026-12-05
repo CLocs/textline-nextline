@@ -109,8 +109,6 @@ Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
 
 **Curator incentives.** Track how many stars a person lays down, then weight by co-stars and/or thumbs on games that used those lines. Do not pay out on raw star count (easy to farm).
 
-**Favorite quote after a mini-game.** After a run, pick a favorite line. Card is frame + textline + next line, with star / love / share / export. No choices.
-
 **Liked titles for daily and Play 3.** A played title (or show, via a played episode) counts as liked. Daily mail starred cards and Play 3 prefer the player’s stars on those titles, then crowd stars on the same titles. Line of the day stays global.
 
 **Public boards.** Home and Profile → Account show your streak, days finished, sharp minis (9 or 10 correct), minis played, perfect weight, and DMs. Friends under the Home banner show the same marks. A public list stays off.

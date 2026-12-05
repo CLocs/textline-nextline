@@ -426,7 +426,9 @@ A show picker stays off. A show still needs an episode.
 - **Perfects** — every question right, no miss, no skip. The weight is the sum of those correct answers, so a perfect 10 outweighs a perfect 3. Perfect minis and perfect dailies both add in. A perfect full episode does not. A sharp 10 with a miss stays out of this weight.
 - **DMs** — a new correct guess sets `line_inbox.guessed_right`. Older solved cards stay solved, not correct.
 
-Marks light up at 3 / 7 / 30 on the streak, 10 / 30 / 100 on days finished, and 1 / 5 / 10 on sharp minis. The number on the mark stays the live count. Liked-title bias and favorite quote after a mini-game stay later — [ROADMAP.md](ROADMAP.md#later).
+Marks light up at 3 / 7 / 30 on the streak, 10 / 30 / 100 on days finished, and 1 / 5 / 10 on sharp minis. The number on the mark stays the live count.
+
+**Favorite quote.** After a finished mini, the complete screen lists that game’s lines. Pick one. The card is the still, the line, and the next line, with star, love, send, and export. Leaving without a pick saves nothing. Liked-title bias stays later — [ROADMAP.md](ROADMAP.md#later).
 
 ---
 
