@@ -470,9 +470,103 @@ button {
 
 .home-top {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.status-banner {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.profile-status {
+  margin-bottom: 0.85rem;
+}
+
+.status-marks {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.45rem;
+}
+
+.status-mark-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-mark {
+  margin: 0;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.status-mark-streak[data-tier="2"] {
+  background: var(--success-fill);
+  border-color: var(--success);
+}
+
+.status-mark-streak[data-tier="3"] {
+  background: var(--accent);
+  border-color: var(--accent-hover);
+}
+
+.status-mark-days[data-tier="1"] {
+  background: color-mix(in srgb, var(--blue) 18%, white);
+  border-color: color-mix(in srgb, var(--blue) 48%, white);
+}
+
+.status-mark-days[data-tier="2"] {
+  background: color-mix(in srgb, var(--blue) 32%, white);
+  border-color: color-mix(in srgb, var(--blue) 70%, var(--ink));
+}
+
+.status-mark-days[data-tier="3"] {
+  background: color-mix(in srgb, var(--blue) 55%, white);
+  border-color: var(--ink);
+}
+
+.status-mark-sharp[data-tier="1"] {
+  background: var(--star-bg);
+  border-color: var(--star-border);
+  color: var(--star-ink);
+}
+
+.status-mark-sharp[data-tier="2"] {
+  background: color-mix(in srgb, var(--wine) 22%, white);
+  border-color: var(--wine);
+  color: var(--star-ink);
+}
+
+.status-mark-sharp[data-tier="3"] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+.status-marks.is-compact .status-mark-list {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.status-marks.is-compact .status-mark {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.45rem;
 }
 
 .streak-badge {
@@ -1208,6 +1302,55 @@ button {
   font-weight: 600;
 }
 
+.favorite-quote {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.favorite-quote h3 {
+  margin: 0 0 0.25rem;
+}
+
+.favorite-quote-picks {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.favorite-quote-pick {
+  width: 100%;
+  text-align: left;
+}
+
+.favorite-quote-pick.is-selected {
+  border-color: var(--success);
+  background: var(--success-fill);
+}
+
+.favorite-quote-card {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.favorite-quote-card .title-card-still {
+  width: 7.5rem;
+  flex-shrink: 0;
+}
+
+.favorite-quote-copy {
+  min-width: 0;
+}
+
+.favorite-quote-next {
+  margin: 0.35rem 0 0;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -1674,12 +1817,31 @@ code {
 }
 
 .friend-faces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+  gap: 0.65rem;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.friend-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+  height: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.friend-status-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.2;
 }
 
 .home-friend-faces {

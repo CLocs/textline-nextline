@@ -113,15 +113,13 @@ Optional: paced OpenSubtitles download through transcript_maker’s existing pro
 
 Player **title requests** (search a light movie index; the request joins a queue you attend by hand) and automatic SRT/video fill are app roadmap items, not this phase. Automation stays a hard later spike — see [ROADMAP.md](ROADMAP.md#later). Light requests already shipped: [SHIPPED.md](SHIPPED.md#title-requests-light).
 
-### C3 — Import + movie catalog hygiene *(this repo)* 🔄
+### C3 — Import + movie catalog hygiene *(this repo)* ✅
 
-Existing `npm run import:all` is enough to publish. Movies and S4/S5 are already playable. Sep 2026 delta (2.6 branch): Back to the Future 1–3, Gone in 60 Seconds, Goodfellas, O Brother, 40 Year Old Virgin, Lebowski. Follow-on:
+Existing `npm run import:all` is enough to publish. Movies and S4/S5 are already playable.
 
-- Persist `year` and `tmdbId` on `TitleMeta` ([`src/types/content.ts`](../src/types/content.ts)) when the export or queue provides them.
-- Stop `.en` leaking into titles/ids (Simpsons S4 imports still have this). Prefer cleaning without rewriting star `titleId`s carelessly.
+- `workToTitle` stores a title with a trailing `.en` removed, and still slugifies the raw title. Simpsons S4 ids stay `…en` so stars and stills keep their key. The library name is `Kamp Krusty`.
+- `year` and `tmdbId` land on `TitleMeta` when the export has `film.year` / `film.tmdbId`. A movie title like `Name (1994)` fills `year` when the export omits it. No TMDB call.
 - Never re-import titles in [`content/stars-protected.json`](../content/stars-protected.json). Seed-push skips those even with `--force`, and skips any title that already has live D1 stars.
-
-**Done when:** converted titles show clean name + year in the library picker, and legacy `.en` tails are gone safely.
 
 ### C4 — Ongoing
 
@@ -146,7 +144,7 @@ Re-drop a fresh Letterboxd export, diff the queue, convert only the delta. Spot-
 2. C1 / C1.5 in transcript_maker — **done** (batch + `.sub`).
 3. C0 Letterboxd queue in this repo — **done**; re-run when you export Letterboxd again.
 4. C2 as needed (manual first; OpenSubtitles when the queue is large).
-5. C3 hygiene (`.en` tails, TMDB ids) — **next content polish**.
+5. C3 hygiene (`.en` tails, TMDB ids) — **done**. Ids were not renamed.
 6. C4 whenever you export Letterboxd again.
 
 App home / “top played” rails and quote stills / Catalog ops are shipped — [SHIPPED.md](SHIPPED.md#phase-25--reputation--profile-after-2a), [SHIPPED.md](SHIPPED.md#phase-26--quote-stills-r2-catalog-ops-after-25).

@@ -1,3 +1,4 @@
+import { daysLabel, dmsLabel, minisLabel, perfectLabel, sharpLabel } from "../stats/badges.js";
 import type { FriendListItem } from "./api.js";
 
 export const HOME_FRIEND_LIMIT = 5;
@@ -10,7 +11,17 @@ export function friendInitials(displayName: string): string {
 }
 
 export function friendFaceLabel(friend: FriendListItem): string {
-  return friend.streak > 0 ? `${friend.displayName}, ${friend.streak}-day streak` : friend.displayName;
+  const streak = friend.streak > 0 ? `${friend.streak}-day streak` : "no streak";
+  if (!friend.countsKnown) return `${friend.displayName}, ${streak}`;
+  return [
+    friend.displayName,
+    streak,
+    daysLabel(friend.dailiesPlayed),
+    sharpLabel(friend.sharpPlays),
+    minisLabel(friend.minisPlayed),
+    perfectLabel(friend.perfectWeight),
+    dmsLabel(friend.dmsCorrect),
+  ].join(", ");
 }
 
 /** Highest current streak first. Ties follow the display name. */

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { fetchAvatarObjectUrl } from "../lib/auth/api";
 import { friendFaceLabel, friendInitials } from "../lib/friends/faces";
 import type { FriendListItem } from "../lib/friends/api";
+import type { PlayCounts } from "../lib/stats/counts";
+import { StatusMarks } from "./StatusMarks";
 
 type Props = {
   friends: FriendListItem[];
@@ -9,10 +11,21 @@ type Props = {
   className?: string;
 };
 
+function countsOf(friend: FriendListItem): PlayCounts | null {
+  if (!friend.countsKnown) return null;
+  return {
+    minisPlayed: friend.minisPlayed,
+    dailiesPlayed: friend.dailiesPlayed,
+    perfectWeight: friend.perfectWeight,
+    dmsCorrect: friend.dmsCorrect,
+    sharpPlays: friend.sharpPlays,
+    sharpKnown: true,
+  };
+}
+
 function FriendFace({ friend }: { friend: FriendListItem }) {
   const [src, setSrc] = useState<string | null>(null);
-  const streak = friend.streak > 0 ? friend.streak : 0;
-  const text = friendFaceLabel({ ...friend, streak });
+  const text = friendFaceLabel(friend);
 
   useEffect(() => {
     if (!friend.avatarAt) {
@@ -36,20 +49,17 @@ function FriendFace({ friend }: { friend: FriendListItem }) {
   }, [friend.userId, friend.avatarAt]);
 
   return (
-    <span className="friend-face" aria-label={text} title={text}>
-      {src ? (
-        <img className="friend-face-photo" src={src} alt="" />
-      ) : (
-        <span className="friend-face-initials" aria-hidden="true">
-          {friendInitials(friend.displayName)}
-        </span>
-      )}
-      {streak > 0 ? (
-        <span className="friend-face-badge" aria-hidden="true">
-          {streak}
-        </span>
-      ) : null}
-    </span>
+    <article className="friend-status" aria-label={text}>
+      <span className="friend-face" aria-hidden="true">
+        {src ? (
+          <img className="friend-face-photo" src={src} alt="" />
+        ) : (
+          <span className="friend-face-initials">{friendInitials(friend.displayName)}</span>
+        )}
+      </span>
+      <span className="friend-status-name">{friend.displayName}</span>
+      <StatusMarks streak={friend.streak} counts={countsOf(friend)} compact />
+    </article>
   );
 }
 

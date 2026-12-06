@@ -13,6 +13,8 @@ export type TitleMeta = {
   season?: number;
   episode?: number;
   year?: number;
+  /** Present when the transcript export named a TMDB movie. */
+  tmdbId?: number;
 };
 
 /** Normalized transcript stored in the content library. */

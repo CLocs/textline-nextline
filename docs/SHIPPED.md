@@ -418,14 +418,17 @@ A later pass should prefer stars from movies the player likes — [ROADMAP.md](R
 
 A show picker stays off. A show still needs an episode.
 
-**Counts.** Computed for the signed-in player at `GET /api/stats/counts`. Not shown in the app yet.
+**Counts.** Computed for the signed-in player at `GET /api/stats/counts`, and for each friend on `GET /api/friends`. Shown on the Home banner, under it for friends, and on Profile → Account. The daily email still leads with the streak only.
 
 - **Mini-games played** — finished runs of length mini. Full episodes are left out. Play 3 and the Home quote are not runs, so they are not counted.
 - **Daily games played** — one row per finished day in `daily_plays`, from the day this shipped. The streak does not remember older days. Playing the same day again does not add another game or replace the score.
-- **Perfects** — every question right, no miss, no skip. The weight is the sum of those correct answers, so a perfect 10 outweighs a perfect 3. Perfect minis and perfect dailies both add in. A perfect full episode does not.
+- **Sharp minis** — a finished mini with 9 or 10 correct. A second try still counts. A shorter game never reaches 9.
+- **Perfects** — every question right, no miss, no skip. The weight is the sum of those correct answers, so a perfect 10 outweighs a perfect 3. Perfect minis and perfect dailies both add in. A perfect full episode does not. A sharp 10 with a miss stays out of this weight.
 - **DMs** — a new correct guess sets `line_inbox.guessed_right`. Older solved cards stay solved, not correct.
 
-Badges, liked-title bias, and favorite quote after a mini-game stay later — [ROADMAP.md](ROADMAP.md#later).
+Marks light up at 3 / 7 / 30 on the streak, 10 / 30 / 100 on days finished, and 1 / 5 / 10 on sharp minis. The number on the mark stays the live count.
+
+**Favorite quote.** After a finished mini, the complete screen lists that game’s lines. Pick one. The card is the still, the line, and the next line, with star, love, send, and export. Leaving without a pick saves nothing. Liked-title bias stays later — [ROADMAP.md](ROADMAP.md#next).
 
 ---
 

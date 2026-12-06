@@ -36,6 +36,49 @@ describe("workToTitle", () => {
     expect(title.meta?.year).toBe(1990);
   });
 
+  it("drops a trailing .en from the name and keeps it in the id", () => {
+    const title = workToTitle({
+      title: "The Simpsons - 4x01 - Kamp Krusty.en",
+      sourceFilename: "The Simpsons - 4x01 - Kamp Krusty.en.srt",
+      film: { tmdbId: 456, title: "The Simpsons", year: 1992 },
+      transcript: {
+        generatedAt: 0,
+        options: {},
+        blocks: [
+          { startMs: 0, endMs: 1000, cueIndices: [1], text: "One.", kind: "dialogue" },
+          { startMs: 1000, endMs: 2000, cueIndices: [2], text: "Two.", kind: "dialogue" },
+        ],
+      },
+    });
+    expect(title.title).toBe("The Simpsons - 4x01 - Kamp Krusty");
+    expect(title.id).toBe("the-simpsons---4x01---kamp-krustyen");
+    expect(title.meta).toEqual({
+      show: "The Simpsons",
+      season: 4,
+      episode: 1,
+      year: 1992,
+      tmdbId: 456,
+    });
+  });
+
+  it("fills a movie year from the title when the export omits one", () => {
+    const title = workToTitle({
+      title: "The Great Escape (1963)",
+      sourceFilename: "The.Great.Escape.1963.srt",
+      transcript: {
+        generatedAt: 0,
+        options: {},
+        blocks: [
+          { startMs: 0, endMs: 1000, cueIndices: [1], text: "One.", kind: "dialogue" },
+          { startMs: 1000, endMs: 2000, cueIndices: [2], text: "Two.", kind: "dialogue" },
+        ],
+      },
+    });
+    expect(title.id).toBe("the-great-escape-1963");
+    expect(title.meta?.year).toBe(1963);
+    expect(title.meta?.tmdbId).toBeUndefined();
+  });
+
   it("parses show/season/episode from title", () => {
     const title = workToTitle({
       title: "The Simpsons - 5x01 - Homer's Barbershop Quartet",

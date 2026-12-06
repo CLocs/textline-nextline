@@ -10,8 +10,7 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 
 ## Next
 
-1. **Content C3 hygiene** — strip leftover `.en` from Simpsons S4 titles/ids without breaking star `titleId`s; persist `year` / `tmdbId`. Details: [CONTENT.md](CONTENT.md#c3--import--movie-catalog-hygiene-this-repo-).
-2. **Security L1** — session TTL / logout, Bearer on runs/shares/me, Google JWT checks, magic-link rate limit, claim-anonymous cannot steal stars. Do this before inviting a much larger circle. Ladder: [Open spikes](#open-spikes).
+1. **Liked titles for daily and Play 3.** A played title (or show, via a played episode) counts as liked. Daily mail starred cards and Play 3 prefer the player’s stars on those titles, then crowd stars on the same titles. Line of the day stays global.
 
 ## Status
 
@@ -29,12 +28,13 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 | Send streaks from Curate | Shipped |
 | **2.12 Home widget** | Not started. PWA icon and the daily streak already exist. The tile needs a native shell |
 | **Keep it going** | **Now** |
-| C3 hygiene; security L1 | Next |
+| C3 hygiene | Shipped. Display titles lost `.en`; ids stayed. `year` / `tmdbId` copy from the export |
+| Security L1 | Shipped. Bearer on runs, shares, and me. Magic-link cap counts used links. Claim cannot take an account's stars |
 | **Rights — one site, no shrink** | **Now.** No ads, no launch campaign. PD pilot on the live catalog. Split only before ads or a campaign. [Rights](#rights) |
 | Rooms, popular-line room, Steam, YouTube titles, GIF billing | Open / later |
 | C0 – C1.5 Letterboxd queue, batch convert, `.sub` | Shipped — [CONTENT.md](CONTENT.md) |
 | C2 SRT acquisition | Inbox drop works; OpenSubtitles optional |
-| C3 Import hygiene | Next content polish |
+| C3 Import hygiene | Shipped — [CONTENT.md](CONTENT.md) |
 | C4 Ongoing Letterboxd delta | Whenever you re-export |
 
 Pilot: only `dascolin@gmail.com` and nalongi can star or love lines. Everyone else can still play.
@@ -109,11 +109,7 @@ Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
 
 **Curator incentives.** Track how many stars a person lays down, then weight by co-stars and/or thumbs on games that used those lines. Do not pay out on raw star count (easy to farm).
 
-**Favorite quote after a mini-game.** After a run, pick a favorite line. Card is frame + textline + next line, with star / love / share / export. No choices.
-
-**Liked titles for daily and Play 3.** A played title (or show, via a played episode) counts as liked. Daily mail starred cards and Play 3 prefer the player’s stars on those titles, then crowd stars on the same titles. Line of the day stays global.
-
-**Badges and friends boards.** First badge is the daily-3 streak: Home, Profile → Account, and the top of the daily email. Friends already see that number on your face. Still later, friends only, no public list: mini-games played, weighted perfects, and DMs answered correctly. Those counts exist at `GET /api/stats/counts` and are not shown yet.
+**Public boards.** Home and Profile → Account show your streak, days finished, sharp minis (9 or 10 correct), minis played, perfect weight, and DMs. Friends under the Home banner show the same marks. A public list stays off.
 
 **Quote parallels Medium.** Situation blurb + moderated URL; bidirectional links; up/down votes; Home Parallels rail; short pack chat; diff view of a rewrite. Light packs already shipped.
 
@@ -169,7 +165,7 @@ Users care; a single “do security” project will bog us down. Auth today is m
 | Level | What | When |
 |-------|------|------|
 | **L0 — Hygiene** | Secrets in Wrangler/CI; CORS; OAuth origins | ✅ Sep 2026 — [SHIPPED.md](SHIPPED.md#l0-hygiene-checklist-pass-sep-2026) |
-| **L1 — Auth & session** | TTL / logout; Bearer; Google JWT; magic-link rate limit; claim-anonymous | After 2a.2; before a large friend circle |
+| **L1 — Auth & session** | TTL / logout; Bearer on runs, shares, and me; Google JWT; magic-link cap; claim cannot take an account's stars | ✅ |
 | **L2 — Abuse & data bounds** | Soft rate limits; never return other users’ emails; D1 migration checklist | When share links go beyond a small circle |
 | **L3 — Dependencies** | `npm audit`; pin `jose` / wrangler; Dependabot or periodic bump | Cheap; parallel with L1 |
 | **L4 — Cursor Security Review** | Agent on auth/API PR diffs | Habit on sensitive PRs |

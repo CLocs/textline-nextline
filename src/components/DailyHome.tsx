@@ -9,6 +9,8 @@ import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } f
 import { coverStillLineIndex } from "../lib/content/stillsCover";
 import { fetchFriends, type FriendListItem } from "../lib/friends/api";
 import { bestFriends } from "../lib/friends/faces";
+import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
+import { StatusMarks } from "./StatusMarks";
 import { FriendFaces } from "./FriendFaces";
 import { PosterArt } from "./PosterArt";
 import { QuoteImageExportModal } from "./QuoteImageExportModal";
@@ -102,6 +104,7 @@ function snippet(text: string): string {
 
 export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswerQuote }: Props) {
   const [streak, setStreak] = useState(readLocalStreak);
+  const [counts, setCounts] = useState<PlayCounts | null>(null);
   const [cards, setCards] = useState<DailyLine[] | null>(null);
   const [standalone, setStandalone] = useState<DailyLine | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
@@ -113,10 +116,6 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
   const [pair, setPair] = useState<CatalogEntry[]>(() => moviesForVisit(movies));
   const doneToday = streak.lastCompletedOn === todayIso();
   const showQuotes = !doneToday || quotesOpen;
-  const badge =
-    streak.streak > 0
-      ? `${streak.streak}-day streak${doneToday ? " · done today" : ""}`
-      : "Start a streak";
 
   useEffect(() => {
     let cancelled = false;
@@ -133,6 +132,9 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
       if (cancelled || "error" in list) return;
       setFaces(bestFriends(list));
     });
+    void fetchPlayCounts().then((next) => {
+      if (!cancelled) setCounts(next);
+    });
     return () => {
       cancelled = true;
     };
@@ -144,9 +146,10 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
         <div className="section-header">
           <h2>Home</h2>
         </div>
-        <p className="streak-badge" aria-label={badge}>
-          {badge}
-        </p>
+        <section className="status-banner" aria-label="Your record">
+          <StatusMarks streak={streak.streak} doneToday={doneToday} counts={counts} />
+        </section>
+        <FriendFaces friends={faces} label="Friends" className="home-friend-faces" />
       </div>
 
       <section className="panel home-section home-daily">
@@ -218,7 +221,6 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
       ) : null}
 
       <section className="panel home-section">
-        <FriendFaces friends={faces} label="Friends" className="home-friend-faces" />
         <VisitQuote onAnswer={onAnswerQuote} />
         <div className="play-now">
           <h3 className="library-group-heading">Play now</h3>

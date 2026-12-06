@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPerfectLine, parseDailyScore, playCounts } from "../api/src/playCounts.js";
+import { isPerfectLine, isSharpMini, parseDailyScore, playCounts } from "../api/src/playCounts.js";
 
 const perfectMini = {
   length: "mini",
@@ -29,6 +29,27 @@ describe("playCounts", () => {
     expect(counts.dailiesPlayed).toBe(2);
     expect(counts.perfectWeight).toBe(10 + 3 + 3);
     expect(counts.dmsCorrect).toBe(4);
+    expect(counts.sharpPlays).toBe(1);
+  });
+
+  it("counts a 9 or a 10, including a 9-question mini, and leaves an 8, a full episode, and a daily out", () => {
+    const counts = playCounts({
+      runs: [
+        { length: "mini", correctCount: 10, wrongCount: 1, skipCount: 0, questionTotal: 10 },
+        { length: "mini", correctCount: 9, wrongCount: 0, skipCount: 1, questionTotal: 10 },
+        { length: "mini", correctCount: 9, wrongCount: 0, skipCount: 0, questionTotal: 9 },
+        { length: "mini", correctCount: 8, wrongCount: 1, skipCount: 0, questionTotal: 10 },
+        { length: "full", correctCount: 10, wrongCount: 0, skipCount: 0, questionTotal: 40 },
+      ],
+      dailies: [{ correctCount: 3, wrongCount: 0, skipCount: 0, questionTotal: 3 }],
+      dmsCorrect: 0,
+    });
+
+    expect(counts.sharpPlays).toBe(3);
+    expect(counts.perfectWeight).toBe(9 + 3);
+    expect(counts.minisPlayed).toBe(4);
+    expect(isSharpMini({ length: "full", correctCount: 10 })).toBe(false);
+    expect(isSharpMini({ length: "mini", correctCount: 8 })).toBe(false);
   });
 
   it("does not treat a cleared line with a miss or skip as perfect", () => {

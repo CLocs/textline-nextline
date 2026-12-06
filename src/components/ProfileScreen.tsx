@@ -19,6 +19,8 @@ import { ChatsList } from "./ChatsList";
 import { useChatsUnreadCount } from "../lib/chats/useChatsUnreadCount";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
 import { todayIso } from "../lib/game/dailyPick";
+import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
+import { StatusMarks } from "./StatusMarks";
 
 type Props = {
   user: AuthUser;
@@ -179,11 +181,15 @@ export function ProfileScreen({
   const [dailyMailSaving, setDailyMailSaving] = useState(false);
   const [dailyMailError, setDailyMailError] = useState<string | null>(null);
   const [streak, setStreak] = useState(readLocalStreak);
+  const [counts, setCounts] = useState<PlayCounts | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     void loadStreak().then((next) => {
       if (!cancelled) setStreak(next);
+    });
+    void fetchPlayCounts().then((next) => {
+      if (!cancelled) setCounts(next);
     });
     return () => {
       cancelled = true;
@@ -324,12 +330,13 @@ export function ProfileScreen({
 
       {tab === "account" && (
         <>
-          {streak.streak > 0 ? (
-            <p className="streak-badge profile-streak">
-              {streak.streak}-day streak
-              {streak.lastCompletedOn === todayIso() ? " · done today" : ""}
-            </p>
-          ) : null}
+          <section className="status-banner profile-status" aria-label="Your record">
+            <StatusMarks
+              streak={streak.streak}
+              doneToday={streak.lastCompletedOn === todayIso()}
+              counts={counts}
+            />
+          </section>
           <ProfileAvatar user={user} onUpdated={onUpdated} />
           <form className="auth-name-form" onSubmit={(event) => void handleSave(event)}>
             <label htmlFor="profile-display-name">Display name</label>

@@ -171,12 +171,23 @@ function createRichMockDb() {
                 const [tokenHash] = args as [string];
                 return (tokens.find((t) => t.token_hash === tokenHash) as T) ?? null;
               }
+              if (sql.includes("COUNT(*)") && sql.includes("FROM magic_tokens")) {
+                const [email, after] = args as [string, string];
+                const n = tokens.filter((token) => token.email === email && token.expires_at > after)
+                  .length;
+                return { n } as T;
+              }
               if (sql.includes("FROM magic_tokens") && sql.includes("email = ?")) {
                 const [email] = args as [string];
                 const matches = tokens
                   .filter((t) => t.email === email && !t.consumed_at)
                   .sort((a, b) => b.expires_at.localeCompare(a.expires_at));
                 return (matches[0] as T) ?? null;
+              }
+              if (sql.includes("FROM users WHERE id")) {
+                const [id] = args as [string];
+                const user = users.find((row) => row.id === id);
+                return (user ? { id: user.id } : null) as T;
               }
               if (sql.includes("FROM users WHERE email")) {
                 const [email] = args as [string];
@@ -370,6 +381,39 @@ describe("auth helpers", () => {
     const again = await claimAnonymousStars(db, "user-1", anon);
     expect(again).toEqual({ claimed: 0 });
   });
+
+  it("counts a used link toward the email cap", async () => {
+    const { db, tokens } = createRichMockDb();
+    const env = { DB: db, APP_ORIGIN: "https://textlinenextline.com" };
+    const later = new Date(Date.now() + 60_000).toISOString();
+    for (let i = 0; i < 5; i += 1) {
+      tokens.push({
+        token_hash: `used-${i}`,
+        email: "sam@example.com",
+        expires_at: later,
+        consumed_at: later,
+      });
+    }
+
+    const requested = await requestMagicLink(env, "sam@example.com");
+    expect(requested).toMatchObject({ status: 429 });
+    expect(tokens).toHaveLength(5);
+  });
+
+  it("does not claim or delete stars that already belong to an account", async () => {
+    const { db, users, stars } = createRichMockDb();
+    users.push({
+      id: "user-1",
+      email: "owner@example.com",
+      display_name: "Owner",
+      created_at: new Date().toISOString(),
+    });
+    await putStar(db, "user-1", { titleId: "ep", lineIndex: 3 });
+
+    const result = await claimAnonymousStars(db, "attacker", "user-1");
+    expect(result).toMatchObject({ status: 409 });
+    expect(stars.some((row) => row.player_id === "user-1" && row.line_index === 3)).toBe(true);
+  });
 });
 
 describe("shares", () => {
@@ -434,6 +478,27 @@ describe("shares", () => {
 });
 
 describe("share HTTP auth gate", () => {
+  it("rejects a player id with no session on me, runs, and shares", async () => {
+    const { db } = createRichMockDb();
+    const env = { DB: db, ALLOWED_ORIGINS: "http://localhost:5173" };
+    const headers = {
+      Origin: "http://localhost:5173",
+      "X-Player-Id": "550e8400-e29b-41d4-a716-446655440000",
+    };
+    const me = await handleRequest(new Request("http://localhost/api/auth/me", { headers }), env);
+    const runs = await handleRequest(
+      new Request("http://localhost/api/runs/mine", { headers }),
+      env,
+    );
+    const share = await handleRequest(
+      new Request("http://localhost/api/shares/abc/queue", { headers }),
+      env,
+    );
+    expect(me.status).toBe(401);
+    expect(runs.status).toBe(401);
+    expect(share.status).toBe(401);
+  });
+
   it("rejects unauthenticated share queue", async () => {
     const { db } = createRichMockDb();
     const response = await handleRequest(
