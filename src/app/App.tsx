@@ -19,6 +19,7 @@ import {
 } from "../lib/auth/api";
 import { submitRun } from "../lib/runs/api";
 import { clearSession, getStoredUser, isLocalDevSession, type AuthUser } from "../lib/auth/session";
+import { pushHomeTile, signedOutTile } from "../lib/shell/homeTile";
 import {
   clearHash,
   consumeLoginReturn,
@@ -272,6 +273,7 @@ export function App() {
       if (me) setUser(me);
       else {
         clearSession();
+        void pushHomeTile(signedOutTile());
         setUser(null);
         setScreen("login");
         setLoginMessage("Sign in to browse episodes and play.");

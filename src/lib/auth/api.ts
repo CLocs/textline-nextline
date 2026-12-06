@@ -5,6 +5,7 @@ import {
   setSession,
   type AuthUser,
 } from "./session.js";
+import { pushHomeTile, signedOutTile } from "../shell/homeTile.js";
 
 function apiBaseUrl(): string | null {
   const url = import.meta.env.VITE_API_URL?.trim();
@@ -234,6 +235,7 @@ export async function updateMyDisplayName(
 export async function logout(): Promise<void> {
   await authFetch("/api/auth/logout", { method: "POST" });
   clearSession();
+  await pushHomeTile(signedOutTile());
 }
 
 export async function claimAnonymousPlayer(): Promise<number> {

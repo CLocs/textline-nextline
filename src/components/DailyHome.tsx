@@ -5,6 +5,8 @@ import { getLine } from "../lib/content/lines";
 import { lineKey, todayIso, type DailyLine } from "../lib/game/dailyPick";
 import { loadTodaysCards, loadTodaysQuote } from "../lib/game/dailyLoad";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
+import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
+import { getSessionToken, isLocalDevSession, isLoggedIn } from "../lib/auth/session";
 import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } from "../lib/game/playNow";
 import { coverStillLineIndex } from "../lib/content/stillsCover";
 import { fetchFriends, type FriendListItem } from "../lib/friends/api";
@@ -139,6 +141,24 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    const global = cards?.find((card) => card.slot === "global");
+    const title = global ? getTitle(global.titleId) : undefined;
+    const prompt = title && global ? getLine(title, global.lineIndex) : undefined;
+    void pushHomeTile(
+      homeTilePayload({
+        loggedIn: isLoggedIn(),
+        localDev: isLocalDevSession(),
+        token: getSessionToken(),
+        apiBase: import.meta.env.VITE_API_URL ?? null,
+        streak: streak.streak,
+        lastCompletedOn: streak.lastCompletedOn,
+        line: prompt?.text ?? "",
+        showTitle: title?.title ?? "",
+      }),
+    );
+  }, [cards, streak]);
 
   return (
     <>

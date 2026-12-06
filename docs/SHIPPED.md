@@ -428,7 +428,7 @@ A show picker stays off. A show still needs an episode.
 
 Marks light up at 3 / 7 / 30 on the streak, 10 / 30 / 100 on days finished, and 1 / 5 / 10 on sharp minis. The number on the mark stays the live count.
 
-**Favorite quote.** After a finished mini, the complete screen lists that game’s lines. Pick one. The card is the still, the line, and the next line, with star, love, send, and export. Leaving without a pick saves nothing. Liked-title bias stays later — [ROADMAP.md](ROADMAP.md#next).
+**Favorite quote.** After a finished mini, the complete screen lists that game’s lines. Pick one. The card is the still, the line, and the next line, with star, love, send, and export. Leaving without a pick saves nothing. Liked titles on the daily stay later — [ROADMAP.md](ROADMAP.md#next). Play 3 stays a random draw.
 
 ---
 

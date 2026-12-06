@@ -10,7 +10,7 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 
 ## Next
 
-1. **Liked titles for daily and Play 3.** A played title (or show, via a played episode) counts as liked. Daily mail starred cards and Play 3 prefer the player’s stars on those titles, then crowd stars on the same titles. Line of the day stays global.
+1. **Liked titles on the daily.** A played title (or show, via a played episode) counts as liked. Daily mail starred cards prefer the player’s stars on those titles, then crowd stars on the same titles. Line of the day stays global. Play 3 stays a random draw, so it keeps offering titles outside that set.
 
 ## Status
 
@@ -26,7 +26,7 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 | 2.10 w2g Watch | Shipped |
 | 2.11 w2g Line notes | Shipped (HeyPocket, speakers, the Sync mic note, and a pointer at another line later) |
 | Send streaks from Curate | Shipped |
-| **2.12 Home widget** | Not started. PWA icon and the daily streak already exist. The tile needs a native shell |
+| **2.12 Home widget** | Android shell in the repo. Debug APK only. The tile is not on a phone yet, and there is no store listing |
 | **Keep it going** | **Now** |
 | C3 hygiene | Shipped. Display titles lost `.en`; ids stayed. `year` / `tmdbId` copy from the export |
 | Security L1 | Shipped. Bearer on runs, shares, and me. Magic-link cap counts used links. Claim cannot take an account's stars |
@@ -73,9 +73,9 @@ A home-screen tile that keeps the daily streak going, in the Duolingo style. Pla
 
 **Already usable.** [PWA-lite](SHIPPED.md#mobile-home-screen-pwa-lite-before-native-apps) pins an icon and opens without browser chrome. The daily streak is on Home, Profile, and friend faces, and the site already has the day’s line. Add to Home Screen cannot draw a tile. The site only feeds the data.
 
-**First slice, when we chip.** An Android tile inside a thin store shell (Capacitor or similar): streak, whether today is done, and the day’s line. iOS is that same tile as a WidgetKit extension beside the web view, in an App Store build. Not this slice: push, offline cache, or replacing the PWA as the way to open the app.
+**First slice.** An Android tile inside a thin Capacitor shell: streak, whether today is done, and the day’s line. The shell loads the live site. iOS is that same tile as a WidgetKit extension beside the web view, in an App Store build. Not this slice: push, offline cache, a Play listing, or replacing the PWA as the way to open the app. Details: [WIDGET.md](WIDGET.md).
 
-**Spikes.** Which shell. A store account and review for a wrapper. The signed-out tile. Whether “till next time” is a countdown or just done / not yet. What the tile shows when the API is unreachable.
+**Spikes.** A store account and review for a wrapper. iOS. Whether “till next time” becomes a countdown. The signed-out tile, done / not yet, and a missed API call are decided for this shell: Sign in, Done today or Not yet, and the last good tile.
 
 ## Later
 
