@@ -38,6 +38,7 @@ type Props = {
   onPlayInstant: () => void;
   onPlayMovie: (entry: CatalogEntry) => void;
   onAnswerQuote: (line: DailyLine) => void;
+  onAllFriends: () => void;
   /** Increment from the header to jump Home → full library browse. */
   browseNonce?: number;
 };
@@ -103,6 +104,7 @@ export function LibraryScreen({
   onPlayInstant,
   onPlayMovie,
   onAnswerQuote,
+  onAllFriends,
   browseNonce = 0,
 }: Props) {
   const [view, setView] = useState<View>({ level: "home" });
@@ -305,6 +307,7 @@ export function LibraryScreen({
         onPlayInstant={onPlayInstant}
         onPlayMovie={onPlayMovie}
         onAnswerQuote={onAnswerQuote}
+        onAllFriends={onAllFriends}
       />
 
       <PwaInstallHelper />

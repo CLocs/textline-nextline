@@ -33,6 +33,7 @@ import {
   type ProfileTab,
 } from "../lib/routing/hash";
 import { LibraryScreen } from "../components/LibraryScreen";
+import { FriendsBoard } from "../components/FriendsBoard";
 import { DailyPlayScreen } from "../components/DailyPlayScreen";
 import { SetupScreen } from "../components/SetupScreen";
 import { PlayScreen } from "../components/PlayScreen";
@@ -54,7 +55,7 @@ import bubblesLogo from "../assets/textline-nextline-logo-bubbles.png";
 import { dismissVisitQuote } from "../lib/game/visitQuote";
 import type { DailyLine } from "../lib/game/dailyPick";
 
-type Screen = "library" | "setup" | "curate" | "play" | "complete" | "login" | "profile" | "ops" | "friend" | "parallel" | "chats" | "chat" | "search" | "daily" | "instant" | "unsub";
+type Screen = "library" | "setup" | "curate" | "play" | "complete" | "login" | "profile" | "ops" | "friend" | "friendsBoard" | "parallel" | "chats" | "chat" | "search" | "daily" | "instant" | "unsub";
 
 function initialScreen(): Screen {
   if (parseHash().kind === "unsub") return "unsub";
@@ -164,7 +165,7 @@ export function App() {
       setHash("ops");
       return;
     }
-    if (returnTo === "chats" || returnTo === "search") {
+    if (returnTo === "chats" || returnTo === "search" || returnTo === "friends") {
       setHash(returnTo);
       return;
     }
@@ -394,6 +395,17 @@ export function App() {
           return;
         }
         setScreen("search");
+        return;
+      }
+      if (route.kind === "friends") {
+        if (!user && !getStoredUser()) {
+          setLoginMessage("Sign in to view friends.");
+          captureLoginReturn("friends");
+          setScreen("login");
+          setHash(`login?return=${encodeURIComponent("friends")}`);
+          return;
+        }
+        setScreen("friendsBoard");
         return;
       }
       if (route.kind === "chat") {
@@ -825,6 +837,8 @@ export function App() {
         />
       )}
 
+      {showApp && screen === "friendsBoard" && <FriendsBoard onBack={handleBackToLibrary} />}
+
       {showApp && screen === "library" && (
         <LibraryScreen
           entries={entries}
@@ -846,6 +860,7 @@ export function App() {
             void handlePlayMovie(entry);
           }}
           onAnswerQuote={handleAnswerQuote}
+          onAllFriends={() => setHash("friends")}
         />
       )}
 

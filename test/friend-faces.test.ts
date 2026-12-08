@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FriendListItem } from "../src/lib/friends/api.js";
-import { bestFriends, friendInitials, HOME_FRIEND_LIMIT, sampleFriends } from "../src/lib/friends/faces.js";
+import { bestFriends, friendInitials, friendsToShow, HOME_FRIEND_LIMIT, sampleFriends } from "../src/lib/friends/faces.js";
 
 function friend(displayName: string, streak: number): FriendListItem {
   return {
@@ -52,5 +52,11 @@ describe("best friends for home", () => {
       "Ada Sample",
       "Bea Sample",
     ]);
+    expect(friendsToShow({ error: "API unavailable" }, true).map((row) => row.userId)).toEqual([
+      "sample-nico",
+      "sample-ada",
+      "sample-bea",
+    ]);
+    expect(friendsToShow([], false)).toEqual([]);
   });
 });

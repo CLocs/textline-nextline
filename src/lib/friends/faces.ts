@@ -75,3 +75,10 @@ export function sampleFriends(): FriendListItem[] {
     },
   ];
 }
+
+/** Every friend, highest streak first. An empty dev list uses the samples. */
+export function friendsToShow(list: FriendListItem[] | { error: string }, dev: boolean): FriendListItem[] {
+  const real = Array.isArray(list) ? list : [];
+  const people = real.length === 0 && dev ? sampleFriends() : real;
+  return bestFriends(people, Math.max(people.length, 1));
+}

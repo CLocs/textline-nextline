@@ -10,7 +10,7 @@ import { getSessionToken, isLocalDevSession, isLoggedIn } from "../lib/auth/sess
 import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } from "../lib/game/playNow";
 import { coverStillLineIndex } from "../lib/content/stillsCover";
 import { fetchFriends, type FriendListItem } from "../lib/friends/api";
-import { bestFriends, sampleFriends } from "../lib/friends/faces";
+import { friendsToShow } from "../lib/friends/faces";
 import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
 import { StatusMarks } from "./StatusMarks";
 import { FriendFaces } from "./FriendFaces";
@@ -24,6 +24,7 @@ type Props = {
   onPlayInstant: () => void;
   onPlayMovie: (entry: CatalogEntry) => void;
   onAnswerQuote: (line: DailyLine) => void;
+  onAllFriends: () => void;
 };
 
 let shownMovies: CatalogEntry[] | null = null;
@@ -104,7 +105,7 @@ function snippet(text: string): string {
   return trimmed.length > 90 ? `${trimmed.slice(0, 87)}…` : trimmed;
 }
 
-export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswerQuote }: Props) {
+export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswerQuote, onAllFriends }: Props) {
   const [streak, setStreak] = useState(readLocalStreak);
   const [counts, setCounts] = useState<PlayCounts | null>(null);
   const [cards, setCards] = useState<DailyLine[] | null>(null);
@@ -132,9 +133,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
     });
     void fetchFriends().then((list) => {
       if (cancelled) return;
-      const real = "error" in list ? [] : list;
-      const samples = real.length === 0 && import.meta.env.DEV;
-      setFaces(bestFriends(samples ? sampleFriends() : real));
+      setFaces(friendsToShow(list, import.meta.env.DEV));
     });
     void fetchPlayCounts().then((next) => {
       if (!cancelled) setCounts(next);
@@ -175,7 +174,9 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
           friends={faces}
           label="Friends"
           className="home-friend-faces"
+          scroll
           note={faces.some((friend) => friend.userId.startsWith("sample-")) ? "Sample friends on this computer" : undefined}
+          onAllFriends={onAllFriends}
         />
       </div>
 
