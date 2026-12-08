@@ -109,7 +109,7 @@ Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
 
 **Curator incentives.** Track how many stars a person lays down, then weight by co-stars and/or thumbs on games that used those lines. Do not pay out on raw star count (easy to farm).
 
-**Public boards.** Home and Profile → Account show your streak, days finished, sharp minis (9 or 10 correct), minis played, perfect weight, and DMs. Friends under the Home banner show the same marks. A public list stays off.
+**Public boards.** Home and Profile → Account show your streak, days finished, mini-As (a mini with 9 or 10 correct), minis played, perfect weight, and DMs. Friends under the Home banner show the same marks on one row. A public list stays off.
 
 **Quote parallels Medium.** Situation blurb + moderated URL; bidirectional links; up/down votes; Home Parallels rail; short pack chat; diff view of a rewrite. Light packs already shipped.
 

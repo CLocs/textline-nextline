@@ -17,7 +17,7 @@ type Props = {
   streak: number;
   doneToday?: boolean;
   counts: PlayCounts | null;
-  /** Friend card: short streak label, stacked under the name. */
+  /** Friend card: short streak label, in one row under the name. */
   compact?: boolean;
 };
 
