@@ -23,10 +23,12 @@ describe("badge marks", () => {
     expect(markTier(10, SHARP_MARKS)).toBe(3);
   });
 
-  it("labels days and sharp counts the same way on your banner and a friend's", () => {
+  it("labels days and mini-As the same way on your banner and a friend's", () => {
     expect(daysLabel(1)).toBe("1 day");
     expect(daysLabel(12)).toBe("12 days");
-    expect(sharpLabel(0)).toBe("0 sharp");
+    expect(sharpLabel(0)).toBe("0 mini-As");
+    expect(sharpLabel(1)).toBe("1 mini-A");
+    expect(sharpLabel(52)).toBe("52 mini-As");
     expect(streakLabel(4, true)).toBe("4-day streak · done today");
     expect(streakLabel(0)).toBe("Start a streak");
   });

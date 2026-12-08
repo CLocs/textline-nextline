@@ -5,10 +5,12 @@ import { getLine } from "../lib/content/lines";
 import { lineKey, todayIso, type DailyLine } from "../lib/game/dailyPick";
 import { loadTodaysCards, loadTodaysQuote } from "../lib/game/dailyLoad";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
+import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
+import { getSessionToken, isLocalDevSession, isLoggedIn } from "../lib/auth/session";
 import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } from "../lib/game/playNow";
 import { coverStillLineIndex } from "../lib/content/stillsCover";
 import { fetchFriends, type FriendListItem } from "../lib/friends/api";
-import { bestFriends } from "../lib/friends/faces";
+import { friendsToShow } from "../lib/friends/faces";
 import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
 import { StatusMarks } from "./StatusMarks";
 import { FriendFaces } from "./FriendFaces";
@@ -22,6 +24,7 @@ type Props = {
   onPlayInstant: () => void;
   onPlayMovie: (entry: CatalogEntry) => void;
   onAnswerQuote: (line: DailyLine) => void;
+  onAllFriends: () => void;
 };
 
 let shownMovies: CatalogEntry[] | null = null;
@@ -102,7 +105,7 @@ function snippet(text: string): string {
   return trimmed.length > 90 ? `${trimmed.slice(0, 87)}…` : trimmed;
 }
 
-export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswerQuote }: Props) {
+export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswerQuote, onAllFriends }: Props) {
   const [streak, setStreak] = useState(readLocalStreak);
   const [counts, setCounts] = useState<PlayCounts | null>(null);
   const [cards, setCards] = useState<DailyLine[] | null>(null);
@@ -129,8 +132,8 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
       if (!cancelled) setStandalone(next);
     });
     void fetchFriends().then((list) => {
-      if (cancelled || "error" in list) return;
-      setFaces(bestFriends(list));
+      if (cancelled) return;
+      setFaces(friendsToShow(list, import.meta.env.DEV));
     });
     void fetchPlayCounts().then((next) => {
       if (!cancelled) setCounts(next);
@@ -139,6 +142,24 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    const global = cards?.find((card) => card.slot === "global");
+    const title = global ? getTitle(global.titleId) : undefined;
+    const prompt = title && global ? getLine(title, global.lineIndex) : undefined;
+    void pushHomeTile(
+      homeTilePayload({
+        loggedIn: isLoggedIn(),
+        localDev: isLocalDevSession(),
+        token: getSessionToken(),
+        apiBase: import.meta.env.VITE_API_URL ?? null,
+        streak: streak.streak,
+        lastCompletedOn: streak.lastCompletedOn,
+        line: prompt?.text ?? "",
+        showTitle: title?.title ?? "",
+      }),
+    );
+  }, [cards, streak]);
 
   return (
     <>
@@ -149,7 +170,14 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
         <section className="status-banner" aria-label="Your record">
           <StatusMarks streak={streak.streak} doneToday={doneToday} counts={counts} />
         </section>
-        <FriendFaces friends={faces} label="Friends" className="home-friend-faces" />
+        <FriendFaces
+          friends={faces}
+          label="Friends"
+          className="home-friend-faces"
+          scroll
+          note={faces.some((friend) => friend.userId.startsWith("sample-")) ? "Sample friends on this computer" : undefined}
+          onAllFriends={onAllFriends}
+        />
       </div>
 
       <section className="panel home-section home-daily">

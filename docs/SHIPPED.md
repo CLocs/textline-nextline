@@ -422,13 +422,13 @@ A show picker stays off. A show still needs an episode.
 
 - **Mini-games played** — finished runs of length mini. Full episodes are left out. Play 3 and the Home quote are not runs, so they are not counted.
 - **Daily games played** — one row per finished day in `daily_plays`, from the day this shipped. The streak does not remember older days. Playing the same day again does not add another game or replace the score.
-- **Sharp minis** — a finished mini with 9 or 10 correct. A second try still counts. A shorter game never reaches 9.
+- **Mini-As** — a finished mini with 9 or 10 correct, an A at 90% or better. A second try still counts. A shorter game never reaches 9.
 - **Perfects** — every question right, no miss, no skip. The weight is the sum of those correct answers, so a perfect 10 outweighs a perfect 3. Perfect minis and perfect dailies both add in. A perfect full episode does not. A sharp 10 with a miss stays out of this weight.
 - **DMs** — a new correct guess sets `line_inbox.guessed_right`. Older solved cards stay solved, not correct.
 
-Marks light up at 3 / 7 / 30 on the streak, 10 / 30 / 100 on days finished, and 1 / 5 / 10 on sharp minis. The number on the mark stays the live count.
+Marks light up at 3 / 7 / 30 on the streak, 10 / 30 / 100 on days finished, and 1 / 5 / 10 on mini-As. The number on the mark stays the live count. Friend cards keep those marks on one row.
 
-**Favorite quote.** After a finished mini, the complete screen lists that game’s lines. Pick one. The card is the still, the line, and the next line, with star, love, send, and export. Leaving without a pick saves nothing. Liked-title bias stays later — [ROADMAP.md](ROADMAP.md#next).
+**Favorite quote.** After a finished mini, the complete screen lists that game’s lines. Pick one. The card is the still, the line, and the next line, with star, love, send, and export. Leaving without a pick saves nothing. Liked titles on the daily stay later — [ROADMAP.md](ROADMAP.md#next). Play 3 stays a random draw.
 
 ---
 

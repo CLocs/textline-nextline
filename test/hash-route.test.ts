@@ -53,6 +53,7 @@ describe("parseHash", () => {
 
   it("parses the search route", () => {
     expect(parseHash("#/search")).toEqual({ kind: "search" });
+    expect(parseHash("#/friends")).toEqual({ kind: "friends" });
   });
 
   it("parses parallel pack routes", () => {
@@ -81,6 +82,7 @@ describe("isSafeLoginReturn", () => {
     expect(isSafeLoginReturn("play/abc123")).toBe(true);
     expect(isSafeLoginReturn("profile/history")).toBe(true);
     expect(isSafeLoginReturn("profile/friends")).toBe(true);
+    expect(isSafeLoginReturn("friends")).toBe(true);
     expect(isSafeLoginReturn("profile/inbox")).toBe(true);
     expect(isSafeLoginReturn("profile/chats")).toBe(true);
     expect(isSafeLoginReturn("chats")).toBe(true);

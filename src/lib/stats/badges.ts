@@ -35,8 +35,9 @@ export function daysLabel(days: number): string {
   return days === 1 ? "1 day" : `${days} days`;
 }
 
+/** A finished mini with 9 or 10 correct. One is a mini-A; the rest are mini-As. */
 export function sharpLabel(count: number): string {
-  return `${count} sharp`;
+  return count === 1 ? "1 mini-A" : `${count} mini-As`;
 }
 
 export function minisLabel(count: number): string {

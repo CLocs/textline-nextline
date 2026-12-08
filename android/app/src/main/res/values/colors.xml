@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#2A3728</color>
+    <color name="colorPrimaryDark">#2A3728</color>
+    <color name="colorAccent">#8BC53E</color>
+    <color name="widget_bg">#F4F6F3</color>
+    <color name="widget_ink">#2A3728</color>
+    <color name="widget_muted">#636661</color>
+    <color name="widget_wine">#912F56</color>
+</resources>

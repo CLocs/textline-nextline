@@ -11,6 +11,7 @@ export type HashRoute =
   | { kind: "chat"; peerUserId: string }
   | { kind: "chatGroup"; groupId: string }
   | { kind: "search" }
+  | { kind: "friends" }
   | { kind: "profile"; tab: ProfileTab }
   | { kind: "ops" }
   | { kind: "daily"; start: number }
@@ -22,7 +23,7 @@ const LOGIN_RETURN_KEY = "textline-nextline-login-return";
 /** Internal hash paths we may resume after magic-link sign-in. */
 export function isSafeLoginReturn(value: string | null | undefined): value is string {
   if (!value) return false;
-  if (value === "ops" || value === "chats" || value === "search") return true;
+  if (value === "ops" || value === "chats" || value === "search" || value === "friends") return true;
   if (
     value === "profile" ||
     value === "profile/history" ||
@@ -75,6 +76,7 @@ export function loginReturnFromRoute(route: HashRoute): string | undefined {
   if (route.kind === "friend") return `friend/${route.token}`;
   if (route.kind === "chats") return "chats";
   if (route.kind === "search") return "search";
+  if (route.kind === "friends") return "friends";
   if (route.kind === "chat") return `chat/${route.peerUserId}`;
   if (route.kind === "chatGroup") return `chat/group/${route.groupId}`;
   if (route.kind === "profile") return profileHash(route.tab === "inbox" ? "chats" : route.tab);
@@ -152,6 +154,10 @@ export function parseHash(hash = typeof window !== "undefined" ? window.location
 
   if (path === "search") {
     return { kind: "search" };
+  }
+
+  if (path === "friends") {
+    return { kind: "friends" };
   }
 
   if (path === "ops") {

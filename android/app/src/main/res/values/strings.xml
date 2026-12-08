@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Textline</string>
+    <string name="title_activity_main">Textline</string>
+    <string name="package_name">com.textlinenextline.app</string>
+    <string name="custom_url_scheme">com.textlinenextline.app</string>
+    <string name="widget_name">Daily streak</string>
+    <string name="widget_description">Streak, whether today is done, and the day’s line.</string>
+</resources>
