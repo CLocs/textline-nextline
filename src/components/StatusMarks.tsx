@@ -19,13 +19,15 @@ type Props = {
   counts: PlayCounts | null;
   /** Friend card: short streak label, in one row under the name. */
   compact?: boolean;
+  /** Friend card closed: streak and mini-As only. */
+  brief?: boolean;
 };
 
 function tierProps(tier: number): { "data-tier"?: number } {
   return tier > 0 ? { "data-tier": tier } : {};
 }
 
-export function StatusMarks({ streak, doneToday = false, counts, compact = false }: Props) {
+export function StatusMarks({ streak, doneToday = false, counts, compact = false, brief = false }: Props) {
   const streakText = compact ? streakCompactLabel(streak) : streakLabel(streak, doneToday);
   return (
     <div className={compact ? "status-marks is-compact" : "status-marks"}>
@@ -37,12 +39,14 @@ export function StatusMarks({ streak, doneToday = false, counts, compact = false
       </p>
       {counts ? (
         <ul className="status-mark-list">
-          <li
-            className="status-mark status-mark-days"
-            {...tierProps(markTier(counts.dailiesPlayed, DAY_MARKS))}
-          >
-            {daysLabel(counts.dailiesPlayed)}
-          </li>
+          {!brief ? (
+            <li
+              className="status-mark status-mark-days"
+              {...tierProps(markTier(counts.dailiesPlayed, DAY_MARKS))}
+            >
+              {daysLabel(counts.dailiesPlayed)}
+            </li>
+          ) : null}
           {counts.sharpKnown ? (
             <li
               className="status-mark status-mark-sharp"
@@ -51,9 +55,13 @@ export function StatusMarks({ streak, doneToday = false, counts, compact = false
               {sharpLabel(counts.sharpPlays)}
             </li>
           ) : null}
-          <li className="status-mark">{minisLabel(counts.minisPlayed)}</li>
-          <li className="status-mark">{perfectLabel(counts.perfectWeight)}</li>
-          <li className="status-mark">{dmsLabel(counts.dmsCorrect)}</li>
+          {!brief ? (
+            <>
+              <li className="status-mark">{minisLabel(counts.minisPlayed)}</li>
+              <li className="status-mark">{perfectLabel(counts.perfectWeight)}</li>
+              <li className="status-mark">{dmsLabel(counts.dmsCorrect)}</li>
+            </>
+          ) : null}
         </ul>
       ) : null}
     </div>

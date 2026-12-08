@@ -10,7 +10,7 @@ import { getSessionToken, isLocalDevSession, isLoggedIn } from "../lib/auth/sess
 import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } from "../lib/game/playNow";
 import { coverStillLineIndex } from "../lib/content/stillsCover";
 import { fetchFriends, type FriendListItem } from "../lib/friends/api";
-import { bestFriends } from "../lib/friends/faces";
+import { bestFriends, sampleFriends } from "../lib/friends/faces";
 import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
 import { StatusMarks } from "./StatusMarks";
 import { FriendFaces } from "./FriendFaces";
@@ -131,8 +131,10 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
       if (!cancelled) setStandalone(next);
     });
     void fetchFriends().then((list) => {
-      if (cancelled || "error" in list) return;
-      setFaces(bestFriends(list));
+      if (cancelled) return;
+      const real = "error" in list ? [] : list;
+      const samples = real.length === 0 && import.meta.env.DEV;
+      setFaces(bestFriends(samples ? sampleFriends() : real));
     });
     void fetchPlayCounts().then((next) => {
       if (!cancelled) setCounts(next);
@@ -169,7 +171,12 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
         <section className="status-banner" aria-label="Your record">
           <StatusMarks streak={streak.streak} doneToday={doneToday} counts={counts} />
         </section>
-        <FriendFaces friends={faces} label="Friends" className="home-friend-faces" />
+        <FriendFaces
+          friends={faces}
+          label="Friends"
+          className="home-friend-faces"
+          note={faces.some((friend) => friend.userId.startsWith("sample-")) ? "Sample friends on this computer" : undefined}
+        />
       </div>
 
       <section className="panel home-section home-daily">

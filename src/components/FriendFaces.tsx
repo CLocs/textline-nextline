@@ -9,6 +9,7 @@ type Props = {
   friends: FriendListItem[];
   label?: string;
   className?: string;
+  note?: string;
 };
 
 function countsOf(friend: FriendListItem): PlayCounts | null {
@@ -23,7 +24,7 @@ function countsOf(friend: FriendListItem): PlayCounts | null {
   };
 }
 
-function FriendFace({ friend }: { friend: FriendListItem }) {
+function FriendFace({ friend, brief }: { friend: FriendListItem; brief: boolean }) {
   const [src, setSrc] = useState<string | null>(null);
   const text = friendFaceLabel(friend);
 
@@ -58,21 +59,38 @@ function FriendFace({ friend }: { friend: FriendListItem }) {
         )}
       </span>
       <span className="friend-status-name">{friend.displayName}</span>
-      <StatusMarks streak={friend.streak} counts={countsOf(friend)} compact />
+      <StatusMarks streak={friend.streak} counts={countsOf(friend)} compact brief={brief} />
     </article>
   );
 }
 
-export function FriendFaces({ friends, label = "Friends", className }: Props) {
+export function FriendFaces({ friends, label = "Friends", className, note }: Props) {
+  const [open, setOpen] = useState(false);
   if (friends.length === 0) return null;
   const classes = className ? `friend-faces ${className}` : "friend-faces";
+  const canExpand = friends.some((friend) => friend.countsKnown);
   return (
-    <ul className={classes} aria-label={label}>
-      {friends.map((friend) => (
-        <li key={friend.userId}>
-          <FriendFace friend={friend} />
-        </li>
-      ))}
-    </ul>
+    <div className="friend-faces-block">
+      <div className="friend-faces-bar">
+        {note ? <p className="muted friend-faces-note">{note}</p> : <span />}
+        {canExpand ? (
+          <button
+            type="button"
+            className="button ghost"
+            aria-expanded={open}
+            onClick={() => setOpen((next) => !next)}
+          >
+            {open ? "Fewer marks" : "All marks"}
+          </button>
+        ) : null}
+      </div>
+      <ul className={classes} aria-label={label}>
+        {friends.map((friend) => (
+          <li key={friend.userId}>
+            <FriendFace friend={friend} brief={!open} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

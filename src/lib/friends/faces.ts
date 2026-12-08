@@ -33,3 +33,45 @@ export function bestFriends(friends: FriendListItem[], limit = HOME_FRIEND_LIMIT
     )
     .slice(0, limit);
 }
+
+/** Stand-ins for a dev server with no friend rows. Not used in a production build. */
+export function sampleFriends(): FriendListItem[] {
+  return [
+    {
+      userId: "sample-ada",
+      displayName: "Ada Sample",
+      streak: 8,
+      avatarAt: null,
+      minisPlayed: 14,
+      dailiesPlayed: 21,
+      perfectWeight: 40,
+      dmsCorrect: 2,
+      sharpPlays: 9,
+      countsKnown: true,
+    },
+    {
+      userId: "sample-bea",
+      displayName: "Bea Sample",
+      streak: 2,
+      avatarAt: null,
+      minisPlayed: 4,
+      dailiesPlayed: 6,
+      perfectWeight: 10,
+      dmsCorrect: 0,
+      sharpPlays: 1,
+      countsKnown: true,
+    },
+    {
+      userId: "sample-nico",
+      displayName: "Nico Sample",
+      streak: 30,
+      avatarAt: null,
+      minisPlayed: 40,
+      dailiesPlayed: 48,
+      perfectWeight: 210,
+      dmsCorrect: 5,
+      sharpPlays: 22,
+      countsKnown: true,
+    },
+  ];
+}

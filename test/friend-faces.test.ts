@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FriendListItem } from "../src/lib/friends/api.js";
-import { bestFriends, friendInitials, HOME_FRIEND_LIMIT } from "../src/lib/friends/faces.js";
+import { bestFriends, friendInitials, HOME_FRIEND_LIMIT, sampleFriends } from "../src/lib/friends/faces.js";
 
 function friend(displayName: string, streak: number): FriendListItem {
   return {
@@ -41,5 +41,16 @@ describe("best friends for home", () => {
     expect(friendInitials("Ada Lovelace")).toBe("AL");
     expect(friendInitials("bea")).toBe("B");
     expect(friendInitials("  ")).toBe("?");
+  });
+
+  it("offers three sample friends with marks, for a dev server with none", () => {
+    const samples = sampleFriends();
+    expect(samples).toHaveLength(3);
+    expect(samples.every((row) => row.countsKnown && row.userId.startsWith("sample-"))).toBe(true);
+    expect(bestFriends(samples).map((row) => row.displayName)).toEqual([
+      "Nico Sample",
+      "Ada Sample",
+      "Bea Sample",
+    ]);
   });
 });
