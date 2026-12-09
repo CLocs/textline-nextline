@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { CatalogEntry } from "../types/content";
 import { getTitle } from "../lib/content/browser";
+import { fetchMyPendingEdits } from "../lib/content/lineEditsApi";
+import { LineSuggest } from "./LineSuggest";
 import { getLine } from "../lib/content/lines";
 import { leadInForPrompt } from "../lib/game/promptContext";
 import { getValidPromptIndices, streakForSend } from "../lib/game/miniGame";
@@ -82,6 +84,16 @@ type Props = {
 
 export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: Props) {
   const title = getTitle(entry.id);
+  const [pendingFixes, setPendingFixes] = useState<Set<number>>(() => new Set());
+  useEffect(() => {
+    let cancelled = false;
+    void fetchMyPendingEdits(entry.id).then((rows) => {
+      if (!cancelled) setPendingFixes(new Set(rows.map((row) => row.lineIndex)));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [entry.id]);
   const [starredCount, setStarredCount] = useState(() => getStarsForTitle(entry.id).length);
   const [starredOnly, setStarredOnly] = useState(false);
   const [showPreviousLines, setShowPreviousLines] = useState(true);
@@ -1057,6 +1069,18 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                         </p>
                       ))}
                     <p className="curate-text">{line.text}</p>
+                    <LineSuggest
+                      titleId={entry.id}
+                      lineIndex={lineIndex}
+                      startMs={line.startMs}
+                      shownText={line.text}
+                      pending={pendingFixes.has(lineIndex)}
+                      onSubmitted={() => {
+                        void fetchMyPendingEdits(entry.id).then((rows) => {
+                          setPendingFixes(new Set(rows.map((row) => row.lineIndex)));
+                        });
+                      }}
+                    />
                     {fromWikiquote ? <span className="curate-origin">Wikiquote</span> : null}
                   </LineNoteField>
                   <LazyLineSendControl

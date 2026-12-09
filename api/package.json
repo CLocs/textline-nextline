@@ -47,7 +47,9 @@
     "db:migrate:quotes:local": "wrangler d1 execute textline-stars --local --file=migrations/019_quotes.sql",
     "db:migrate:quotes:remote": "wrangler d1 execute textline-stars --remote --yes --file=migrations/019_quotes.sql",
     "db:migrate:wikiquote-quotes:local": "wrangler d1 execute textline-stars --local --file=migrations/020_wikiquote_quotes.sql",
-    "db:migrate:wikiquote-quotes:remote": "wrangler d1 execute textline-stars --remote --yes --file=migrations/020_wikiquote_quotes.sql"
+    "db:migrate:wikiquote-quotes:remote": "wrangler d1 execute textline-stars --remote --yes --file=migrations/020_wikiquote_quotes.sql",
+    "db:migrate:line-edits:local": "wrangler d1 execute textline-stars --local --file=migrations/021_line_edits.sql",
+    "db:migrate:line-edits:remote": "wrangler d1 execute textline-stars --remote --yes --file=migrations/021_line_edits.sql"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260831.1",

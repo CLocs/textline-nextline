@@ -27,6 +27,7 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 | 2.11 w2g Line notes | Shipped (HeyPocket, speakers, the Sync mic note, and a pointer at another line later) |
 | Send streaks from Curate | Shipped |
 | **2.12 Home widget** | Android shell in the repo. Debug APK only. The tile is not on a phone yet, and there is no store listing |
+| **2.13 Line corrections** | Not started. Signed-in suggestions, owner accept or revoke, overlay on the imported file. [LINE-EDITS.md](LINE-EDITS.md) |
 | **Keep it going** | **Now** |
 | C3 hygiene | Shipped. Display titles lost `.en`; ids stayed. `year` / `tmdbId` copy from the export |
 | Security L1 | Shipped. Bearer on runs, shares, and me. Magic-link cap counts used links. Claim cannot take an account's stars |
@@ -77,6 +78,16 @@ A home-screen tile that keeps the daily streak going, in the Duolingo style. Pla
 
 **Spikes.** A store account and review for a wrapper. iOS. Whether “till next time” becomes a countdown. The signed-out tile, done / not yet, and a missed API call are decided for this shell: Sign in, Done today or Not yet, and the last good tile.
 
+## 2.13 Line corrections
+
+A signed-in player can suggest a new wording for one cue. You accept it, and you can take it back. The imported transcript stays the file. Plan: [LINE-EDITS.md](LINE-EDITS.md).
+
+**Already usable.** Curate and Play show the cue. Catalog (`#/ops`) is already owner-only. Stars, stills, and shares stay on `titleId` + `lineIndex`.
+
+**First slice.** Suggest the full line from Curate or Play. Five open suggestions per person. Accept, deny, or revoke in Catalog. One live wording per cue. The accepted text is drawn on top of the file for Play, Curate, search, the daily, and shares. A re-import keeps the patch when the cue still matches, marks it absorbed when the file already says the new words, and detaches it when the cue is gone. The backup is `content/line-edits.json`.
+
+**Spikes.** Another approver. Votes on a suggestion. Splits, inserts, and deletes. Retiming. Auto-fixes from Wikiquote.
+
 ## Later
 
 Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
@@ -101,7 +112,7 @@ Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
 
 **Scene visuals leftovers.** Starred stills, posters, R2, and mini-game still→poster shipped in 2.6. Cover stills on library/Home cards (lowest line index in `content/stills-coverage.json` `covers`). Still parked: git-lfs / checking JPEGs into the repo; shipping video; random poster rotation; player wrong-still / request-still reports. **Every-cue extract** once a title is **synced** or thumbs-up approved: dialogue stills for every playable line, skipping SDH/junk/lyrics. Movies first; TV when an episode is synced. CLI: `npm run content:stills:overnight` (synced titles only) or `npm run content:stills -- --title TITLE_ID --playable`. Skill: [stills-extract](../.cursor/skills/stills-extract/SKILL.md). Stills from your own files; don’t scrape streaming services. Loved-frame cover preference stays later.
 
-**Line / still feedback.** On Play / Curate, flag **wrong still**, **request still**, or **split this line**. Persist `(title_id, line_index, kind, user_id)`; Catalog queue. Signed-in only. Does not change live stills or remint `line.index`. Not player JPEG uploads or auto-reextract.
+**Line / still feedback.** Wrong-still and request-still flags stay parked: `(title_id, line_index, kind, user_id)` in a Catalog queue, signed-in only, no live still change, no remint of `line.index`. A wording correction is [2.13](#213-line-corrections). Not player JPEG uploads or auto-reextract.
 
 **Split multi-sentence lines.** Curate-time overlay (`parentIndex` + `part`) so one cue can be two playable beats without reminting star indices. Import-time auto-split only for titles with no stars. Players can request a split via line feedback.
 

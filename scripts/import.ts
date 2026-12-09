@@ -22,6 +22,7 @@ import {
 } from "../src/lib/content/letterboxdQueue.js";
 import { parseTitleYear } from "../src/lib/content/titleMatch.js";
 import { catalogPath, contentDir, titlePath, titlesDir } from "../src/lib/content/load.js";
+import { printLineEditReport } from "./line-edits-check.js";
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const importsDir = join(packageRoot, "imports");
@@ -113,6 +114,7 @@ function main(): void {
     rebuildCatalog([...byId.values()]);
     console.log(`Catalog updated (${byId.size} title(s)).`);
     markQueue(imported);
+    printLineEditReport(imported.map((title) => title.id));
     return;
   }
 
@@ -129,6 +131,7 @@ function main(): void {
   rebuildCatalog([...byId.values()]);
   console.log(`Catalog updated (${imported.length} imported, ${byId.size} title(s) total).`);
   markQueue(imported);
+  printLineEditReport(imported.map((title) => title.id));
 }
 
 main();

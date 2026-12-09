@@ -17,6 +17,9 @@ import { isLoved, isStarred, toggleLove, toggleStar } from "../lib/stars/sync";
 import { HistorySidebar } from "./HistorySidebar";
 import { PosterArt } from "./PosterArt";
 import { LineSendControl } from "./LineSendControl";
+import { LineSuggest } from "./LineSuggest";
+import { getLine } from "../lib/content/lines";
+import { fetchMyPendingEdits } from "../lib/content/lineEditsApi";
 
 /** Hold the illuminated correct choice before advancing (Fun skip + any correct). */
 export const CORRECT_HOLD_MS = 2000;
@@ -72,6 +75,7 @@ export function PlayScreen({
   const [scorePulse, setScorePulse] = useState<"up" | "down" | null>(null);
   const [showShareTip, setShowShareTip] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [fixPending, setFixPending] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const onFeedbackDoneRef = useRef(onFeedbackDone);
   onFeedbackDoneRef.current = onFeedbackDone;
@@ -97,6 +101,16 @@ export function PlayScreen({
     if (window.matchMedia("(max-width: 860px)").matches) {
       panelRef.current?.scrollIntoView({ block: "start" });
     }
+  }, [title.id, question.promptLineIndex]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchMyPendingEdits(title.id).then((rows) => {
+      if (!cancelled) setFixPending(rows.some((row) => row.lineIndex === question.promptLineIndex));
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [title.id, question.promptLineIndex]);
 
   useEffect(() => {
@@ -281,6 +295,18 @@ export function PlayScreen({
               </p>
             ))}
             <p className="prompt-current">{question.promptText}</p>
+            <LineSuggest
+              titleId={title.id}
+              lineIndex={question.promptLineIndex}
+              startMs={getLine(title, question.promptLineIndex)?.startMs ?? 0}
+              shownText={question.promptText}
+              pending={fixPending}
+              onSubmitted={() => {
+                void fetchMyPendingEdits(title.id).then((rows) => {
+                  setFixPending(rows.some((row) => row.lineIndex === question.promptLineIndex));
+                });
+              }}
+            />
           </blockquote>
         </div>
         </div>

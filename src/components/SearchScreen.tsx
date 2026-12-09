@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useMemo, useState } from "react";
+import { startTransition, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { CatalogEntry } from "../types/content";
 import {
   buildSearchIndexAsync,
@@ -8,6 +8,7 @@ import {
   type SearchIndex,
 } from "../lib/content/globalSearch";
 import { listStars, loadPopularStarsGlobal } from "../lib/stars/sync";
+import { lineEditGeneration, subscribeLineEdits } from "../lib/content/lineEditStore";
 import { TitleRequestSearch } from "./TitleRequestSearch";
 
 type Props = {
@@ -24,6 +25,7 @@ const DEBOUNCE_MS = 200;
 const EMPTY_RESULT: GlobalSearchResult = { titles: [], lines: [] };
 
 export function SearchScreen({ entries, onBack, onOpenTitle, onOpenLine }: Props) {
+  const editGen = useSyncExternalStore(subscribeLineEdits, lineEditGeneration, lineEditGeneration);
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [mode, setMode] = useState<Mode>("popular");
@@ -74,7 +76,7 @@ export function SearchScreen({ entries, onBack, onOpenTitle, onOpenLine }: Props
     return () => {
       cancelled = true;
     };
-  }, [entries]);
+  }, [entries, editGen]);
 
   useEffect(() => {
     const emptyQuery = debouncedQuery.trim().length === 0;
