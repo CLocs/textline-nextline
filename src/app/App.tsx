@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CatalogEntry, Title } from "../types/content";
 import type { GameSetup } from "../components/SetupScreen";
 import { getTitle, listCatalogEntries } from "../lib/content/browser";
+import { loadApprovedLineEdits } from "../lib/content/lineEditsApi";
+import { lineEditGeneration, subscribeLineEdits } from "../lib/content/lineEditStore";
 import { getFirstPlayableLine } from "../lib/content/playable";
 import { buildMcq } from "../lib/game/mcq";
 import { buildMiniGameQueue, chronologicalPromptQueue } from "../lib/game/miniGame";
@@ -64,6 +66,7 @@ function initialScreen(): Screen {
 
 export function App() {
   const entries = useMemo(() => listCatalogEntries(), []);
+  const editGen = useSyncExternalStore(subscribeLineEdits, lineEditGeneration, lineEditGeneration);
   const [user, setUser] = useState<AuthUser | null>(() => getStoredUser());
   const [screen, setScreen] = useState<Screen>(initialScreen);
   const [unsubToken, setUnsubToken] = useState(() => {
@@ -121,8 +124,9 @@ export function App() {
   // Rebuild MCQ only when the prompt changes so a miss does not reshuffle choices.
   const question = useMemo(() => {
     if (!title || !run || run.phase !== "playing") return null;
-    return buildMcq(title, run.promptLineIndex);
-  }, [title, run?.phase, run?.promptLineIndex]);
+    const live = getTitle(title.id) ?? title;
+    return buildMcq(live, run.promptLineIndex);
+  }, [title, run?.phase, run?.promptLineIndex, editGen]);
 
   function captureLoginReturn(path: string | undefined) {
     if (!isSafeLoginReturn(path)) return;
@@ -262,6 +266,11 @@ export function App() {
   }
 
   beginSharedPlayRef.current = beginSharedPlay;
+
+  useEffect(() => {
+    if (!user) return;
+    void loadApprovedLineEdits();
+  }, [user]);
 
   useEffect(() => {
     let cancelled = false;
@@ -987,7 +996,7 @@ export function App() {
 
       {showApp && screen === "play" && title && run && question && (
         <PlayScreen
-          title={title}
+          title={getTitle(title.id) ?? title}
           run={run}
           question={question}
           feedback={feedback}
@@ -1004,7 +1013,7 @@ export function App() {
 
       {showApp && screen === "complete" && title && run && (
         <CompleteScreen
-          title={title}
+          title={getTitle(title.id) ?? title}
           run={run}
           shareId={activeShareId}
           shareOwnerName={shareMeta?.ownerDisplayName}

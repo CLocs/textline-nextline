@@ -60,6 +60,17 @@ import {
   shareCompletedRun,
 } from "./runs.js";
 import { fetchOwnerCatalogStats, isOwnerEmail } from "./ops.js";
+import {
+  acceptLineEdit,
+  denyLineEdit,
+  listApprovedLineEdits,
+  listLineEditsForOwner,
+  listMyPending,
+  parseSuggestBody,
+  retargetLineEdit,
+  revokeLineEdit,
+  submitLineEdit,
+} from "./lineEdits.js";
 import { listTitleRequests, rememberFilms, requestFilm, searchTmdbMovies } from "./titleRequests.js";
 import {
   fetchDailyStreak,
@@ -853,6 +864,34 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     return jsonResponse(result, 200, origin, allowed);
   }
 
+  if (pathname === "/api/line-edits" && request.method === "POST") {
+    const user = await requireUser(request, env, origin, allowed);
+    if (user instanceof Response) return user;
+    const parsed = parseSuggestBody(await readJson(request));
+    if (!parsed) return errorResponse("Invalid correction", 400, origin, allowed);
+    const result = await submitLineEdit(env.DB, user, parsed);
+    if ("error" in result) return errorResponse(result.error, result.status, origin, allowed);
+    return jsonResponse({ edit: result.edit }, 200, origin, allowed);
+  }
+
+  if (pathname === "/api/line-edits/approved" && request.method === "GET") {
+    const user = await requireUser(request, env, origin, allowed);
+    if (user instanceof Response) return user;
+    const titleId = url.searchParams.get("titleId")?.trim() || null;
+    if (titleId && !isTitleId(titleId)) return errorResponse("Invalid titleId", 400, origin, allowed);
+    const edits = await listApprovedLineEdits(env.DB, titleId);
+    return jsonResponse({ edits }, 200, origin, allowed);
+  }
+
+  if (pathname === "/api/line-edits/mine" && request.method === "GET") {
+    const user = await requireUser(request, env, origin, allowed);
+    if (user instanceof Response) return user;
+    const titleId = url.searchParams.get("titleId")?.trim() ?? "";
+    if (!isTitleId(titleId)) return errorResponse("Invalid titleId", 400, origin, allowed);
+    const edits = await listMyPending(env.DB, user.id, titleId);
+    return jsonResponse({ edits }, 200, origin, allowed);
+  }
+
   if (pathname.startsWith("/api/ops")) {
     const userOrError = await requireUser(request, env, origin, allowed);
     if (userOrError instanceof Response) return userOrError;
@@ -869,6 +908,42 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     if (request.method === "GET" && pathname === "/api/ops/title-requests") {
       const requests = await listTitleRequests(env.DB);
       return jsonResponse({ requests }, 200, origin, allowed);
+    }
+
+    if (request.method === "GET" && pathname === "/api/ops/line-edits") {
+      const edits = await listLineEditsForOwner(env.DB);
+      return jsonResponse({ edits }, 200, origin, allowed);
+    }
+
+    const editAction = pathname.match(
+      /^\/api\/ops\/line-edits\/([0-9a-f-]{36})\/(accept|deny|revoke|retarget)$/i,
+    );
+    if (request.method === "POST" && editAction) {
+      const id = editAction[1]!;
+      const action = editAction[2]!.toLowerCase();
+      if (action === "retarget") {
+        const body = await readJson(request);
+        const lineIndex =
+          body && typeof body === "object" && "lineIndex" in body ? (body as { lineIndex?: unknown }).lineIndex : null;
+        const startMs =
+          body && typeof body === "object" && "startMs" in body ? (body as { startMs?: unknown }).startMs : null;
+        const result = await retargetLineEdit(
+          env.DB,
+          id,
+          typeof lineIndex === "number" ? lineIndex : -1,
+          typeof startMs === "number" ? startMs : -1,
+        );
+        if ("error" in result) return errorResponse(result.error, result.status, origin, allowed);
+        return jsonResponse({ ok: true }, 200, origin, allowed);
+      }
+      const result =
+        action === "accept"
+          ? await acceptLineEdit(env.DB, id)
+          : action === "deny"
+            ? await denyLineEdit(env.DB, id)
+            : await revokeLineEdit(env.DB, id);
+      if ("error" in result) return errorResponse(result.error, result.status, origin, allowed);
+      return jsonResponse({ ok: true }, 200, origin, allowed);
     }
 
     return errorResponse("Not found", 404, origin, allowed);

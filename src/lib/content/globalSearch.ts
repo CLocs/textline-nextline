@@ -1,4 +1,5 @@
 import { getTitle as getTitleFromCatalog, listCatalogEntries } from "./browser.js";
+import { lineEditGeneration } from "./lineEditStore.js";
 import { catalogLabel } from "./libraryGroups.js";
 import { isPlayableLine } from "./playable.js";
 import type { CatalogEntry, Title } from "../../types/content.js";
@@ -40,6 +41,7 @@ const INDEX_YIELD_EVERY = 8;
 
 let cachedIndex: SearchIndex | null = null;
 let cachedIndexEntryCount = -1;
+let cachedEditGeneration = -1;
 
 function normalize(text: string): string {
   return text
@@ -127,10 +129,15 @@ export async function buildSearchIndexAsync(
   entries: CatalogEntry[] = listCatalogEntries(),
   resolveTitle: (titleId: string) => Title | undefined = getTitleFromCatalog,
 ): Promise<SearchIndex> {
-  if (cachedIndex && cachedIndexEntryCount === entries.length) {
+  if (
+    cachedIndex &&
+    cachedIndexEntryCount === entries.length &&
+    cachedEditGeneration === lineEditGeneration()
+  ) {
     return cachedIndex;
   }
 
+  const startedGeneration = lineEditGeneration();
   const titles: SearchIndex["titles"] = [];
   const lines: SearchIndex["lines"] = [];
 
@@ -159,8 +166,10 @@ export async function buildSearchIndexAsync(
   }
 
   const index = { titles, lines };
+  if (lineEditGeneration() !== startedGeneration) return index;
   cachedIndex = index;
   cachedIndexEntryCount = entries.length;
+  cachedEditGeneration = startedGeneration;
   return index;
 }
 

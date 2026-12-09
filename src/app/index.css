@@ -4048,3 +4048,74 @@ code {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+.line-suggest {
+  margin-top: 0.45rem;
+}
+
+.line-suggest-open {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.line-suggest-form {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.line-suggest-form textarea {
+  width: 100%;
+  margin-top: 0.25rem;
+  font: inherit;
+}
+
+.line-suggest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.line-suggest-note {
+  margin: 0.25rem 0 0;
+}
+
+.line-edit-queue {
+  display: grid;
+  gap: 1rem;
+}
+
+.line-edit-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.line-edit-diff {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.line-edit-del {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.line-edit-add {
+  font-weight: 700;
+}
+
+.line-edit-retarget {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: end;
+}
+
+.line-edit-retarget input {
+  width: 6rem;
+  margin-left: 0.3rem;
+  font: inherit;
+}

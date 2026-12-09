@@ -28,6 +28,7 @@ import {
 } from "../lib/content/stillsStudioApi";
 import { DEFAULT_STUDIO_SHOW } from "../lib/content/stillsStudioTypes";
 import { StillsStudioPanel } from "./StillsStudioPanel";
+import { LineEditQueue } from "./LineEditQueue";
 
 type Props = {
   user: AuthUser;
@@ -65,7 +66,7 @@ export function CatalogOpsScreen({ user, entries, onBack }: Props) {
   const [live, setLive] = useState(false);
   const [sortKey, setSortKey] = useState<CatalogOpsSortKey>("label");
   const [sortDir, setSortDir] = useState<CatalogOpsSortDir>("asc");
-  const [tab, setTab] = useState<"catalog" | "stills" | "requests">("catalog");
+  const [tab, setTab] = useState<"catalog" | "stills" | "requests" | "corrections">("catalog");
   const [requests, setRequests] = useState<TitleRequestListItem[] | null>(null);
   const [stillsShow, setStillsShow] = useState(DEFAULT_STUDIO_SHOW);
   const [stillsTitleId, setStillsTitleId] = useState<string | null>(null);
@@ -256,7 +257,16 @@ export function CatalogOpsScreen({ user, entries, onBack }: Props) {
         >
           Requests
         </button>
+        <button
+          type="button"
+          className={`button ghost${tab === "corrections" ? " is-active" : ""}`}
+          onClick={() => setTab("corrections")}
+        >
+          Corrections
+        </button>
       </div>
+
+      {tab === "corrections" ? <LineEditQueue entries={entries} /> : null}
 
       {tab === "catalog" || tab === "stills" ? (
         <div className="ops-r2-refresh">
