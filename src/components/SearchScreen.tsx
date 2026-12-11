@@ -9,6 +9,7 @@ import {
 } from "../lib/content/globalSearch";
 import { listStars, loadPopularStarsGlobal } from "../lib/stars/sync";
 import { lineEditGeneration, subscribeLineEdits } from "../lib/content/lineEditStore";
+import { isCatalogMovie } from "../lib/content/libraryGroups";
 import { TitleRequestSearch } from "./TitleRequestSearch";
 
 type Props = {
@@ -23,6 +24,15 @@ type Mode = "popular" | "mine";
 const DEBOUNCE_MS = 200;
 
 const EMPTY_RESULT: GlobalSearchResult = { titles: [], lines: [] };
+
+function SearchKind({ entry }: { entry: CatalogEntry }) {
+  const movie = isCatalogMovie(entry);
+  return (
+    <span className={`search-hit-kind${movie ? " is-movie" : ""}`}>
+      {movie ? "Movie" : "Episode"}
+    </span>
+  );
+}
 
 export function SearchScreen({ entries, onBack, onOpenTitle, onOpenLine }: Props) {
   const editGen = useSyncExternalStore(subscribeLineEdits, lineEditGeneration, lineEditGeneration);
@@ -181,7 +191,10 @@ export function SearchScreen({ entries, onBack, onOpenTitle, onOpenLine }: Props
                         className="search-hit search-hit-title"
                         onClick={() => onOpenTitle(entry)}
                       >
-                        <span className="search-hit-label">{hit.label}</span>
+                        <span className="search-hit-body">
+                          <span className="search-hit-label">{hit.label}</span>
+                        </span>
+                        <SearchKind entry={entry} />
                       </button>
                     </li>
                   );
@@ -206,13 +219,16 @@ export function SearchScreen({ entries, onBack, onOpenTitle, onOpenLine }: Props
                         className="search-hit search-hit-line"
                         onClick={() => onOpenLine(entry, hit.lineIndex)}
                       >
-                        <span className="search-hit-meta">
-                          <span className="search-hit-label">{hit.label}</span>
-                          {typeof hit.popularCount === "number" && hit.popularCount > 0 ? (
-                            <span className="search-hit-count">{hit.popularCount}</span>
-                          ) : null}
+                        <span className="search-hit-body">
+                          <span className="search-hit-meta">
+                            <span className="search-hit-label">{hit.label}</span>
+                            {typeof hit.popularCount === "number" && hit.popularCount > 0 ? (
+                              <span className="search-hit-count">{hit.popularCount}</span>
+                            ) : null}
+                          </span>
+                          <span className="search-hit-text">{hit.text}</span>
                         </span>
-                        <span className="search-hit-text">{hit.text}</span>
+                        <SearchKind entry={entry} />
                       </button>
                     </li>
                   );
