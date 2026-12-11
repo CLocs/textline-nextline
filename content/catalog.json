@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T02:55:24.032Z",
+  "updatedAt": "2026-12-11T04:14:32.532Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -854,6 +854,16 @@
       "importedAt": "2026-09-13T03:32:08.012Z",
       "meta": {
         "year": 2012
+      }
+    },
+    {
+      "id": "dune-2021",
+      "title": "Dune (2021)",
+      "lineCount": 942,
+      "sourceFilename": "Dune.2021.eng.srt",
+      "importedAt": "2026-12-11T04:14:32.529Z",
+      "meta": {
+        "year": 2021
       }
     },
     {
