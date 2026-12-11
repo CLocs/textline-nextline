@@ -70,18 +70,24 @@ export type LibraryGroups = {
   shows: ShowGroup[];
 };
 
+/** A catalog title is a movie when it is not filed as a show episode. */
+export function isCatalogMovie(entry: CatalogEntry): boolean {
+  const show = entry.meta?.show?.trim();
+  return !show || entry.meta?.season == null;
+}
+
 export function groupCatalogEntries(entries: CatalogEntry[]): LibraryGroups {
   const movies: CatalogEntry[] = [];
   const byShow = new Map<string, ShowGroup>();
 
   for (const entry of entries) {
-    const show = entry.meta?.show?.trim();
-    const season = entry.meta?.season;
-    if (!show || season == null) {
+    if (isCatalogMovie(entry)) {
       movies.push(entry);
       continue;
     }
 
+    const show = entry.meta?.show?.trim() ?? "";
+    const season = entry.meta?.season ?? 0;
     let group = byShow.get(show);
     if (!group) {
       group = { kind: "show", show, seasons: new Map(), episodeCount: 0 };

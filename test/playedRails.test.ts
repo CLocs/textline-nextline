@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CatalogEntry } from "../src/types/content.js";
-import { catalogLabel } from "../src/lib/content/libraryGroups.js";
+import { catalogLabel, isCatalogMovie } from "../src/lib/content/libraryGroups.js";
 import {
   playCountMap,
   recentFromRuns,
@@ -168,5 +168,12 @@ describe("summarizeRuns", () => {
 describe("catalogLabel", () => {
   it("prefixes show name for episodes", () => {
     expect(catalogLabel(entries[2]!)).toBe("The Simpsons · 5x01 · Quartet");
+  });
+});
+
+describe("isCatalogMovie", () => {
+  it("marks films as movies and episodes as not", () => {
+    expect(isCatalogMovie(entries[0]!)).toBe(true);
+    expect(isCatalogMovie(entries[2]!)).toBe(false);
   });
 });

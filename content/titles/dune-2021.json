@@ -1,0 +1,6606 @@
+{
+  "id": "dune-2021",
+  "title": "Dune (2021)",
+  "sourceFilename": "Dune.2021.eng.srt",
+  "importedAt": "2026-12-11T04:14:32.529Z",
+  "lineCount": 942,
+  "lines": [
+    {
+      "index": 0,
+      "text": "My planet, Arrakis, is so beautiful when the sun is low.",
+      "kind": "dialogue",
+      "startMs": 52440,
+      "endMs": 56600
+    },
+    {
+      "index": 1,
+      "text": "Rolling over the sands…",
+      "kind": "dialogue",
+      "startMs": 59280,
+      "endMs": 61840
+    },
+    {
+      "index": 2,
+      "text": "You can see spice in the air.",
+      "kind": "dialogue",
+      "startMs": 62000,
+      "endMs": 64640
+    },
+    {
+      "index": 3,
+      "text": "At nightfall, the spice harvesters land.",
+      "kind": "dialogue",
+      "startMs": 76800,
+      "endMs": 80120
+    },
+    {
+      "index": 4,
+      "text": "The outsiders race against time to avoid the heat of the day.",
+      "kind": "dialogue",
+      "startMs": 81640,
+      "endMs": 86120
+    },
+    {
+      "index": 5,
+      "text": "They ravage our lands in front of our eyes.",
+      "kind": "dialogue",
+      "startMs": 94760,
+      "endMs": 98520
+    },
+    {
+      "index": 6,
+      "text": "Their cruelty to my people is all I've known.",
+      "kind": "dialogue",
+      "startMs": 98680,
+      "endMs": 102040
+    },
+    {
+      "index": 7,
+      "text": "These outsiders, The Harkonnens, came long before I was born.",
+      "kind": "dialogue",
+      "startMs": 106760,
+      "endMs": 111040
+    },
+    {
+      "index": 8,
+      "text": "By controlling the spice production they became obscenely rich.",
+      "kind": "dialogue",
+      "startMs": 111200,
+      "endMs": 114680
+    },
+    {
+      "index": 9,
+      "text": "Richer than the Emperor himself.",
+      "kind": "dialogue",
+      "startMs": 114840,
+      "endMs": 117400
+    },
+    {
+      "index": 10,
+      "text": "Our warriors couldn't free Arrakis from the Harkonnens, but one day, by imperial decree, they were gone.",
+      "kind": "dialogue",
+      "startMs": 157680,
+      "endMs": 165080
+    },
+    {
+      "index": 11,
+      "text": "Why did the Emperor choose this path?",
+      "kind": "dialogue",
+      "startMs": 172120,
+      "endMs": 175160
+    },
+    {
+      "index": 12,
+      "text": "And who our next oppressors be?",
+      "kind": "dialogue",
+      "startMs": 175161,
+      "endMs": 177720
+    },
+    {
+      "index": 13,
+      "text": "YEAR 10191",
+      "kind": "dialogue",
+      "startMs": 211560,
+      "endMs": 213920
+    },
+    {
+      "index": 14,
+      "text": "CALADAN HOMEWORLD OF HOUSE ATREIDES",
+      "kind": "dialogue",
+      "startMs": 215960,
+      "endMs": 221880
+    },
+    {
+      "index": 15,
+      "text": "It's good you're up early.",
+      "kind": "dialogue",
+      "startMs": 227320,
+      "endMs": 229480
+    },
+    {
+      "index": 16,
+      "text": "Father wants you in full dress before the Emperor's herald arrives.",
+      "kind": "dialogue",
+      "startMs": 229640,
+      "endMs": 232960
+    },
+    {
+      "index": 17,
+      "text": "Full dress? Military?",
+      "kind": "dialogue",
+      "startMs": 233960,
+      "endMs": 237640
+    },
+    {
+      "index": 18,
+      "text": "Ceremonial.",
+      "kind": "dialogue",
+      "startMs": 237800,
+      "endMs": 239960
+    },
+    {
+      "index": 19,
+      "text": "Why do we have to go through all of this when it's already been decided?",
+      "kind": "dialogue",
+      "startMs": 240120,
+      "endMs": 243720
+    },
+    {
+      "index": 20,
+      "text": "Ceremony.",
+      "kind": "dialogue",
+      "startMs": 243880,
+      "endMs": 245200
+    },
+    {
+      "index": 21,
+      "text": "Thank you.",
+      "kind": "dialogue",
+      "startMs": 248160,
+      "endMs": 249400
+    },
+    {
+      "index": 22,
+      "text": "If you want it make me give it to you.",
+      "kind": "dialogue",
+      "startMs": 250360,
+      "endMs": 252840
+    },
+    {
+      "index": 23,
+      "text": "-Use the Voice. -Mom, I just woke up.",
+      "kind": "dialogue",
+      "startMs": 253920,
+      "endMs": 257520
+    },
+    {
+      "index": 24,
+      "text": "-Give me the water. -The glass can't hear you. Command me.",
+      "kind": "dialogue",
+      "startMs": 264400,
+      "endMs": 268560
+    },
+    {
+      "index": 25,
+      "text": "Give me the water.",
+      "kind": "dialogue",
+      "startMs": 295200,
+      "endMs": 296560
+    },
+    {
+      "index": 26,
+      "text": "-Almost. -Almost?",
+      "kind": "dialogue",
+      "startMs": 308560,
+      "endMs": 311160
+    },
+    {
+      "index": 27,
+      "text": "Bene Gesserit skills take years to learn, Paul.",
+      "kind": "dialogue",
+      "startMs": 311320,
+      "endMs": 314720
+    },
+    {
+      "index": 28,
+      "text": "You look tired. More dreams?",
+      "kind": "dialogue",
+      "startMs": 314880,
+      "endMs": 318200
+    },
+    {
+      "index": 29,
+      "text": "No.",
+      "kind": "dialogue",
+      "startMs": 323960,
+      "endMs": 325280
+    },
+    {
+      "index": 30,
+      "text": "Extreme temperatures and treacherous weather events make life outside the cities of Arrakis truly hostile.",
+      "kind": "dialogue",
+      "startMs": 327840,
+      "endMs": 334840
+    },
+    {
+      "index": 31,
+      "text": "With sandstorms powerful enough to cut through the metal.",
+      "kind": "dialogue",
+      "startMs": 335000,
+      "endMs": 338480
+    },
+    {
+      "index": 32,
+      "text": "Only the native tribes known as the Fremen have adapted well enough to survive.",
+      "kind": "dialogue",
+      "startMs": 338640,
+      "endMs": 344080
+    },
+    {
+      "index": 33,
+      "text": "Preferring to inhabit the remotest regions of Arrakis the Fremen share the deep desert with the giant sandworms known to the Fremen as Shai-Hulud.",
+      "kind": "dialogue",
+      "startMs": 344960,
+      "endMs": 355520
+    },
+    {
+      "index": 34,
+      "text": "Long exposure to spice has given the tribe their characteristic blue eyes, the eyes of Ibad.",
+      "kind": "dialogue",
+      "startMs": 355680,
+      "endMs": 363120
+    },
+    {
+      "index": 35,
+      "text": "Little else is known of the Fremen, except that they are dangerous and unreliable.",
+      "kind": "dialogue",
+      "startMs": 363280,
+      "endMs": 368800
+    },
+    {
+      "index": 36,
+      "text": "Fremen attacks make spice harvesting extremely hazardous.",
+      "kind": "dialogue",
+      "startMs": 370640,
+      "endMs": 374640
+    },
+    {
+      "index": 37,
+      "text": "For the Fremen, spice is the sacred hallucinogen which preserves life and brings enormous health benefits.",
+      "kind": "dialogue",
+      "startMs": 374800,
+      "endMs": 381800
+    },
+    {
+      "index": 38,
+      "text": "For the Imperium, the spice is used by the navigators of the Spacing Guild to find safe paths between the stars.",
+      "kind": "dialogue",
+      "startMs": 382920,
+      "endMs": 390520
+    },
+    {
+      "index": 39,
+      "text": "Without spice interstellar travel is impossible, making it by far the most valuable substance in the universe.",
+      "kind": "dialogue",
+      "startMs": 390680,
+      "endMs": 399000
+    },
+    {
+      "index": 40,
+      "text": "Smile, Gurney.",
+      "kind": "dialogue",
+      "startMs": 446280,
+      "endMs": 448280
+    },
+    {
+      "index": 41,
+      "text": "I am smiling.",
+      "kind": "dialogue",
+      "startMs": 448440,
+      "endMs": 450280
+    },
+    {
+      "index": 42,
+      "text": "How much will it cost them traveling all this way for this formality?",
+      "kind": "dialogue",
+      "startMs": 451360,
+      "endMs": 455600
+    },
+    {
+      "index": 43,
+      "text": "Three Guild navigators and a total of 1,460,062 solaris for the round trip.",
+      "kind": "dialogue",
+      "startMs": 455795,
+      "endMs": 461080
+    },
+    {
+      "index": 44,
+      "text": "By the grace of Shaddam IV of the House Corrino, Ascendant to the Golden Lion Throne of Padishah Emperor of the Known Universe, I stand before you as Herald of the Change.",
+      "kind": "dialogue",
+      "startMs": 475600,
+      "endMs": 486600
+    },
+    {
+      "index": 45,
+      "text": "We are witnessed by members of the Imperial Court, representatives of the Spacing Guild, and a sister of the Bene Gesserit.",
+      "kind": "dialogue",
+      "startMs": 487680,
+      "endMs": 496680
+    },
+    {
+      "index": 46,
+      "text": "The Emperor has spoken:",
+      "kind": "dialogue",
+      "startMs": 497480,
+      "endMs": 499520
+    },
+    {
+      "index": 47,
+      "text": "\"House Atreides shall immediately take control of Arrakis and serve as its steward.\"",
+      "kind": "dialogue",
+      "startMs": 501120,
+      "endMs": 508520
+    },
+    {
+      "index": 48,
+      "text": "Do you accept?",
+      "kind": "dialogue",
+      "startMs": 510280,
+      "endMs": 512520
+    },
+    {
+      "index": 49,
+      "text": "We are the House Atreides.",
+      "kind": "dialogue",
+      "startMs": 520960,
+      "endMs": 522880
+    },
+    {
+      "index": 50,
+      "text": "There is no call we do not answer. There is no faith that we betray.",
+      "kind": "dialogue",
+      "startMs": 523840,
+      "endMs": 527520
+    },
+    {
+      "index": 51,
+      "text": "The Emperor asks us to bring peace to Arrakis.",
+      "kind": "dialogue",
+      "startMs": 528360,
+      "endMs": 532320
+    },
+    {
+      "index": 52,
+      "text": "House Atreides accepts.",
+      "kind": "dialogue",
+      "startMs": 533000,
+      "endMs": 535400
+    },
+    {
+      "index": 53,
+      "text": "Atreides!",
+      "kind": "dialogue",
+      "startMs": 535560,
+      "endMs": 540360
+    },
+    {
+      "index": 54,
+      "text": "Your seal.",
+      "kind": "dialogue",
+      "startMs": 550640,
+      "endMs": 552600
+    },
+    {
+      "index": 55,
+      "text": "So, it's done?",
+      "kind": "dialogue",
+      "startMs": 586040,
+      "endMs": 587600
+    },
+    {
+      "index": 56,
+      "text": "It's done.",
+      "kind": "dialogue",
+      "startMs": 589520,
+      "endMs": 592120
+    },
+    {
+      "index": 57,
+      "text": "-How was it? -The stabilizers are too loose.",
+      "kind": "dialogue",
+      "startMs": 616280,
+      "endMs": 619240
+    },
+    {
+      "index": 58,
+      "text": "-I'll handle that. -Thank you, my friend.",
+      "kind": "dialogue",
+      "startMs": 619400,
+      "endMs": 622720
+    },
+    {
+      "index": 59,
+      "text": "-Duncan. -My boy!",
+      "kind": "dialogue",
+      "startMs": 622880,
+      "endMs": 624880
+    },
+    {
+      "index": 60,
+      "text": "Paul, my boy.",
+      "kind": "dialogue",
+      "startMs": 627040,
+      "endMs": 629400
+    },
+    {
+      "index": 61,
+      "text": "So, you're going to Arrakis tomorrow with the advance team?",
+      "kind": "dialogue",
+      "startMs": 629560,
+      "endMs": 633520
+    },
+    {
+      "index": 62,
+      "text": "Yes, I'm going to Arrakis tomorrow with the advance team.",
+      "kind": "dialogue",
+      "startMs": 633680,
+      "endMs": 636160
+    },
+    {
+      "index": 63,
+      "text": "-I'd like you to take me with you. -You would?",
+      "kind": "dialogue",
+      "startMs": 637480,
+      "endMs": 640560
+    },
+    {
+      "index": 64,
+      "text": "That's too bad, cause no.",
+      "kind": "dialogue",
+      "startMs": 641960,
+      "endMs": 644200
+    },
+    {
+      "index": 65,
+      "text": "Duncan…",
+      "kind": "dialogue",
+      "startMs": 644360,
+      "endMs": 645840
+    },
+    {
+      "index": 66,
+      "text": "Are you trying to give me court-martial? What's going on?",
+      "kind": "dialogue",
+      "startMs": 646000,
+      "endMs": 650200
+    },
+    {
+      "index": 67,
+      "text": "-Can I trust you with something? -Always. You know that.",
+      "kind": "dialogue",
+      "startMs": 650360,
+      "endMs": 653960
+    },
+    {
+      "index": 68,
+      "text": "I've been having dreams.",
+      "kind": "dialogue",
+      "startMs": 659320,
+      "endMs": 661440
+    },
+    {
+      "index": 69,
+      "text": "About Arrakis and the Fremen.",
+      "kind": "dialogue",
+      "startMs": 663240,
+      "endMs": 665680
+    },
+    {
+      "index": 70,
+      "text": "Okay, so?",
+      "kind": "dialogue",
+      "startMs": 673800,
+      "endMs": 676600
+    },
+    {
+      "index": 71,
+      "text": "I saw you.",
+      "kind": "dialogue",
+      "startMs": 678000,
+      "endMs": 679120
+    },
+    {
+      "index": 72,
+      "text": "With the Fremen.",
+      "kind": "dialogue",
+      "startMs": 682120,
+      "endMs": 683840
+    },
+    {
+      "index": 73,
+      "text": "So I do find them? There you go. That's a good omen right there, right?",
+      "kind": "dialogue",
+      "startMs": 686520,
+      "endMs": 690800
+    },
+    {
+      "index": 74,
+      "text": "Lanville!",
+      "kind": "dialogue",
+      "startMs": 692720,
+      "endMs": 694320
+    },
+    {
+      "index": 75,
+      "text": "I saw you lying dead. Fallen in battle.",
+      "kind": "dialogue",
+      "startMs": 699760,
+      "endMs": 703840
+    },
+    {
+      "index": 76,
+      "text": "I felt like if I had been there you'd be alive.",
+      "kind": "dialogue",
+      "startMs": 705360,
+      "endMs": 709760
+    },
+    {
+      "index": 77,
+      "text": "First of, I'm not gonna die.",
+      "kind": "dialogue",
+      "startMs": 713877,
+      "endMs": 715271
+    },
+    {
+      "index": 78,
+      "text": "-You're not taking me seriously. -That's why you wanna come with me?",
+      "kind": "dialogue",
+      "startMs": 715371,
+      "endMs": 718477
+    },
+    {
+      "index": 79,
+      "text": "Listen, dreams make good stories, but everything important happens when we're awake, because that's where we make things happen.",
+      "kind": "dialogue",
+      "startMs": 718560,
+      "endMs": 726328
+    },
+    {
+      "index": 80,
+      "text": "-Look at you, put up some muscle? -I did?",
+      "kind": "dialogue",
+      "startMs": 726480,
+      "endMs": 729440
+    },
+    {
+      "index": 81,
+      "text": "No.",
+      "kind": "dialogue",
+      "startMs": 729600,
+      "endMs": 730800
+    },
+    {
+      "index": 82,
+      "text": "See you in Arrakis, my boy.",
+      "kind": "dialogue",
+      "startMs": 735240,
+      "endMs": 737640
+    },
+    {
+      "index": 83,
+      "text": "Father, I'd like to ask to join Duncan Idaho on a scout mission to Arrakis tomorrow.",
+      "kind": "dialogue",
+      "startMs": 770920,
+      "endMs": 774720
+    },
+    {
+      "index": 84,
+      "text": "I've studied the Fremen language. I'd be an asset.",
+      "kind": "dialogue",
+      "startMs": 775400,
+      "endMs": 777445
+    },
+    {
+      "index": 85,
+      "text": "Out of the question.",
+      "kind": "dialogue",
+      "startMs": 777560,
+      "endMs": 778649
+    },
+    {
+      "index": 86,
+      "text": "You'll travel in a few weeks to Arrakis like the rest of us.",
+      "kind": "dialogue",
+      "startMs": 778733,
+      "endMs": 781141
+    },
+    {
+      "index": 87,
+      "text": "I've been training my whole life… What is the point if I'm not allowed...",
+      "kind": "dialogue",
+      "startMs": 781225,
+      "endMs": 784076
+    },
+    {
+      "index": 88,
+      "text": "You know why, Paul. You're the future of the House Atreides.",
+      "kind": "dialogue",
+      "startMs": 784160,
+      "endMs": 788640
+    },
+    {
+      "index": 89,
+      "text": "And grandfather fought bulls for sport.",
+      "kind": "dialogue",
+      "startMs": 788800,
+      "endMs": 790840
+    },
+    {
+      "index": 90,
+      "text": "Yes, look where that got him.",
+      "kind": "dialogue",
+      "startMs": 791000,
+      "endMs": 794200
+    },
+    {
+      "index": 91,
+      "text": "I need you by my side. When we get to Arrakis we'll face enormous danger.",
+      "kind": "dialogue",
+      "startMs": 798560,
+      "endMs": 803560
+    },
+    {
+      "index": 92,
+      "text": "What danger? The Fremen? The desert?",
+      "kind": "dialogue",
+      "startMs": 803720,
+      "endMs": 807120
+    },
+    {
+      "index": 93,
+      "text": "Political danger.",
+      "kind": "dialogue",
+      "startMs": 807280,
+      "endMs": 810320
+    },
+    {
+      "index": 94,
+      "text": "The great houses look to us for leadership and this threatens the Emperor.",
+      "kind": "dialogue",
+      "startMs": 811120,
+      "endMs": 816040
+    },
+    {
+      "index": 95,
+      "text": "By taking Arrakis from the Harkonnens and making it ours he sets the stage for a war which would weaken both houses.",
+      "kind": "dialogue",
+      "startMs": 816200,
+      "endMs": 823720
+    },
+    {
+      "index": 96,
+      "text": "But if we hold firm and tap the true power of Arrakis we could be stronger than ever.",
+      "kind": "dialogue",
+      "startMs": 824960,
+      "endMs": 831080
+    },
+    {
+      "index": 97,
+      "text": "What does that mean?",
+      "kind": "dialogue",
+      "startMs": 831240,
+      "endMs": 832338
+    },
+    {
+      "index": 98,
+      "text": "Mining spice, keeping the Fremen in their place?",
+      "kind": "dialogue",
+      "startMs": 832863,
+      "endMs": 835234
+    },
+    {
+      "index": 99,
+      "text": "We'd be no better than Harkonnens.",
+      "kind": "dialogue",
+      "startMs": 835319,
+      "endMs": 836683
+    },
+    {
+      "index": 100,
+      "text": "No. By making an alliance with the Fremen.",
+      "kind": "dialogue",
+      "startMs": 836960,
+      "endMs": 840520
+    },
+    {
+      "index": 101,
+      "text": "That's what I've sent Duncan Idaho to arrange.",
+      "kind": "dialogue",
+      "startMs": 840680,
+      "endMs": 844960
+    },
+    {
+      "index": 102,
+      "text": "Here, on Caladan, we've ruled by air power and sea power.",
+      "kind": "dialogue",
+      "startMs": 845120,
+      "endMs": 848800
+    },
+    {
+      "index": 103,
+      "text": "On Arrakis, we need to cultivate desert power.",
+      "kind": "dialogue",
+      "startMs": 848960,
+      "endMs": 852600
+    },
+    {
+      "index": 104,
+      "text": "I want you sitting in on my council, learn what I do.",
+      "kind": "dialogue",
+      "startMs": 855560,
+      "endMs": 858560
+    },
+    {
+      "index": 105,
+      "text": "What if I'm not, dad?",
+      "kind": "dialogue",
+      "startMs": 858720,
+      "endMs": 861160
+    },
+    {
+      "index": 106,
+      "text": "Not what?",
+      "kind": "dialogue",
+      "startMs": 862280,
+      "endMs": 864680
+    },
+    {
+      "index": 107,
+      "text": "The future of the House Atreides.",
+      "kind": "dialogue",
+      "startMs": 864840,
+      "endMs": 867160
+    },
+    {
+      "index": 108,
+      "text": "I told my father I didn't want this either.",
+      "kind": "dialogue",
+      "startMs": 879240,
+      "endMs": 882600
+    },
+    {
+      "index": 109,
+      "text": "-I wanted to be a pilot. -You never told me that.",
+      "kind": "dialogue",
+      "startMs": 885160,
+      "endMs": 889440
+    },
+    {
+      "index": 110,
+      "text": "Your grandfather said, \"A great man doesn't seek to lead.",
+      "kind": "dialogue",
+      "startMs": 892520,
+      "endMs": 896680
+    },
+    {
+      "index": 111,
+      "text": "He's called to it. And he answers.\"",
+      "kind": "dialogue",
+      "startMs": 897520,
+      "endMs": 901280
+    },
+    {
+      "index": 112,
+      "text": "And if your answer is \"no\"",
+      "kind": "dialogue",
+      "startMs": 902240,
+      "endMs": 904160
+    },
+    {
+      "index": 113,
+      "text": "you'll still be the only thing I ever needed you to be, my son.",
+      "kind": "dialogue",
+      "startMs": 907480,
+      "endMs": 914280
+    },
+    {
+      "index": 114,
+      "text": "I found my own way to it. Maybe you'll find yours.",
+      "kind": "dialogue",
+      "startMs": 923120,
+      "endMs": 927440
+    },
+    {
+      "index": 115,
+      "text": "In their memory…",
+      "kind": "dialogue",
+      "startMs": 930120,
+      "endMs": 932040
+    },
+    {
+      "index": 116,
+      "text": "give it a try.",
+      "kind": "dialogue",
+      "startMs": 934480,
+      "endMs": 937120
+    },
+    {
+      "index": 117,
+      "text": "Don't stand with your back to the door.",
+      "kind": "dialogue",
+      "startMs": 944560,
+      "endMs": 947680
+    },
+    {
+      "index": 118,
+      "text": "How many times do we have to tell you?",
+      "kind": "dialogue",
+      "startMs": 947840,
+      "endMs": 950200
+    },
+    {
+      "index": 119,
+      "text": "I could tell it was you by your footsteps, Gurney Halleck.",
+      "kind": "dialogue",
+      "startMs": 950284,
+      "endMs": 952619
+    },
+    {
+      "index": 120,
+      "text": "Someone might imitate my stride.",
+      "kind": "dialogue",
+      "startMs": 952703,
+      "endMs": 954638
+    },
+    {
+      "index": 121,
+      "text": "I know the difference. Are you the new weapons master?",
+      "kind": "dialogue",
+      "startMs": 955200,
+      "endMs": 958193
+    },
+    {
+      "index": 122,
+      "text": "With Duncan Idaho gone, I must make do as best as I can.",
+      "kind": "dialogue",
+      "startMs": 958277,
+      "endMs": 961397
+    },
+    {
+      "index": 123,
+      "text": "Choose your blade.",
+      "kind": "dialogue",
+      "startMs": 962783,
+      "endMs": 963624
+    },
+    {
+      "index": 124,
+      "text": "I've had quite a day, Gurney. Give us a song instead.",
+      "kind": "dialogue",
+      "startMs": 963800,
+      "endMs": 968000
+    },
+    {
+      "index": 125,
+      "text": "That's rude.",
+      "kind": "dialogue",
+      "startMs": 972480,
+      "endMs": 974440
+    },
+    {
+      "index": 126,
+      "text": "Come on. Come on.",
+      "kind": "dialogue",
+      "startMs": 990240,
+      "endMs": 992800
+    },
+    {
+      "index": 127,
+      "text": "Old man.",
+      "kind": "dialogue",
+      "startMs": 992960,
+      "endMs": 994840
+    },
+    {
+      "index": 128,
+      "text": "The slow blade penetrates the shield.",
+      "kind": "dialogue",
+      "startMs": 1004880,
+      "endMs": 1007400
+    },
+    {
+      "index": 129,
+      "text": "-I'm guessing I'm not in the mood today. -Mood? What's mood got to do with it?",
+      "kind": "dialogue",
+      "startMs": 1014440,
+      "endMs": 1018320
+    },
+    {
+      "index": 130,
+      "text": "You fight when the necessity arises, no matter the mood. Now, fight!",
+      "kind": "dialogue",
+      "startMs": 1018480,
+      "endMs": 1022880
+    },
+    {
+      "index": 131,
+      "text": "Come on!",
+      "kind": "dialogue",
+      "startMs": 1027800,
+      "endMs": 1029760
+    },
+    {
+      "index": 132,
+      "text": "-I have you. -Aye.",
+      "kind": "dialogue",
+      "startMs": 1041080,
+      "endMs": 1043800
+    },
+    {
+      "index": 133,
+      "text": "But look down, my lord. You'd have joined me in death.",
+      "kind": "dialogue",
+      "startMs": 1043960,
+      "endMs": 1047480
+    },
+    {
+      "index": 134,
+      "text": "I see you found the mood.",
+      "kind": "dialogue",
+      "startMs": 1047640,
+      "endMs": 1049880
+    },
+    {
+      "index": 135,
+      "text": "-Will it be that bad? -You don't get it, do you?",
+      "kind": "dialogue",
+      "startMs": 1061760,
+      "endMs": 1065440
+    },
+    {
+      "index": 136,
+      "text": "You don't really understand the grave nature of what's happening to us.",
+      "kind": "dialogue",
+      "startMs": 1065600,
+      "endMs": 1069960
+    },
+    {
+      "index": 137,
+      "text": "For 80 years Arrakis belonged to House Harkonnen.",
+      "kind": "dialogue",
+      "startMs": 1071960,
+      "endMs": 1075480
+    },
+    {
+      "index": 138,
+      "text": "Eighty years of owning the spice fields. Can you imagine the wealth?",
+      "kind": "dialogue",
+      "startMs": 1075640,
+      "endMs": 1079760
+    },
+    {
+      "index": 139,
+      "text": "In your eyes, I need to see it in your eyes.",
+      "kind": "dialogue",
+      "startMs": 1079920,
+      "endMs": 1082463
+    },
+    {
+      "index": 140,
+      "text": "You never met Harkonners before. I have.",
+      "kind": "dialogue",
+      "startMs": 1082563,
+      "endMs": 1084495
+    },
+    {
+      "index": 141,
+      "text": "They are not human. They're brutal!",
+      "kind": "dialogue",
+      "startMs": 1084843,
+      "endMs": 1086966
+    },
+    {
+      "index": 142,
+      "text": "You have to be ready.",
+      "kind": "dialogue",
+      "startMs": 1087840,
+      "endMs": 1090400
+    },
+    {
+      "index": 143,
+      "text": "GIEDI PRIME HOMEWORLD OF HOUSE HARKONNEN",
+      "kind": "dialogue",
+      "startMs": 1101680,
+      "endMs": 1105880
+    },
+    {
+      "index": 144,
+      "text": "Lord Baron.",
+      "kind": "dialogue",
+      "startMs": 1129680,
+      "endMs": 1131400
+    },
+    {
+      "index": 145,
+      "text": "Rabban.",
+      "kind": "dialogue",
+      "startMs": 1132800,
+      "endMs": 1134360
+    },
+    {
+      "index": 146,
+      "text": "The last of our ships have left Arrakis. It's done.",
+      "kind": "dialogue",
+      "startMs": 1135120,
+      "endMs": 1139320
+    },
+    {
+      "index": 147,
+      "text": "Very good.",
+      "kind": "dialogue",
+      "startMs": 1140120,
+      "endMs": 1141920
+    },
+    {
+      "index": 148,
+      "text": "Uncle, how did we let this happen?",
+      "kind": "dialogue",
+      "startMs": 1144401,
+      "endMs": 1146131
+    },
+    {
+      "index": 149,
+      "text": "How can the Emperor take everything we've built and give it to that Duke? How?",
+      "kind": "dialogue",
+      "startMs": 1146535,
+      "endMs": 1154088
+    },
+    {
+      "index": 150,
+      "text": "Don't be too sure, it's an act of love.",
+      "kind": "dialogue",
+      "startMs": 1154800,
+      "endMs": 1158120
+    },
+    {
+      "index": 151,
+      "text": "What does he mean?",
+      "kind": "dialogue",
+      "startMs": 1159400,
+      "endMs": 1161360
+    },
+    {
+      "index": 152,
+      "text": "When is a gift not a gift?",
+      "kind": "dialogue",
+      "startMs": 1166440,
+      "endMs": 1169760
+    },
+    {
+      "index": 153,
+      "text": "The Atreides Voice is rising and the Emperor is a jealous man.",
+      "kind": "dialogue",
+      "startMs": 1170840,
+      "endMs": 1178040
+    },
+    {
+      "index": 154,
+      "text": "A dangerous, jealous man.",
+      "kind": "dialogue",
+      "startMs": 1179720,
+      "endMs": 1182400
+    },
+    {
+      "index": 155,
+      "text": "Paul…",
+      "kind": "dialogue",
+      "startMs": 1251040,
+      "endMs": 1252840
+    },
+    {
+      "index": 156,
+      "text": "Paul, wake up.",
+      "kind": "dialogue",
+      "startMs": 1253680,
+      "endMs": 1255600
+    },
+    {
+      "index": 157,
+      "text": "-What's wrong? -Get dressed and come with me.",
+      "kind": "dialogue",
+      "startMs": 1261080,
+      "endMs": 1264920
+    },
+    {
+      "index": 158,
+      "text": "What is this?",
+      "kind": "dialogue",
+      "startMs": 1283560,
+      "endMs": 1284920
+    },
+    {
+      "index": 159,
+      "text": "The Reverend Mother Gaius Helen Mohiam is here.",
+      "kind": "dialogue",
+      "startMs": 1285080,
+      "endMs": 1287530
+    },
+    {
+      "index": 160,
+      "text": "She was my teacher at the Bene Gesserit school.",
+      "kind": "dialogue",
+      "startMs": 1288108,
+      "endMs": 1290297
+    },
+    {
+      "index": 161,
+      "text": "She's now Truthsayer to the Emperor himself.",
+      "kind": "dialogue",
+      "startMs": 1290381,
+      "endMs": 1293020
+    },
+    {
+      "index": 162,
+      "text": "She would like to meet you.",
+      "kind": "dialogue",
+      "startMs": 1293712,
+      "endMs": 1295627
+    },
+    {
+      "index": 163,
+      "text": "Why?",
+      "kind": "dialogue",
+      "startMs": 1295885,
+      "endMs": 1297001
+    },
+    {
+      "index": 164,
+      "text": "She wants to know about your dreams.",
+      "kind": "dialogue",
+      "startMs": 1297706,
+      "endMs": 1300436
+    },
+    {
+      "index": 165,
+      "text": "How does she know about my dreams?",
+      "kind": "dialogue",
+      "startMs": 1301360,
+      "endMs": 1304600
+    },
+    {
+      "index": 166,
+      "text": "-And why is Dr. Yueh here? -He only needs a moment.",
+      "kind": "dialogue",
+      "startMs": 1305520,
+      "endMs": 1308960
+    },
+    {
+      "index": 167,
+      "text": "Hello, young master.",
+      "kind": "dialogue",
+      "startMs": 1309503,
+      "endMs": 1310924
+    },
+    {
+      "index": 168,
+      "text": "Your mother asked me to check your vitals.",
+      "kind": "dialogue",
+      "startMs": 1311629,
+      "endMs": 1314247
+    },
+    {
+      "index": 169,
+      "text": "What's happening?",
+      "kind": "dialogue",
+      "startMs": 1319600,
+      "endMs": 1321360
+    },
+    {
+      "index": 170,
+      "text": "Bene Gesserit claims to serve the greater good.",
+      "kind": "dialogue",
+      "startMs": 1324000,
+      "endMs": 1328440
+    },
+    {
+      "index": 171,
+      "text": "But with all due respect to your mother, they also serve their own agenda.",
+      "kind": "dialogue",
+      "startMs": 1328600,
+      "endMs": 1336120
+    },
+    {
+      "index": 172,
+      "text": "What are you saying?",
+      "kind": "dialogue",
+      "startMs": 1337040,
+      "endMs": 1338720
+    },
+    {
+      "index": 173,
+      "text": "Be careful.",
+      "kind": "dialogue",
+      "startMs": 1338880,
+      "endMs": 1340800
+    },
+    {
+      "index": 174,
+      "text": "His heart is strong as ever, my lady.",
+      "kind": "dialogue",
+      "startMs": 1341720,
+      "endMs": 1344600
+    },
+    {
+      "index": 175,
+      "text": "Not a word of this to anyone.",
+      "kind": "dialogue",
+      "startMs": 1346080,
+      "endMs": 1348120
+    },
+    {
+      "index": 176,
+      "text": "Paul…",
+      "kind": "dialogue",
+      "startMs": 1358000,
+      "endMs": 1359440
+    },
+    {
+      "index": 177,
+      "text": "Remember your training.",
+      "kind": "dialogue",
+      "startMs": 1362880,
+      "endMs": 1366120
+    },
+    {
+      "index": 178,
+      "text": "Who are you?",
+      "kind": "dialogue",
+      "startMs": 1385600,
+      "endMs": 1390720
+    },
+    {
+      "index": 179,
+      "text": "Defiance in the eyes, like his father.",
+      "kind": "dialogue",
+      "startMs": 1395040,
+      "endMs": 1398743
+    },
+    {
+      "index": 180,
+      "text": "Leave us.",
+      "kind": "dialogue",
+      "startMs": 1398910,
+      "endMs": 1399793
+    },
+    {
+      "index": 181,
+      "text": "You must do everything the Mother Helen Mohiam tells you.",
+      "kind": "dialogue",
+      "startMs": 1400767,
+      "endMs": 1403840
+    },
+    {
+      "index": 182,
+      "text": "You dismiss my mother in her own house.",
+      "kind": "dialogue",
+      "startMs": 1405840,
+      "endMs": 1407960
+    },
+    {
+      "index": 183,
+      "text": "Come here. Kneel.",
+      "kind": "dialogue",
+      "startMs": 1408120,
+      "endMs": 1410360
+    },
+    {
+      "index": 184,
+      "text": "How dare you use the Voice on me?",
+      "kind": "dialogue",
+      "startMs": 1414520,
+      "endMs": 1417520
+    },
+    {
+      "index": 185,
+      "text": "Put your right hand in the box.",
+      "kind": "dialogue",
+      "startMs": 1423640,
+      "endMs": 1426080
+    },
+    {
+      "index": 186,
+      "text": "Your mother bade you obey me.",
+      "kind": "dialogue",
+      "startMs": 1426810,
+      "endMs": 1429000
+    },
+    {
+      "index": 187,
+      "text": "I hold at your neck the Gom Jabbar, a poison needle, instant death.",
+      "kind": "dialogue",
+      "startMs": 1437360,
+      "endMs": 1442920
+    },
+    {
+      "index": 188,
+      "text": "The test is simple.",
+      "kind": "dialogue",
+      "startMs": 1444360,
+      "endMs": 1445340
+    },
+    {
+      "index": 189,
+      "text": "Remove your hand from the box, and you die.",
+      "kind": "dialogue",
+      "startMs": 1445850,
+      "endMs": 1448958
+    },
+    {
+      "index": 190,
+      "text": "What's in the box?",
+      "kind": "dialogue",
+      "startMs": 1450700,
+      "endMs": 1453520
+    },
+    {
+      "index": 191,
+      "text": "Pain.",
+      "kind": "dialogue",
+      "startMs": 1453680,
+      "endMs": 1455440
+    },
+    {
+      "index": 192,
+      "text": "No need to call the guards.",
+      "kind": "dialogue",
+      "startMs": 1457040,
+      "endMs": 1459160
+    },
+    {
+      "index": 193,
+      "text": "Your mother stands behind that door. No one will get past her.",
+      "kind": "dialogue",
+      "startMs": 1459320,
+      "endMs": 1462520
+    },
+    {
+      "index": 194,
+      "text": "Why are you doing this?",
+      "kind": "dialogue",
+      "startMs": 1469440,
+      "endMs": 1472080
+    },
+    {
+      "index": 195,
+      "text": "An animal caught in a trap will gnaw off its own leg to escape.",
+      "kind": "dialogue",
+      "startMs": 1472240,
+      "endMs": 1476160
+    },
+    {
+      "index": 196,
+      "text": "What will you do?",
+      "kind": "dialogue",
+      "startMs": 1476320,
+      "endMs": 1478120
+    },
+    {
+      "index": 197,
+      "text": "Silence.",
+      "kind": "dialogue",
+      "startMs": 1509320,
+      "endMs": 1510320
+    },
+    {
+      "index": 198,
+      "text": "I must not fear.",
+      "kind": "dialogue",
+      "startMs": 1519360,
+      "endMs": 1521640
+    },
+    {
+      "index": 199,
+      "text": "I must not fear.",
+      "kind": "dialogue",
+      "startMs": 1523011,
+      "endMs": 1524241
+    },
+    {
+      "index": 200,
+      "text": "Fear is the mind-killer.",
+      "kind": "dialogue",
+      "startMs": 1530440,
+      "endMs": 1532200
+    },
+    {
+      "index": 201,
+      "text": "Fear is the little death that brings obliteration.",
+      "kind": "dialogue",
+      "startMs": 1534600,
+      "endMs": 1537720
+    },
+    {
+      "index": 202,
+      "text": "I will face my fear and I will permit it to pass over me and through me.",
+      "kind": "dialogue",
+      "startMs": 1541164,
+      "endMs": 1544057
+    },
+    {
+      "index": 203,
+      "text": "And when it has gone past…",
+      "kind": "dialogue",
+      "startMs": 1557800,
+      "endMs": 1559360
+    },
+    {
+      "index": 204,
+      "text": "I will turn the inner eye to see its path.",
+      "kind": "dialogue",
+      "startMs": 1567440,
+      "endMs": 1570480
+    },
+    {
+      "index": 205,
+      "text": "Where the fear has gone there will be nothing.",
+      "kind": "dialogue",
+      "startMs": 1574560,
+      "endMs": 1577800
+    },
+    {
+      "index": 206,
+      "text": "Only I will remain.",
+      "kind": "dialogue",
+      "startMs": 1582520,
+      "endMs": 1584400
+    },
+    {
+      "index": 207,
+      "text": "Enough.",
+      "kind": "dialogue",
+      "startMs": 1588268,
+      "endMs": 1589160
+    },
+    {
+      "index": 208,
+      "text": "Like sifting sand through a screen, we sift people.",
+      "kind": "dialogue",
+      "startMs": 1605440,
+      "endMs": 1609840
+    },
+    {
+      "index": 209,
+      "text": "If you had been unable to control your impulses like an animal, we could not have let you live.",
+      "kind": "dialogue",
+      "startMs": 1610680,
+      "endMs": 1616432
+    },
+    {
+      "index": 210,
+      "text": "You inherit too much power.",
+      "kind": "dialogue",
+      "startMs": 1617392,
+      "endMs": 1619760
+    },
+    {
+      "index": 211,
+      "text": "-What, because I'm a Duke's son? -Because you are Jessica's son.",
+      "kind": "dialogue",
+      "startMs": 1619920,
+      "endMs": 1623720
+    },
+    {
+      "index": 212,
+      "text": "You have more than one birthright, boy.",
+      "kind": "dialogue",
+      "startMs": 1623880,
+      "endMs": 1626560
+    },
+    {
+      "index": 213,
+      "text": "Jessica.",
+      "kind": "dialogue",
+      "startMs": 1627800,
+      "endMs": 1628800
+    },
+    {
+      "index": 214,
+      "text": "You've been training him in a Way.",
+      "kind": "dialogue",
+      "startMs": 1635720,
+      "endMs": 1637760
+    },
+    {
+      "index": 215,
+      "text": "-Tell me about these dreams. -I had one tonight.",
+      "kind": "dialogue",
+      "startMs": 1642160,
+      "endMs": 1645960
+    },
+    {
+      "index": 216,
+      "text": "What did you see?",
+      "kind": "dialogue",
+      "startMs": 1646120,
+      "endMs": 1648080
+    },
+    {
+      "index": 217,
+      "text": "-A girl on Arrakis. -Have you dreamt of her before?",
+      "kind": "dialogue",
+      "startMs": 1649760,
+      "endMs": 1653920
+    },
+    {
+      "index": 218,
+      "text": "Many times.",
+      "kind": "dialogue",
+      "startMs": 1657960,
+      "endMs": 1660120
+    },
+    {
+      "index": 219,
+      "text": "Do you often dream things that happen just as you dreamt them?",
+      "kind": "dialogue",
+      "startMs": 1661920,
+      "endMs": 1664880
+    },
+    {
+      "index": 220,
+      "text": "Not exactly.",
+      "kind": "dialogue",
+      "startMs": 1668480,
+      "endMs": 1671040
+    },
+    {
+      "index": 221,
+      "text": "Goodbye, young human. I hope you'll live.",
+      "kind": "dialogue",
+      "startMs": 1672800,
+      "endMs": 1676800
+    },
+    {
+      "index": 222,
+      "text": "Did you have to go that far?",
+      "kind": "dialogue",
+      "startMs": 1684520,
+      "endMs": 1686560
+    },
+    {
+      "index": 223,
+      "text": "You chose to train him in the Way in defiance of the rule.",
+      "kind": "dialogue",
+      "startMs": 1686720,
+      "endMs": 1690120
+    },
+    {
+      "index": 224,
+      "text": "He wields our power. He had to be tested to the limits.",
+      "kind": "dialogue",
+      "startMs": 1690280,
+      "endMs": 1693640
+    },
+    {
+      "index": 225,
+      "text": "So much potential wasted in the male.",
+      "kind": "dialogue",
+      "startMs": 1694760,
+      "endMs": 1697010
+    },
+    {
+      "index": 226,
+      "text": "You were told to bear only daughters, but you and your pride thought you could produce the Kwisatz Haderach.",
+      "kind": "dialogue",
+      "startMs": 1697903,
+      "endMs": 1702980
+    },
+    {
+      "index": 227,
+      "text": "Was I wrong?",
+      "kind": "dialogue",
+      "startMs": 1703064,
+      "endMs": 1704271
+    },
+    {
+      "index": 228,
+      "text": "You're lucky he didn't die in that room.",
+      "kind": "dialogue",
+      "startMs": 1704355,
+      "endMs": 1706575
+    },
+    {
+      "index": 229,
+      "text": "If he is The One he has a long way to go.",
+      "kind": "dialogue",
+      "startMs": 1707428,
+      "endMs": 1709483
+    },
+    {
+      "index": 230,
+      "text": "His sight is barely awakened and now he goes into the fire.",
+      "kind": "dialogue",
+      "startMs": 1709567,
+      "endMs": 1713560
+    },
+    {
+      "index": 231,
+      "text": "But our plans are measured in centuries.",
+      "kind": "dialogue",
+      "startMs": 1713720,
+      "endMs": 1715963
+    },
+    {
+      "index": 232,
+      "text": "We have other prospects if he fails his promise.",
+      "kind": "dialogue",
+      "startMs": 1716047,
+      "endMs": 1719519
+    },
+    {
+      "index": 233,
+      "text": "Do you see so little hope?",
+      "kind": "dialogue",
+      "startMs": 1722560,
+      "endMs": 1724760
+    },
+    {
+      "index": 234,
+      "text": "On Arrakis, we have done all we can for you.",
+      "kind": "dialogue",
+      "startMs": 1724920,
+      "endMs": 1727880
+    },
+    {
+      "index": 235,
+      "text": "The path has been laid. Let's hope he doesn't squander it.",
+      "kind": "dialogue",
+      "startMs": 1728040,
+      "endMs": 1731760
+    },
+    {
+      "index": 236,
+      "text": "Paul…",
+      "kind": "dialogue",
+      "startMs": 1777280,
+      "endMs": 1778440
+    },
+    {
+      "index": 237,
+      "text": "What does it mean?",
+      "kind": "dialogue",
+      "startMs": 1779480,
+      "endMs": 1782080
+    },
+    {
+      "index": 238,
+      "text": "-That I can be The One? -You heard?",
+      "kind": "dialogue",
+      "startMs": 1782240,
+      "endMs": 1785080
+    },
+    {
+      "index": 239,
+      "text": "The Bene Gesserit serve as powerful partners to the great houses, but there's more to it.",
+      "kind": "dialogue",
+      "startMs": 1788440,
+      "endMs": 1794186
+    },
+    {
+      "index": 240,
+      "text": "You stir the politics on the Imperium from the shadows.",
+      "kind": "dialogue",
+      "startMs": 1794280,
+      "endMs": 1799160
+    },
+    {
+      "index": 241,
+      "text": "-I know. -You don't know everything.",
+      "kind": "dialogue",
+      "startMs": 1799320,
+      "endMs": 1802240
+    },
+    {
+      "index": 242,
+      "text": "For thousands of years, we've been carefully crossing bloodlines to bring forth...",
+      "kind": "dialogue",
+      "startMs": 1802396,
+      "endMs": 1808305
+    },
+    {
+      "index": 243,
+      "text": "The One?",
+      "kind": "dialogue",
+      "startMs": 1808440,
+      "endMs": 1810000
+    },
+    {
+      "index": 244,
+      "text": "A mind…",
+      "kind": "dialogue",
+      "startMs": 1810160,
+      "endMs": 1812160
+    },
+    {
+      "index": 245,
+      "text": "powerful enough to breach space and time, past and future…",
+      "kind": "dialogue",
+      "startMs": 1813800,
+      "endMs": 1820080
+    },
+    {
+      "index": 246,
+      "text": "who can help us into a better future.",
+      "kind": "dialogue",
+      "startMs": 1822480,
+      "endMs": 1825600
+    },
+    {
+      "index": 247,
+      "text": "We think he's very close now.",
+      "kind": "dialogue",
+      "startMs": 1825760,
+      "endMs": 1828640
+    },
+    {
+      "index": 248,
+      "text": "Some believe he is here.",
+      "kind": "dialogue",
+      "startMs": 1830280,
+      "endMs": 1832920
+    },
+    {
+      "index": 249,
+      "text": "All part of the plan.",
+      "kind": "dialogue",
+      "startMs": 1836080,
+      "endMs": 1840160
+    },
+    {
+      "index": 250,
+      "text": "Shields.",
+      "kind": "dialogue",
+      "startMs": 1969640,
+      "endMs": 1970960
+    },
+    {
+      "index": 251,
+      "text": "\"My lungs taste the air of Time, Blown past falling sands.\"",
+      "kind": "dialogue",
+      "startMs": 2011600,
+      "endMs": 2015680
+    },
+    {
+      "index": 252,
+      "text": "Thufir Hawat.",
+      "kind": "dialogue",
+      "startMs": 2058320,
+      "endMs": 2059480
+    },
+    {
+      "index": 253,
+      "text": "Young master, how does it feel to walk on the new world?",
+      "kind": "dialogue",
+      "startMs": 2063840,
+      "endMs": 2067560
+    },
+    {
+      "index": 254,
+      "text": "Exciting, to say the least.",
+      "kind": "dialogue",
+      "startMs": 2067720,
+      "endMs": 2070120
+    },
+    {
+      "index": 255,
+      "text": "-My Lord. -How are you, old friend?",
+      "kind": "dialogue",
+      "startMs": 2070280,
+      "endMs": 2072960
+    },
+    {
+      "index": 256,
+      "text": "My advance team has secured the city.",
+      "kind": "dialogue",
+      "startMs": 2074040,
+      "endMs": 2076259
+    },
+    {
+      "index": 257,
+      "text": "We're still smoothing out a few rough spots.",
+      "kind": "dialogue",
+      "startMs": 2076343,
+      "endMs": 2078116
+    },
+    {
+      "index": 258,
+      "text": "My Lady.",
+      "kind": "dialogue",
+      "startMs": 2080320,
+      "endMs": 2081600
+    },
+    {
+      "index": 259,
+      "text": "Lisan al-Gaib!",
+      "kind": "dialogue",
+      "startMs": 2086000,
+      "endMs": 2088400
+    },
+    {
+      "index": 260,
+      "text": "Lisan al-Gaib!",
+      "kind": "dialogue",
+      "startMs": 2103200,
+      "endMs": 2105800
+    },
+    {
+      "index": 261,
+      "text": "Don't be fooled by the welcome.",
+      "kind": "dialogue",
+      "startMs": 2121723,
+      "endMs": 2123523
+    },
+    {
+      "index": 262,
+      "text": "They follow their old master's rules, mandatory attendancy.",
+      "kind": "dialogue",
+      "startMs": 2123607,
+      "endMs": 2126472
+    },
+    {
+      "index": 263,
+      "text": "That's Harkonnen love out there.",
+      "kind": "dialogue",
+      "startMs": 2126556,
+      "endMs": 2128920
+    },
+    {
+      "index": 264,
+      "text": "Atreides!",
+      "kind": "dialogue",
+      "startMs": 2134360,
+      "endMs": 2135680
+    },
+    {
+      "index": 265,
+      "text": "Let's get you out of the sun.",
+      "kind": "dialogue",
+      "startMs": 2148183,
+      "endMs": 2150100
+    },
+    {
+      "index": 266,
+      "text": "The heat can kill in this place.",
+      "kind": "dialogue",
+      "startMs": 2150832,
+      "endMs": 2152719
+    },
+    {
+      "index": 267,
+      "text": "They were pointing at us.",
+      "kind": "dialogue",
+      "startMs": 2168850,
+      "endMs": 2170425
+    },
+    {
+      "index": 268,
+      "text": "What were they shouting?",
+      "kind": "dialogue",
+      "startMs": 2171263,
+      "endMs": 2172235
+    },
+    {
+      "index": 269,
+      "text": "Lisan al-Gaib. \"The Voice from the Outer World.\"",
+      "kind": "dialogue",
+      "startMs": 2172916,
+      "endMs": 2176516
+    },
+    {
+      "index": 270,
+      "text": "It's their name for \"messiah.\"",
+      "kind": "dialogue",
+      "startMs": 2176600,
+      "endMs": 2178049
+    },
+    {
+      "index": 271,
+      "text": "That means that Bene Gesserit have done a work here.",
+      "kind": "dialogue",
+      "startMs": 2179533,
+      "endMs": 2181828
+    },
+    {
+      "index": 272,
+      "text": "Planting superstitions?",
+      "kind": "dialogue",
+      "startMs": 2182680,
+      "endMs": 2184484
+    },
+    {
+      "index": 273,
+      "text": "Preparing the way, Paul.",
+      "kind": "dialogue",
+      "startMs": 2185120,
+      "endMs": 2186839
+    },
+    {
+      "index": 274,
+      "text": "These people have waited for centuries for the Lisan al-Gaib.",
+      "kind": "dialogue",
+      "startMs": 2187880,
+      "endMs": 2192160
+    },
+    {
+      "index": 275,
+      "text": "They see you, they see the signs.",
+      "kind": "dialogue",
+      "startMs": 2192320,
+      "endMs": 2196120
+    },
+    {
+      "index": 276,
+      "text": "They see what they've been told to see.",
+      "kind": "dialogue",
+      "startMs": 2198720,
+      "endMs": 2201760
+    },
+    {
+      "index": 277,
+      "text": "We're good to go.",
+      "kind": "dialogue",
+      "startMs": 2205280,
+      "endMs": 2206600
+    },
+    {
+      "index": 278,
+      "text": "Shield wall, protects the city from the weather and the worms.",
+      "kind": "dialogue",
+      "startMs": 2248400,
+      "endMs": 2252920
+    },
+    {
+      "index": 279,
+      "text": "The locals call the big one the \"Hand of God.\"",
+      "kind": "dialogue",
+      "startMs": 2298200,
+      "endMs": 2300680
+    },
+    {
+      "index": 280,
+      "text": "Well, the Hand of God is wreaking havoc on our com system.",
+      "kind": "dialogue",
+      "startMs": 2302480,
+      "endMs": 2306360
+    },
+    {
+      "index": 281,
+      "text": "It's so quiet.",
+      "kind": "dialogue",
+      "startMs": 2309480,
+      "endMs": 2311920
+    },
+    {
+      "index": 282,
+      "text": "Yeah. That's what worries me too.",
+      "kind": "dialogue",
+      "startMs": 2312080,
+      "endMs": 2315680
+    },
+    {
+      "index": 283,
+      "text": "There's a space port, and in that plump of dust there's a spice refinery.",
+      "kind": "dialogue",
+      "startMs": 2322320,
+      "endMs": 2326597
+    },
+    {
+      "index": 284,
+      "text": "Our two most vulnerable points. I want you guarding them.",
+      "kind": "dialogue",
+      "startMs": 2326680,
+      "endMs": 2330000
+    },
+    {
+      "index": 285,
+      "text": "If we can't refine spice and ship it off to the world, we're dead here.",
+      "kind": "dialogue",
+      "startMs": 2330160,
+      "endMs": 2334040
+    },
+    {
+      "index": 286,
+      "text": "The sun is getting too high. We need to seal the doors.",
+      "kind": "dialogue",
+      "startMs": 2335120,
+      "endMs": 2338520
+    },
+    {
+      "index": 287,
+      "text": "What do they say about this hell hole again?",
+      "kind": "dialogue",
+      "startMs": 2341080,
+      "endMs": 2344160
+    },
+    {
+      "index": 288,
+      "text": "\"It's a shower, you scrub your ass with sand,\" My Lord, that's what they say.",
+      "kind": "dialogue",
+      "startMs": 2344320,
+      "endMs": 2347740
+    },
+    {
+      "index": 289,
+      "text": "That's what they say.",
+      "kind": "dialogue",
+      "startMs": 2348040,
+      "endMs": 2349920
+    },
+    {
+      "index": 290,
+      "text": "Candidates for a house keeper, my lady.",
+      "kind": "dialogue",
+      "startMs": 2353920,
+      "endMs": 2357240
+    },
+    {
+      "index": 291,
+      "text": "-What is your name? -Shadout Mapes, my lady.",
+      "kind": "dialogue",
+      "startMs": 2371840,
+      "endMs": 2374728
+    },
+    {
+      "index": 292,
+      "text": "The rest of you may go. Thank you.",
+      "kind": "dialogue",
+      "startMs": 2376920,
+      "endMs": 2379920
+    },
+    {
+      "index": 293,
+      "text": "Shadout.",
+      "kind": "dialogue",
+      "startMs": 2382120,
+      "endMs": 2383680
+    },
+    {
+      "index": 294,
+      "text": "It's an old chakobsa word.",
+      "kind": "dialogue",
+      "startMs": 2383840,
+      "endMs": 2386560
+    },
+    {
+      "index": 295,
+      "text": "\"Well dipper.\"",
+      "kind": "dialogue",
+      "startMs": 2386720,
+      "endMs": 2388227
+    },
+    {
+      "index": 296,
+      "text": "You are Fremen.",
+      "kind": "dialogue",
+      "startMs": 2389278,
+      "endMs": 2390250
+    },
+    {
+      "index": 297,
+      "text": "-You know the ancient tongues? -I know many things.",
+      "kind": "dialogue",
+      "startMs": 2390360,
+      "endMs": 2393360
+    },
+    {
+      "index": 298,
+      "text": "I know that you have a weapon concealed in your bodies.",
+      "kind": "dialogue",
+      "startMs": 2393520,
+      "endMs": 2396800
+    },
+    {
+      "index": 299,
+      "text": "Wait.",
+      "kind": "dialogue",
+      "startMs": 2396960,
+      "endMs": 2398360
+    },
+    {
+      "index": 300,
+      "text": "If you mean to harm me, I must warn you whatever you're hiding, it won't be enough.",
+      "kind": "dialogue",
+      "startMs": 2398520,
+      "endMs": 2406280
+    },
+    {
+      "index": 301,
+      "text": "My weapon is meant as a gift if you are truly The One.",
+      "kind": "dialogue",
+      "startMs": 2407080,
+      "endMs": 2412840
+    },
+    {
+      "index": 302,
+      "text": "Do you know this?",
+      "kind": "dialogue",
+      "startMs": 2427400,
+      "endMs": 2429840
+    },
+    {
+      "index": 303,
+      "text": "It's a crysknife.",
+      "kind": "dialogue",
+      "startMs": 2430000,
+      "endMs": 2431760
+    },
+    {
+      "index": 304,
+      "text": "Do you know its meaning?",
+      "kind": "dialogue",
+      "startMs": 2435120,
+      "endMs": 2436640
+    },
+    {
+      "index": 305,
+      "text": "Be ready.",
+      "kind": "dialogue",
+      "startMs": 2436800,
+      "endMs": 2438600
+    },
+    {
+      "index": 306,
+      "text": "It's a maker.",
+      "kind": "dialogue",
+      "startMs": 2440560,
+      "endMs": 2442240
+    },
+    {
+      "index": 307,
+      "text": "A maker of the deep desert.",
+      "kind": "dialogue",
+      "startMs": 2447520,
+      "endMs": 2450280
+    },
+    {
+      "index": 308,
+      "text": "When you have lived with a prophecy for so long the moment of revelation is a shock.",
+      "kind": "dialogue",
+      "startMs": 2452440,
+      "endMs": 2456650
+    },
+    {
+      "index": 309,
+      "text": "Lisan al-Gaib. The mother and the son.",
+      "kind": "dialogue",
+      "startMs": 2456960,
+      "endMs": 2460760
+    },
+    {
+      "index": 310,
+      "text": "It is yours.",
+      "kind": "dialogue",
+      "startMs": 2466680,
+      "endMs": 2469200
+    },
+    {
+      "index": 311,
+      "text": "Tooth of Shai-Hulud.",
+      "kind": "dialogue",
+      "startMs": 2469920,
+      "endMs": 2472960
+    },
+    {
+      "index": 312,
+      "text": "Hello.",
+      "kind": "dialogue",
+      "startMs": 2518440,
+      "endMs": 2519800
+    },
+    {
+      "index": 313,
+      "text": "You shouldn't be out here at this time of the day.",
+      "kind": "dialogue",
+      "startMs": 2522080,
+      "endMs": 2525240
+    },
+    {
+      "index": 314,
+      "text": "They are out here.",
+      "kind": "dialogue",
+      "startMs": 2526600,
+      "endMs": 2528400
+    },
+    {
+      "index": 315,
+      "text": "Fremen pilgrims. They don't care about heat stroke.",
+      "kind": "dialogue",
+      "startMs": 2529480,
+      "endMs": 2533280
+    },
+    {
+      "index": 316,
+      "text": "I didn't know date palms could even be found out here.",
+      "kind": "dialogue",
+      "startMs": 2535320,
+      "endMs": 2538240
+    },
+    {
+      "index": 317,
+      "text": "These aren't indigenous. They can't survive without me.",
+      "kind": "dialogue",
+      "startMs": 2538400,
+      "endMs": 2543160
+    },
+    {
+      "index": 318,
+      "text": "Each one of these drinks every day the equivalent of five man.",
+      "kind": "dialogue",
+      "startMs": 2543320,
+      "endMs": 2547360
+    },
+    {
+      "index": 319,
+      "text": "Twenty palm trees. A hundred lives.",
+      "kind": "dialogue",
+      "startMs": 2549720,
+      "endMs": 2553680
+    },
+    {
+      "index": 320,
+      "text": "-Should we remove them? Save the water? -No, no.",
+      "kind": "dialogue",
+      "startMs": 2555080,
+      "endMs": 2558080
+    },
+    {
+      "index": 321,
+      "text": "These are sacred.",
+      "kind": "dialogue",
+      "startMs": 2558240,
+      "endMs": 2560400
+    },
+    {
+      "index": 322,
+      "text": "Old dream.",
+      "kind": "dialogue",
+      "startMs": 2564160,
+      "endMs": 2566160
+    },
+    {
+      "index": 323,
+      "text": "The largest and the most dangerous organism on Arrakis is the sandworm.",
+      "kind": "dialogue",
+      "startMs": 2573160,
+      "endMs": 2578080
+    },
+    {
+      "index": 324,
+      "text": "Capable of reaching 400 meters in length.",
+      "kind": "dialogue",
+      "startMs": 2578240,
+      "endMs": 2582000
+    },
+    {
+      "index": 325,
+      "text": "To avoid making rhythmic noises which attract the sandworms, the Fremen cross desert spaces using the sand walk, a dance-like motion with irregular rhythm which emulates the natural sounds of the desert.",
+      "kind": "dialogue",
+      "startMs": 2582160,
+      "endMs": 2595709
+    },
+    {
+      "index": 326,
+      "text": "What scant plant life exists on Arrakis is thanks to the Fremen, who have cultivated deep-rooted terrain plants, such as saguaro, burrobush, sand verbena and incense bush.",
+      "kind": "dialogue",
+      "startMs": 2596960,
+      "endMs": 2610920
+    },
+    {
+      "index": 327,
+      "text": "The shepherd's tree has the deepest documented roots, stretching more than 450 feet deep.",
+      "kind": "dialogue",
+      "startMs": 2611080,
+      "endMs": 2617280
+    },
+    {
+      "index": 328,
+      "text": "These plants cling to life in a parched nutrient-poor landscape.",
+      "kind": "dialogue",
+      "startMs": 2618640,
+      "endMs": 2623800
+    },
+    {
+      "index": 329,
+      "text": "It's a hunter-seeker. The operator must be nearby.",
+      "kind": "dialogue",
+      "startMs": 2691120,
+      "endMs": 2694640
+    },
+    {
+      "index": 330,
+      "text": "The Harkonnen agent was cemented into that hole six weeks ago.",
+      "kind": "dialogue",
+      "startMs": 2699440,
+      "endMs": 2702840
+    },
+    {
+      "index": 331,
+      "text": "Manned the hunter-seeker through a water pipe inside the walls.",
+      "kind": "dialogue",
+      "startMs": 2702940,
+      "endMs": 2705480
+    },
+    {
+      "index": 332,
+      "text": "Sir, I failed you today. There's no excuse.",
+      "kind": "dialogue",
+      "startMs": 2707040,
+      "endMs": 2709154
+    },
+    {
+      "index": 333,
+      "text": "You have my resignation.",
+      "kind": "dialogue",
+      "startMs": 2709254,
+      "endMs": 2710796
+    },
+    {
+      "index": 334,
+      "text": "-You'd deprive us of your talents? -Sir, my honor demands...",
+      "kind": "dialogue",
+      "startMs": 2710880,
+      "endMs": 2713800
+    },
+    {
+      "index": 335,
+      "text": "They tried to take the life of my son!",
+      "kind": "dialogue",
+      "startMs": 2713960,
+      "endMs": 2716600
+    },
+    {
+      "index": 336,
+      "text": "I don't give a damn about your honor. You want absolution? Go catch some spies.",
+      "kind": "dialogue",
+      "startMs": 2716760,
+      "endMs": 2720371
+    },
+    {
+      "index": 337,
+      "text": "Your Grace.",
+      "kind": "dialogue",
+      "startMs": 2720471,
+      "endMs": 2721798
+    },
+    {
+      "index": 338,
+      "text": "The thing must leave.",
+      "kind": "dialogue",
+      "startMs": 2728880,
+      "endMs": 2731000
+    },
+    {
+      "index": 339,
+      "text": "You can speak without fear. Our pet doesn't understand your language.",
+      "kind": "dialogue",
+      "startMs": 2731160,
+      "endMs": 2735800
+    },
+    {
+      "index": 340,
+      "text": "Get out!",
+      "kind": "dialogue",
+      "startMs": 2735960,
+      "endMs": 2737720
+    },
+    {
+      "index": 341,
+      "text": "It understands. Activate silence.",
+      "kind": "dialogue",
+      "startMs": 2741640,
+      "endMs": 2744640
+    },
+    {
+      "index": 342,
+      "text": "What is the Emperor's message?",
+      "kind": "dialogue",
+      "startMs": 2748840,
+      "endMs": 2751960
+    },
+    {
+      "index": 343,
+      "text": "He will strengthen your hand.",
+      "kind": "dialogue",
+      "startMs": 2752080,
+      "endMs": 2755000
+    },
+    {
+      "index": 344,
+      "text": "With his Sardaukar army…",
+      "kind": "dialogue",
+      "startMs": 2756880,
+      "endMs": 2758033
+    },
+    {
+      "index": 345,
+      "text": "It must never be known.",
+      "kind": "dialogue",
+      "startMs": 2759440,
+      "endMs": 2761120
+    },
+    {
+      "index": 346,
+      "text": "There's no satellites over Arrakis. The Atreides would die in the dark.",
+      "kind": "dialogue",
+      "startMs": 2761960,
+      "endMs": 2768000
+    },
+    {
+      "index": 347,
+      "text": "On that matter.",
+      "kind": "dialogue",
+      "startMs": 2768160,
+      "endMs": 2769789
+    },
+    {
+      "index": 348,
+      "text": "Duke Leto Atreides means nothing to our order.",
+      "kind": "dialogue",
+      "startMs": 2770062,
+      "endMs": 2773036
+    },
+    {
+      "index": 349,
+      "text": "But his wife is under our protection, and by extension, her son.",
+      "kind": "dialogue",
+      "startMs": 2773120,
+      "endMs": 2777040
+    },
+    {
+      "index": 350,
+      "text": "Allow them the dignity of exile.",
+      "kind": "dialogue",
+      "startMs": 2777200,
+      "endMs": 2779880
+    },
+    {
+      "index": 351,
+      "text": "House Harkonnen would never dream of violating the sanctity of your order.",
+      "kind": "dialogue",
+      "startMs": 2784200,
+      "endMs": 2789520
+    },
+    {
+      "index": 352,
+      "text": "I give you my word. We would not harm them.",
+      "kind": "dialogue",
+      "startMs": 2789680,
+      "endMs": 2793720
+    },
+    {
+      "index": 353,
+      "text": "-If the Duke's son lives... -No Atreides will live.",
+      "kind": "dialogue",
+      "startMs": 2812400,
+      "endMs": 2816840
+    },
+    {
+      "index": 354,
+      "text": "My Lord, you gave your word to the witch. And she sees too much.",
+      "kind": "dialogue",
+      "startMs": 2817000,
+      "endMs": 2819800
+    },
+    {
+      "index": 355,
+      "text": "I said I would not harm them. And I shall not.",
+      "kind": "dialogue",
+      "startMs": 2819960,
+      "endMs": 2822800
+    },
+    {
+      "index": 356,
+      "text": "But Arrakis is Arrakis, and the desert takes the weak.",
+      "kind": "dialogue",
+      "startMs": 2822960,
+      "endMs": 2829400
+    },
+    {
+      "index": 357,
+      "text": "My desert.",
+      "kind": "dialogue",
+      "startMs": 2830760,
+      "endMs": 2832760
+    },
+    {
+      "index": 358,
+      "text": "My Arrakis.",
+      "kind": "dialogue",
+      "startMs": 2834840,
+      "endMs": 2836560
+    },
+    {
+      "index": 359,
+      "text": "My dune.",
+      "kind": "dialogue",
+      "startMs": 2838600,
+      "endMs": 2841120
+    },
+    {
+      "index": 360,
+      "text": "Your first strategy meeting.",
+      "kind": "dialogue",
+      "startMs": 2843240,
+      "endMs": 2845112
+    },
+    {
+      "index": 361,
+      "text": "Paul Atreides, who catches hunter-seekers in his bare hands like a hero of all.",
+      "kind": "dialogue",
+      "startMs": 2845583,
+      "endMs": 2851440
+    },
+    {
+      "index": 362,
+      "text": "-Thanks for the humiliation, old man. -I'll keep an eye on you.",
+      "kind": "dialogue",
+      "startMs": 2852360,
+      "endMs": 2855400
+    },
+    {
+      "index": 363,
+      "text": "Attention!",
+      "kind": "dialogue",
+      "startMs": 2856280,
+      "endMs": 2857480
+    },
+    {
+      "index": 364,
+      "text": "Let's get started.",
+      "kind": "dialogue",
+      "startMs": 2865200,
+      "endMs": 2867440
+    },
+    {
+      "index": 365,
+      "text": "Thufir, operations.",
+      "kind": "dialogue",
+      "startMs": 2868880,
+      "endMs": 2870960
+    },
+    {
+      "index": 366,
+      "text": "I've secured a copy of the Harkonnen's account books.",
+      "kind": "dialogue",
+      "startMs": 2871120,
+      "endMs": 2875280
+    },
+    {
+      "index": 367,
+      "text": "The Harkonnens were taking 10 billion solaris out of here every year.",
+      "kind": "dialogue",
+      "startMs": 2875440,
+      "endMs": 2880400
+    },
+    {
+      "index": 368,
+      "text": "\"They shall suck at the abundance of the seas and on the treasures hidden in the sand.\"",
+      "kind": "dialogue",
+      "startMs": 2880560,
+      "endMs": 2884510
+    },
+    {
+      "index": 369,
+      "text": "We won't see profits like that for a while, not with the equipment they left us.",
+      "kind": "dialogue",
+      "startMs": 2884640,
+      "endMs": 2888935
+    },
+    {
+      "index": 370,
+      "text": "How bad is it?",
+      "kind": "dialogue",
+      "startMs": 2889880,
+      "endMs": 2891400
+    },
+    {
+      "index": 371,
+      "text": "These are spice silos.",
+      "kind": "dialogue",
+      "startMs": 2897240,
+      "endMs": 2898830
+    },
+    {
+      "index": 372,
+      "text": "We are meant to fill every crate.",
+      "kind": "dialogue",
+      "startMs": 2900506,
+      "endMs": 2902771
+    },
+    {
+      "index": 373,
+      "text": "All of them?",
+      "kind": "dialogue",
+      "startMs": 2903600,
+      "endMs": 2905160
+    },
+    {
+      "index": 374,
+      "text": "Every 25 standard days.",
+      "kind": "dialogue",
+      "startMs": 2905320,
+      "endMs": 2907123
+    },
+    {
+      "index": 375,
+      "text": "Harkonnen sabotage slows us down.",
+      "kind": "dialogue",
+      "startMs": 2908148,
+      "endMs": 2910476
+    },
+    {
+      "index": 376,
+      "text": "But who's meant to arbitrate?",
+      "kind": "dialogue",
+      "startMs": 2910560,
+      "endMs": 2911915
+    },
+    {
+      "index": 377,
+      "text": "Isn't there a Judge of the Change to oversee the transition?",
+      "kind": "dialogue",
+      "startMs": 2912080,
+      "endMs": 2914473
+    },
+    {
+      "index": 378,
+      "text": "-Who did the Emperor appoint? -Dr. Liet Kynes, imperial ecologist.",
+      "kind": "dialogue",
+      "startMs": 2914560,
+      "endMs": 2918640
+    },
+    {
+      "index": 379,
+      "text": "Been here 20 years. Eccentric from what I'm told.",
+      "kind": "dialogue",
+      "startMs": 2918800,
+      "endMs": 2921840
+    },
+    {
+      "index": 380,
+      "text": "I want to see these harvesting fields myself.",
+      "kind": "dialogue",
+      "startMs": 2922000,
+      "endMs": 2924420
+    },
+    {
+      "index": 381,
+      "text": "I wouldn't recommend it, my lord.",
+      "kind": "dialogue",
+      "startMs": 2924819,
+      "endMs": 2926157
+    },
+    {
+      "index": 382,
+      "text": "Have this Judge of the Change accompany us.",
+      "kind": "dialogue",
+      "startMs": 2926280,
+      "endMs": 2929061
+    },
+    {
+      "index": 383,
+      "text": "Our meeting is long overdue.",
+      "kind": "dialogue",
+      "startMs": 2929145,
+      "endMs": 2930656
+    },
+    {
+      "index": 384,
+      "text": "And we'll get a bit of imperial protection.",
+      "kind": "dialogue",
+      "startMs": 2930880,
+      "endMs": 2932762
+    },
+    {
+      "index": 385,
+      "text": "A hostage? I love it.",
+      "kind": "dialogue",
+      "startMs": 2932862,
+      "endMs": 2935198
+    },
+    {
+      "index": 386,
+      "text": "He's here, my lord",
+      "kind": "dialogue",
+      "startMs": 2937520,
+      "endMs": 2939640
+    },
+    {
+      "index": 387,
+      "text": "Take care of them, they are friends.",
+      "kind": "dialogue",
+      "startMs": 2961840,
+      "endMs": 2963560
+    },
+    {
+      "index": 388,
+      "text": "-Duncan! -My boy!",
+      "kind": "dialogue",
+      "startMs": 2963720,
+      "endMs": 2966000
+    },
+    {
+      "index": 389,
+      "text": "-I swear you're getting taller. -Well, you smell much worse.",
+      "kind": "dialogue",
+      "startMs": 2971640,
+      "endMs": 2974880
+    },
+    {
+      "index": 390,
+      "text": "For four weeks I've lived with the Fremen, hidden in the desert, in the community called the sietch.",
+      "kind": "dialogue",
+      "startMs": 2978080,
+      "endMs": 2982491
+    },
+    {
+      "index": 391,
+      "text": "Stilgar, the leader of that sietch has come with me to meet you, sir.",
+      "kind": "dialogue",
+      "startMs": 2982600,
+      "endMs": 2985480
+    },
+    {
+      "index": 392,
+      "text": "-This sietch, how was it hidden? -It's under ground.",
+      "kind": "dialogue",
+      "startMs": 2985640,
+      "endMs": 2989200
+    },
+    {
+      "index": 393,
+      "text": "Arrakis is filled with caverns.",
+      "kind": "dialogue",
+      "startMs": 2989360,
+      "endMs": 2991108
+    },
+    {
+      "index": 394,
+      "text": "How big was the place?",
+      "kind": "dialogue",
+      "startMs": 2991208,
+      "endMs": 2992341
+    },
+    {
+      "index": 395,
+      "text": "It's a ten thousand people, and there are hundreds of sietches.",
+      "kind": "dialogue",
+      "startMs": 2993080,
+      "endMs": 2996680
+    },
+    {
+      "index": 396,
+      "text": "Millions of Fremen. You were right.",
+      "kind": "dialogue",
+      "startMs": 2997720,
+      "endMs": 3000960
+    },
+    {
+      "index": 397,
+      "text": "The Harkonnen estimate was fifty thousand on the whole planet.",
+      "kind": "dialogue",
+      "startMs": 3001120,
+      "endMs": 3004800
+    },
+    {
+      "index": 398,
+      "text": "The Fremen watched me search for them for days. I never saw them.",
+      "kind": "dialogue",
+      "startMs": 3004960,
+      "endMs": 3008280
+    },
+    {
+      "index": 399,
+      "text": "Finally, they sent a warrior out to kill me, and I have to tell you, I've never come so close to dying.",
+      "kind": "dialogue",
+      "startMs": 3008440,
+      "endMs": 3014745
+    },
+    {
+      "index": 400,
+      "text": "There's no finer fighter in the Imperium.",
+      "kind": "dialogue",
+      "startMs": 3015475,
+      "endMs": 3017448
+    },
+    {
+      "index": 401,
+      "text": "-They fight like demons. -Desert power.",
+      "kind": "dialogue",
+      "startMs": 3017560,
+      "endMs": 3021560
+    },
+    {
+      "index": 402,
+      "text": "-Duncan, well done. -Thank you, my lord.",
+      "kind": "dialogue",
+      "startMs": 3023600,
+      "endMs": 3026880
+    },
+    {
+      "index": 403,
+      "text": "Sir, their leader has a knife he won't surrender, sir.",
+      "kind": "dialogue",
+      "startMs": 3027040,
+      "endMs": 3030800
+    },
+    {
+      "index": 404,
+      "text": "It's a crysknife, it's sacred to his people.",
+      "kind": "dialogue",
+      "startMs": 3030960,
+      "endMs": 3033638
+    },
+    {
+      "index": 405,
+      "text": "Let him pass.",
+      "kind": "dialogue",
+      "startMs": 3033722,
+      "endMs": 3035365
+    },
+    {
+      "index": 406,
+      "text": "Stop there.",
+      "kind": "dialogue",
+      "startMs": 3050775,
+      "endMs": 3051609
+    },
+    {
+      "index": 407,
+      "text": "Hey! Hey!",
+      "kind": "dialogue",
+      "startMs": 3052379,
+      "endMs": 3053919
+    },
+    {
+      "index": 408,
+      "text": "Stilgar, welcome.",
+      "kind": "dialogue",
+      "startMs": 3059160,
+      "endMs": 3062280
+    },
+    {
+      "index": 409,
+      "text": "Sir, I respect the personal dignity of any man that respects mine.",
+      "kind": "dialogue",
+      "startMs": 3063800,
+      "endMs": 3068440
+    },
+    {
+      "index": 410,
+      "text": "Hold.",
+      "kind": "dialogue",
+      "startMs": 3075838,
+      "endMs": 3076768
+    },
+    {
+      "index": 411,
+      "text": "Thank you, Stilgar, for the gift of your body's moisture.",
+      "kind": "dialogue",
+      "startMs": 3077680,
+      "endMs": 3082060
+    },
+    {
+      "index": 412,
+      "text": "We accept it in the spirit in which it was given.",
+      "kind": "dialogue",
+      "startMs": 3082964,
+      "endMs": 3084960
+    },
+    {
+      "index": 413,
+      "text": "I'm glad you've come.",
+      "kind": "dialogue",
+      "startMs": 3092480,
+      "endMs": 3094520
+    },
+    {
+      "index": 414,
+      "text": "I believe your people and mine have much to offer one another.",
+      "kind": "dialogue",
+      "startMs": 3094680,
+      "endMs": 3098280
+    },
+    {
+      "index": 415,
+      "text": "You are outworlders, you come here for the spice, You take it, giving nothing in return.",
+      "kind": "dialogue",
+      "startMs": 3098440,
+      "endMs": 3103462
+    },
+    {
+      "index": 416,
+      "text": "That's true.",
+      "kind": "dialogue",
+      "startMs": 3105160,
+      "endMs": 3106025
+    },
+    {
+      "index": 417,
+      "text": "I know you've suffered at the hands of the Harkonnen.",
+      "kind": "dialogue",
+      "startMs": 3108243,
+      "endMs": 3110675
+    },
+    {
+      "index": 418,
+      "text": "Name what you want.",
+      "kind": "dialogue",
+      "startMs": 3111860,
+      "endMs": 3113129
+    },
+    {
+      "index": 419,
+      "text": "If it's in my power to grant I'll give it and ask for nothing.",
+      "kind": "dialogue",
+      "startMs": 3113233,
+      "endMs": 3116397
+    },
+    {
+      "index": 420,
+      "text": "I ask for this: do not seek our sietches, do not trespass in our lands.",
+      "kind": "dialogue",
+      "startMs": 3116480,
+      "endMs": 3121869
+    },
+    {
+      "index": 421,
+      "text": "The desert was ours long before you came.",
+      "kind": "dialogue",
+      "startMs": 3122006,
+      "endMs": 3125148
+    },
+    {
+      "index": 422,
+      "text": "So, come and dig your spice, but when you have it, go back to this side of the shield wall and leave the desert to the Fremen.",
+      "kind": "dialogue",
+      "startMs": 3125232,
+      "endMs": 3131993
+    },
+    {
+      "index": 423,
+      "text": "You will address the Duke as \"my lord,\" or \"sir.\"",
+      "kind": "dialogue",
+      "startMs": 3132120,
+      "endMs": 3134800
+    },
+    {
+      "index": 424,
+      "text": "Gurney, just… Just a moment.",
+      "kind": "dialogue",
+      "startMs": 3134932,
+      "endMs": 3137200
+    },
+    {
+      "index": 425,
+      "text": "The Emperor has given me Arrakis as my fief to rule and protect.",
+      "kind": "dialogue",
+      "startMs": 3137360,
+      "endMs": 3142920
+    },
+    {
+      "index": 426,
+      "text": "I cannot promise not to travel into the desert if duty compels me.",
+      "kind": "dialogue",
+      "startMs": 3143080,
+      "endMs": 3148320
+    },
+    {
+      "index": 427,
+      "text": "But your sietches will be yours forever. and you will never be hunted while I govern here.",
+      "kind": "dialogue",
+      "startMs": 3148480,
+      "endMs": 3153779
+    },
+    {
+      "index": 428,
+      "text": "That's very honorable.",
+      "kind": "dialogue",
+      "startMs": 3158360,
+      "endMs": 3159962
+    },
+    {
+      "index": 429,
+      "text": "I must go.",
+      "kind": "dialogue",
+      "startMs": 3160315,
+      "endMs": 3161236
+    },
+    {
+      "index": 430,
+      "text": "That's all I have to say to you.",
+      "kind": "dialogue",
+      "startMs": 3161320,
+      "endMs": 3162632
+    },
+    {
+      "index": 431,
+      "text": "Why don't you stay. We would honor you.",
+      "kind": "dialogue",
+      "startMs": 3162720,
+      "endMs": 3165760
+    },
+    {
+      "index": 432,
+      "text": "Honor requires that I be elsewhere.",
+      "kind": "dialogue",
+      "startMs": 3166380,
+      "endMs": 3169680
+    },
+    {
+      "index": 433,
+      "text": "I know who you are.",
+      "kind": "dialogue",
+      "startMs": 3170680,
+      "endMs": 3173320
+    },
+    {
+      "index": 434,
+      "text": "-I don't like him. -Our plan bears fruit.",
+      "kind": "dialogue",
+      "startMs": 3180000,
+      "endMs": 3183720
+    },
+    {
+      "index": 435,
+      "text": "But it will take time.",
+      "kind": "dialogue",
+      "startMs": 3183880,
+      "endMs": 3185115
+    },
+    {
+      "index": 436,
+      "text": "Yes. It will take time.",
+      "kind": "dialogue",
+      "startMs": 3185208,
+      "endMs": 3189322
+    },
+    {
+      "index": 437,
+      "text": "Here, this is for you.",
+      "kind": "dialogue",
+      "startMs": 3192320,
+      "endMs": 3193560
+    },
+    {
+      "index": 438,
+      "text": "It's a paracompass.",
+      "kind": "dialogue",
+      "startMs": 3197400,
+      "endMs": 3199440
+    },
+    {
+      "index": 439,
+      "text": "The moons here have a magnetic field, so a simple compass needle won't point north.",
+      "kind": "dialogue",
+      "startMs": 3199600,
+      "endMs": 3203640
+    },
+    {
+      "index": 440,
+      "text": "Takes a clever piece of clockwork to sort it out.",
+      "kind": "dialogue",
+      "startMs": 3204683,
+      "endMs": 3206759
+    },
+    {
+      "index": 441,
+      "text": "Do Fremen make these?",
+      "kind": "dialogue",
+      "startMs": 3206970,
+      "endMs": 3208045
+    },
+    {
+      "index": 442,
+      "text": "And stillsuits, and sand compactors, and all kinds of ingenious things.",
+      "kind": "dialogue",
+      "startMs": 3208160,
+      "endMs": 3211640
+    },
+    {
+      "index": 443,
+      "text": "What the hell is a sand compactor?",
+      "kind": "dialogue",
+      "startMs": 3211800,
+      "endMs": 3213840
+    },
+    {
+      "index": 444,
+      "text": "That's a sand compactor.",
+      "kind": "dialogue",
+      "startMs": 3215522,
+      "endMs": 3216622
+    },
+    {
+      "index": 445,
+      "text": "My God, man, you've gone native.",
+      "kind": "dialogue",
+      "startMs": 3218639,
+      "endMs": 3220072
+    },
+    {
+      "index": 446,
+      "text": "You admire them.",
+      "kind": "dialogue",
+      "startMs": 3220760,
+      "endMs": 3221899
+    },
+    {
+      "index": 447,
+      "text": "I do.",
+      "kind": "dialogue",
+      "startMs": 3223080,
+      "endMs": 3224240
+    },
+    {
+      "index": 448,
+      "text": "They're fierce but loyal.",
+      "kind": "dialogue",
+      "startMs": 3224400,
+      "endMs": 3226531
+    },
+    {
+      "index": 449,
+      "text": "They're tuned into the desert, part of it, it's part of them.",
+      "kind": "dialogue",
+      "startMs": 3227524,
+      "endMs": 3231215
+    },
+    {
+      "index": 450,
+      "text": "You wait till you see it.",
+      "kind": "dialogue",
+      "startMs": 3232370,
+      "endMs": 3233520
+    },
+    {
+      "index": 451,
+      "text": "It's beautiful out there.",
+      "kind": "dialogue",
+      "startMs": 3234520,
+      "endMs": 3236440
+    },
+    {
+      "index": 452,
+      "text": "Sunrise warning.",
+      "kind": "dialogue",
+      "startMs": 3239000,
+      "endMs": 3241400
+    },
+    {
+      "index": 453,
+      "text": "…The temperature up to 140 degrees. The temperature now is 90 degrees.",
+      "kind": "dialogue",
+      "startMs": 3241564,
+      "endMs": 3245520
+    },
+    {
+      "index": 454,
+      "text": "But it will rise 50 degrees in ten minutes.",
+      "kind": "dialogue",
+      "startMs": 3245680,
+      "endMs": 3249880
+    },
+    {
+      "index": 455,
+      "text": "Last warning.",
+      "kind": "dialogue",
+      "startMs": 3250040,
+      "endMs": 3251520
+    },
+    {
+      "index": 456,
+      "text": "The Judge of the Change, sir.",
+      "kind": "dialogue",
+      "startMs": 3283280,
+      "endMs": 3285480
+    },
+    {
+      "index": 457,
+      "text": "Dr. Liet Kynes.",
+      "kind": "dialogue",
+      "startMs": 3285640,
+      "endMs": 3287160
+    },
+    {
+      "index": 458,
+      "text": "My Lord, Duke, welcome to Arrakis.",
+      "kind": "dialogue",
+      "startMs": 3287320,
+      "endMs": 3290840
+    },
+    {
+      "index": 459,
+      "text": "You are the imperial ecologist.",
+      "kind": "dialogue",
+      "startMs": 3291000,
+      "endMs": 3292773
+    },
+    {
+      "index": 460,
+      "text": "Thank you for the stillsuits.",
+      "kind": "dialogue",
+      "startMs": 3292914,
+      "endMs": 3294842
+    },
+    {
+      "index": 461,
+      "text": "They are Fremen make, the best.",
+      "kind": "dialogue",
+      "startMs": 3295400,
+      "endMs": 3297960
+    },
+    {
+      "index": 462,
+      "text": "With your permission, sir, I must check the integrity...",
+      "kind": "dialogue",
+      "startMs": 3298120,
+      "endMs": 3300400
+    },
+    {
+      "index": 463,
+      "text": "It's all right.",
+      "kind": "dialogue",
+      "startMs": 3302000,
+      "endMs": 3303680
+    },
+    {
+      "index": 464,
+      "text": "It's all right.",
+      "kind": "dialogue",
+      "startMs": 3305400,
+      "endMs": 3306800
+    },
+    {
+      "index": 465,
+      "text": "Dr. Kynes, we're in your hands.",
+      "kind": "dialogue",
+      "startMs": 3308080,
+      "endMs": 3310920
+    },
+    {
+      "index": 466,
+      "text": "A stillsuit is a high-efficiency filtration system.",
+      "kind": "dialogue",
+      "startMs": 3315400,
+      "endMs": 3320320
+    },
+    {
+      "index": 467,
+      "text": "Even this early in the morning you wouldn't survive two hours without one of these.",
+      "kind": "dialogue",
+      "startMs": 3320480,
+      "endMs": 3324588
+    },
+    {
+      "index": 468,
+      "text": "It cools the body and recycles the water lost to sweat.",
+      "kind": "dialogue",
+      "startMs": 3325640,
+      "endMs": 3330496
+    },
+    {
+      "index": 469,
+      "text": "Your bodies movements provide the power.",
+      "kind": "dialogue",
+      "startMs": 3331764,
+      "endMs": 3333805
+    },
+    {
+      "index": 470,
+      "text": "Inside the mask you'll find a tube to allow you to drink the recycled water.",
+      "kind": "dialogue",
+      "startMs": 3334800,
+      "endMs": 3339240
+    },
+    {
+      "index": 471,
+      "text": "In good-working order your suit won't lose more than a thimble full of water a day.",
+      "kind": "dialogue",
+      "startMs": 3339400,
+      "endMs": 3343480
+    },
+    {
+      "index": 472,
+      "text": "Most impressive.",
+      "kind": "dialogue",
+      "startMs": 3343640,
+      "endMs": 3345400
+    },
+    {
+      "index": 473,
+      "text": "Let's have a look at you, lad.",
+      "kind": "dialogue",
+      "startMs": 3346400,
+      "endMs": 3348760
+    },
+    {
+      "index": 474,
+      "text": "-You've worn a stillsuit before? -No, this is my first time.",
+      "kind": "dialogue",
+      "startMs": 3350080,
+      "endMs": 3354080
+    },
+    {
+      "index": 475,
+      "text": "Your desert boots off at a slip fashion at the ankles. Who taught you to do that?",
+      "kind": "dialogue",
+      "startMs": 3356587,
+      "endMs": 3360000
+    },
+    {
+      "index": 476,
+      "text": "It seemed the right way.",
+      "kind": "dialogue",
+      "startMs": 3360680,
+      "endMs": 3362600
+    },
+    {
+      "index": 477,
+      "text": "\"He will know his customs as if he was born with them.\"",
+      "kind": "dialogue",
+      "startMs": 3364840,
+      "endMs": 3368400
+    },
+    {
+      "index": 478,
+      "text": "Are you a Fremen?",
+      "kind": "dialogue",
+      "startMs": 3370120,
+      "endMs": 3372960
+    },
+    {
+      "index": 479,
+      "text": "I am accepted in both sietch and village.",
+      "kind": "dialogue",
+      "startMs": 3373120,
+      "endMs": 3375393
+    },
+    {
+      "index": 480,
+      "text": "Now.",
+      "kind": "dialogue",
+      "startMs": 3376580,
+      "endMs": 3377456
+    },
+    {
+      "index": 481,
+      "text": "Come and see the spice sands on which your livelihood depends.",
+      "kind": "dialogue",
+      "startMs": 3377560,
+      "endMs": 3382120
+    },
+    {
+      "index": 482,
+      "text": "What would you do if your ornithopter went down out here?",
+      "kind": "dialogue",
+      "startMs": 3418680,
+      "endMs": 3421360
+    },
+    {
+      "index": 483,
+      "text": "You wouldn't want to go down out there. It's worm territory.",
+      "kind": "dialogue",
+      "startMs": 3421520,
+      "endMs": 3425000
+    },
+    {
+      "index": 484,
+      "text": "Dust cloud.",
+      "kind": "dialogue",
+      "startMs": 3427620,
+      "endMs": 3428532
+    },
+    {
+      "index": 485,
+      "text": "I see it.",
+      "kind": "dialogue",
+      "startMs": 3429920,
+      "endMs": 3432280
+    },
+    {
+      "index": 486,
+      "text": "That's one of your harvesters.",
+      "kind": "dialogue",
+      "startMs": 3432440,
+      "endMs": 3434920
+    },
+    {
+      "index": 487,
+      "text": "You can see the spice scattered over the surface.",
+      "kind": "dialogue",
+      "startMs": 3459120,
+      "endMs": 3462320
+    },
+    {
+      "index": 488,
+      "text": "Rich spice bed by the color.",
+      "kind": "dialogue",
+      "startMs": 3463440,
+      "endMs": 3466520
+    },
+    {
+      "index": 489,
+      "text": "If you get a little higher you'll have a better view.",
+      "kind": "dialogue",
+      "startMs": 3466680,
+      "endMs": 3469108
+    },
+    {
+      "index": 490,
+      "text": "You see these spotter aircraft looking for worm sign.",
+      "kind": "dialogue",
+      "startMs": 3483440,
+      "endMs": 3485640
+    },
+    {
+      "index": 491,
+      "text": "Worm sign?",
+      "kind": "dialogue",
+      "startMs": 3487600,
+      "endMs": 3488920
+    },
+    {
+      "index": 492,
+      "text": "A sand wave moving toward the crawler.",
+      "kind": "dialogue",
+      "startMs": 3489080,
+      "endMs": 3491143
+    },
+    {
+      "index": 493,
+      "text": "Worms travel deep but get closer to the surface when they attack.",
+      "kind": "dialogue",
+      "startMs": 3491313,
+      "endMs": 3494728
+    },
+    {
+      "index": 494,
+      "text": "If you are patient we should see one.",
+      "kind": "dialogue",
+      "startMs": 3495800,
+      "endMs": 3499720
+    },
+    {
+      "index": 495,
+      "text": "-Worm always comes? -Always, they're drawn by rhythmic noises.",
+      "kind": "dialogue",
+      "startMs": 3499880,
+      "endMs": 3503840
+    },
+    {
+      "index": 496,
+      "text": "Why don't we just shield the crawlers?",
+      "kind": "dialogue",
+      "startMs": 3504000,
+      "endMs": 3505957
+    },
+    {
+      "index": 497,
+      "text": "A shield is a death sentence in the desert.",
+      "kind": "dialogue",
+      "startMs": 3506573,
+      "endMs": 3508714
+    },
+    {
+      "index": 498,
+      "text": "It attracts the worms and drives them into a killing frenzy.",
+      "kind": "dialogue",
+      "startMs": 3508920,
+      "endMs": 3513040
+    },
+    {
+      "index": 499,
+      "text": "Is that a worm?",
+      "kind": "dialogue",
+      "startMs": 3515440,
+      "endMs": 3517640
+    },
+    {
+      "index": 500,
+      "text": "Big one.",
+      "kind": "dialogue",
+      "startMs": 3528040,
+      "endMs": 3528898
+    },
+    {
+      "index": 501,
+      "text": "You have good eyes.",
+      "kind": "dialogue",
+      "startMs": 3529703,
+      "endMs": 3530894
+    },
+    {
+      "index": 502,
+      "text": "Calling crawler Delta Ajax 9. Worm sign warning. Acknowledge.",
+      "kind": "dialogue",
+      "startMs": 3532060,
+      "endMs": 3536560
+    },
+    {
+      "index": 503,
+      "text": "Who calls Delta Ajax 9? Over.",
+      "kind": "dialogue",
+      "startMs": 3536720,
+      "endMs": 3540240
+    },
+    {
+      "index": 504,
+      "text": "-They seem pretty calm about it. -Unlisted flight, Imperium business.",
+      "kind": "dialogue",
+      "startMs": 3540400,
+      "endMs": 3544280
+    },
+    {
+      "index": 505,
+      "text": "Worm sign, north and east of you. 3.7 kilometers.",
+      "kind": "dialogue",
+      "startMs": 3544440,
+      "endMs": 3548560
+    },
+    {
+      "index": 506,
+      "text": "Delta Ajax 9, this is Spotter 1, worm sighting confirmed.",
+      "kind": "dialogue",
+      "startMs": 3548720,
+      "endMs": 3551720
+    },
+    {
+      "index": 507,
+      "text": "Standby for contact fix.",
+      "kind": "dialogue",
+      "startMs": 3553160,
+      "endMs": 3555720
+    },
+    {
+      "index": 508,
+      "text": "Worm is on intercept course to your position. Contact in five minutes.",
+      "kind": "dialogue",
+      "startMs": 3558880,
+      "endMs": 3562720
+    },
+    {
+      "index": 509,
+      "text": "So what happens now?",
+      "kind": "dialogue",
+      "startMs": 3562880,
+      "endMs": 3564800
+    },
+    {
+      "index": 510,
+      "text": "They'll call the carryall to lift the crawler.",
+      "kind": "dialogue",
+      "startMs": 3564960,
+      "endMs": 3566818
+    },
+    {
+      "index": 511,
+      "text": "They'll harvest right up to the last minute.",
+      "kind": "dialogue",
+      "startMs": 3567420,
+      "endMs": 3569201
+    },
+    {
+      "index": 512,
+      "text": "Calling carryall Alfa Zero. Ready to docking sequence.",
+      "kind": "dialogue",
+      "startMs": 3569520,
+      "endMs": 3573160
+    },
+    {
+      "index": 513,
+      "text": "Contact five minutes, over.",
+      "kind": "dialogue",
+      "startMs": 3573320,
+      "endMs": 3575080
+    },
+    {
+      "index": 514,
+      "text": "Anybody got a visual on a carryall?",
+      "kind": "dialogue",
+      "startMs": 3579320,
+      "endMs": 3581320
+    },
+    {
+      "index": 515,
+      "text": "There it is.",
+      "kind": "dialogue",
+      "startMs": 3585600,
+      "endMs": 3586800
+    },
+    {
+      "index": 516,
+      "text": "This is carryall Alfa Zero to Delta Ajax 9.",
+      "kind": "dialogue",
+      "startMs": 3586960,
+      "endMs": 3590560
+    },
+    {
+      "index": 517,
+      "text": "Approaching from your east.",
+      "kind": "dialogue",
+      "startMs": 3590820,
+      "endMs": 3592407
+    },
+    {
+      "index": 518,
+      "text": "Correcting altitude and preparing docking and gripping.",
+      "kind": "dialogue",
+      "startMs": 3593086,
+      "endMs": 3595492
+    },
+    {
+      "index": 519,
+      "text": "Copy, Alpha Zero. Initiating docking sequence.",
+      "kind": "dialogue",
+      "startMs": 3595880,
+      "endMs": 3598840
+    },
+    {
+      "index": 520,
+      "text": "-T-5. -Copy that.",
+      "kind": "dialogue",
+      "startMs": 3601000,
+      "endMs": 3603320
+    },
+    {
+      "index": 521,
+      "text": "-Prepare to be airborne in 30 seconds. -Docking sequence initiated.",
+      "kind": "dialogue",
+      "startMs": 3603480,
+      "endMs": 3606589
+    },
+    {
+      "index": 522,
+      "text": "Brace yourselves.",
+      "kind": "dialogue",
+      "startMs": 3606714,
+      "endMs": 3607996
+    },
+    {
+      "index": 523,
+      "text": "Alpha Zero, we are short on one point of contact.",
+      "kind": "dialogue",
+      "startMs": 3610720,
+      "endMs": 3613160
+    },
+    {
+      "index": 524,
+      "text": "-What is going on? -It's one of the anchors. It's dead.",
+      "kind": "dialogue",
+      "startMs": 3613320,
+      "endMs": 3616440
+    },
+    {
+      "index": 525,
+      "text": "Shit.",
+      "kind": "dialogue",
+      "startMs": 3617440,
+      "endMs": 3618960
+    },
+    {
+      "index": 526,
+      "text": "Carryall, unable to proceed. Unable to lift without that anchor.",
+      "kind": "dialogue",
+      "startMs": 3619120,
+      "endMs": 3622760
+    },
+    {
+      "index": 527,
+      "text": "All call. All call.",
+      "kind": "dialogue",
+      "startMs": 3622920,
+      "endMs": 3624640
+    },
+    {
+      "index": 528,
+      "text": "Any carryall in the sector, please respond.",
+      "kind": "dialogue",
+      "startMs": 3624800,
+      "endMs": 3626928
+    },
+    {
+      "index": 529,
+      "text": "Spotter 1, give us an update. Over.",
+      "kind": "dialogue",
+      "startMs": 3627725,
+      "endMs": 3629535
+    },
+    {
+      "index": 530,
+      "text": "Hydraulics are dead. We won't make it. You have to evacuate.",
+      "kind": "dialogue",
+      "startMs": 3629640,
+      "endMs": 3633120
+    },
+    {
+      "index": 531,
+      "text": "-How many men on that crawler? -Crawler of 21.",
+      "kind": "dialogue",
+      "startMs": 3633280,
+      "endMs": 3636040
+    },
+    {
+      "index": 532,
+      "text": "-Our ships can take six each. -That's still three short.",
+      "kind": "dialogue",
+      "startMs": 3636200,
+      "endMs": 3639600
+    },
+    {
+      "index": 533,
+      "text": "We'll find a way.",
+      "kind": "dialogue",
+      "startMs": 3639760,
+      "endMs": 3641120
+    },
+    {
+      "index": 534,
+      "text": "This is Duke Leto Atreides.",
+      "kind": "dialogue",
+      "startMs": 3652280,
+      "endMs": 3654680
+    },
+    {
+      "index": 535,
+      "text": "We're coming down to extract the crew of Delta Ajax 9.",
+      "kind": "dialogue",
+      "startMs": 3654840,
+      "endMs": 3657890
+    },
+    {
+      "index": 536,
+      "text": "Sit down on the left.",
+      "kind": "dialogue",
+      "startMs": 3658103,
+      "endMs": 3659009
+    },
+    {
+      "index": 537,
+      "text": "The shield generators weigh 100 kilos each.",
+      "kind": "dialogue",
+      "startMs": 3669800,
+      "endMs": 3672360
+    },
+    {
+      "index": 538,
+      "text": "Yes, Gurney, have our escort throw out the shield generators.",
+      "kind": "dialogue",
+      "startMs": 3672520,
+      "endMs": 3676200
+    },
+    {
+      "index": 539,
+      "text": "And Paul, I want you at the back of the thopter, guide them in.",
+      "kind": "dialogue",
+      "startMs": 3676360,
+      "endMs": 3679200
+    },
+    {
+      "index": 540,
+      "text": "Delta Ajax 9, put seven men each in my ships now.",
+      "kind": "dialogue",
+      "startMs": 3679360,
+      "endMs": 3683040
+    },
+    {
+      "index": 541,
+      "text": "Contact in two minutes.",
+      "kind": "dialogue",
+      "startMs": 3739200,
+      "endMs": 3741240
+    },
+    {
+      "index": 542,
+      "text": "It's getting close, guys. We better abandon the ship now.",
+      "kind": "dialogue",
+      "startMs": 3743080,
+      "endMs": 3746160
+    },
+    {
+      "index": 543,
+      "text": "Where are they?",
+      "kind": "dialogue",
+      "startMs": 3747600,
+      "endMs": 3748800
+    },
+    {
+      "index": 544,
+      "text": "Sir, there is protocol for a reason, if we take one step out we're as good as dead.",
+      "kind": "dialogue",
+      "startMs": 3748960,
+      "endMs": 3753596
+    },
+    {
+      "index": 545,
+      "text": "Besides, we've got full load of spice, we can't just leave...",
+      "kind": "dialogue",
+      "startMs": 3754102,
+      "endMs": 3756480
+    },
+    {
+      "index": 546,
+      "text": "Damn the spice! I want every man off that crawler now!",
+      "kind": "dialogue",
+      "startMs": 3756640,
+      "endMs": 3760080
+    },
+    {
+      "index": 547,
+      "text": "Seven over here, seven over there!",
+      "kind": "dialogue",
+      "startMs": 3776000,
+      "endMs": 3777690
+    },
+    {
+      "index": 548,
+      "text": "Run, run!",
+      "kind": "dialogue",
+      "startMs": 3780200,
+      "endMs": 3782280
+    },
+    {
+      "index": 549,
+      "text": "Kwisatz Haderach.",
+      "kind": "dialogue",
+      "startMs": 3796800,
+      "endMs": 3800480
+    },
+    {
+      "index": 550,
+      "text": "Kwisatz Haderach awakes.",
+      "kind": "dialogue",
+      "startMs": 3812280,
+      "endMs": 3815480
+    },
+    {
+      "index": 551,
+      "text": "Hurry! Get on!",
+      "kind": "dialogue",
+      "startMs": 3824480,
+      "endMs": 3826360
+    },
+    {
+      "index": 552,
+      "text": "It's here!",
+      "kind": "dialogue",
+      "startMs": 3834360,
+      "endMs": 3836280
+    },
+    {
+      "index": 553,
+      "text": "Paul!",
+      "kind": "dialogue",
+      "startMs": 3837920,
+      "endMs": 3839000
+    },
+    {
+      "index": 554,
+      "text": "Paul!",
+      "kind": "dialogue",
+      "startMs": 3841440,
+      "endMs": 3842560
+    },
+    {
+      "index": 555,
+      "text": "I recognize your footsteps, old man.",
+      "kind": "dialogue",
+      "startMs": 3846440,
+      "endMs": 3849520
+    },
+    {
+      "index": 556,
+      "text": "Get up. Let's go.",
+      "kind": "dialogue",
+      "startMs": 3850240,
+      "endMs": 3852680
+    },
+    {
+      "index": 557,
+      "text": "What's wrong with you? Come on. Let's go.",
+      "kind": "dialogue",
+      "startMs": 3854560,
+      "endMs": 3856640
+    },
+    {
+      "index": 558,
+      "text": "Run!",
+      "kind": "dialogue",
+      "startMs": 3856800,
+      "endMs": 3858080
+    },
+    {
+      "index": 559,
+      "text": "\"Bless the Maker and His water. Bless the coming and going of Him.",
+      "kind": "dialogue",
+      "startMs": 3901880,
+      "endMs": 3906280
+    },
+    {
+      "index": 560,
+      "text": "May His passage cleanse the world. And keep the world for His people.\"",
+      "kind": "dialogue",
+      "startMs": 3906440,
+      "endMs": 3911440
+    },
+    {
+      "index": 561,
+      "text": "-Hey, you cannot take such risks. -Yes, sir.",
+      "kind": "dialogue",
+      "startMs": 3934400,
+      "endMs": 3937480
+    },
+    {
+      "index": 562,
+      "text": "-You do have responsibilities. -I'm sorry, sir. It won't happen again.",
+      "kind": "dialogue",
+      "startMs": 3937640,
+      "endMs": 3941040
+    },
+    {
+      "index": 563,
+      "text": "Dr. Kynes.",
+      "kind": "dialogue",
+      "startMs": 3941960,
+      "endMs": 3943560
+    },
+    {
+      "index": 564,
+      "text": "You saw it with your own eyes.",
+      "kind": "dialogue",
+      "startMs": 3945000,
+      "endMs": 3947800
+    },
+    {
+      "index": 565,
+      "text": "It's plain to see. Everything they've left us is in shambles.",
+      "kind": "dialogue",
+      "startMs": 3947960,
+      "endMs": 3950557
+    },
+    {
+      "index": 566,
+      "text": "We've been set up to fail.",
+      "kind": "dialogue",
+      "startMs": 3950657,
+      "endMs": 3952040
+    },
+    {
+      "index": 567,
+      "text": "That carryall was just old. The desert isn't kind to equipment.",
+      "kind": "dialogue",
+      "startMs": 3952960,
+      "endMs": 3957520
+    },
+    {
+      "index": 568,
+      "text": "You know what will happen if I don't get spice production back on track?",
+      "kind": "dialogue",
+      "startMs": 3959160,
+      "endMs": 3962960
+    },
+    {
+      "index": 569,
+      "text": "I'm not here to take your part.",
+      "kind": "dialogue",
+      "startMs": 3965360,
+      "endMs": 3968960
+    },
+    {
+      "index": 570,
+      "text": "Arrakis has seen men like you come and go.",
+      "kind": "dialogue",
+      "startMs": 3969120,
+      "endMs": 3974000
+    },
+    {
+      "index": 571,
+      "text": "Take good care of your family.",
+      "kind": "dialogue",
+      "startMs": 3975560,
+      "endMs": 3978760
+    },
+    {
+      "index": 572,
+      "text": "The desert's not kind to humans either.",
+      "kind": "dialogue",
+      "startMs": 3982040,
+      "endMs": 3986160
+    },
+    {
+      "index": 573,
+      "text": "Spice is a psychoactive chemical. You seem to be sensitive.",
+      "kind": "dialogue",
+      "startMs": 4001120,
+      "endMs": 4006600
+    },
+    {
+      "index": 574,
+      "text": "You'll be fine.",
+      "kind": "dialogue",
+      "startMs": 4011200,
+      "endMs": 4013280
+    },
+    {
+      "index": 575,
+      "text": "Thank you, Dr. Yueh.",
+      "kind": "dialogue",
+      "startMs": 4013440,
+      "endMs": 4016000
+    },
+    {
+      "index": 576,
+      "text": "It wasn't an allergic reaction.",
+      "kind": "dialogue",
+      "startMs": 4024560,
+      "endMs": 4027520
+    },
+    {
+      "index": 577,
+      "text": "I had a vision.",
+      "kind": "dialogue",
+      "startMs": 4028960,
+      "endMs": 4030278
+    },
+    {
+      "index": 578,
+      "text": "My eyes were wide open.",
+      "kind": "dialogue",
+      "startMs": 4032986,
+      "endMs": 4034434
+    },
+    {
+      "index": 579,
+      "text": "What did you see?",
+      "kind": "dialogue",
+      "startMs": 4036600,
+      "endMs": 4038560
+    },
+    {
+      "index": 580,
+      "text": "Kwisatz Haderach…",
+      "kind": "dialogue",
+      "startMs": 4073120,
+      "endMs": 4076760
+    },
+    {
+      "index": 581,
+      "text": "You can see.",
+      "kind": "dialogue",
+      "startMs": 4076920,
+      "endMs": 4079800
+    },
+    {
+      "index": 582,
+      "text": "It's confusing, I thought I saw my death, only it wasn't.",
+      "kind": "dialogue",
+      "startMs": 4119779,
+      "endMs": 4124320
+    },
+    {
+      "index": 583,
+      "text": "I know a knife is important somehow.",
+      "kind": "dialogue",
+      "startMs": 4125440,
+      "endMs": 4128680
+    },
+    {
+      "index": 584,
+      "text": "Someone will hand me a blade.",
+      "kind": "dialogue",
+      "startMs": 4130640,
+      "endMs": 4133080
+    },
+    {
+      "index": 585,
+      "text": "But I don't know who or when or where.",
+      "kind": "dialogue",
+      "startMs": 4133240,
+      "endMs": 4136440
+    },
+    {
+      "index": 586,
+      "text": "Some things though are crystal clear. I can feel it.",
+      "kind": "dialogue",
+      "startMs": 4138800,
+      "endMs": 4143360
+    },
+    {
+      "index": 587,
+      "text": "I know you're pregnant.",
+      "kind": "dialogue",
+      "startMs": 4147520,
+      "endMs": 4148667
+    },
+    {
+      "index": 588,
+      "text": "You can't know that.",
+      "kind": "dialogue",
+      "startMs": 4154600,
+      "endMs": 4157680
+    },
+    {
+      "index": 589,
+      "text": "I barely know that and it's only been few weeks.",
+      "kind": "dialogue",
+      "startMs": 4157840,
+      "endMs": 4160920
+    },
+    {
+      "index": 590,
+      "text": "SALUSA SECUNDUS IMPERIAL ARMY PLANET",
+      "kind": "dialogue",
+      "startMs": 4167360,
+      "endMs": 4170720
+    },
+    {
+      "index": 591,
+      "text": "What does the Baron want with us?",
+      "kind": "dialogue",
+      "startMs": 4201480,
+      "endMs": 4203520
+    },
+    {
+      "index": 592,
+      "text": "The Harkonnen outnumber Atreides.",
+      "kind": "dialogue",
+      "startMs": 4203680,
+      "endMs": 4208640
+    },
+    {
+      "index": 593,
+      "text": "Atreides legions are the finest in the Imperium.",
+      "kind": "dialogue",
+      "startMs": 4209840,
+      "endMs": 4213160
+    },
+    {
+      "index": 594,
+      "text": "Trained by Gurney Halleck and Duncan Idaho.",
+      "kind": "dialogue",
+      "startMs": 4213320,
+      "endMs": 4215760
+    },
+    {
+      "index": 595,
+      "text": "We are the Sardaukar, the Emperor's elite. Anyone who defies us will fall.",
+      "kind": "dialogue",
+      "startMs": 4217080,
+      "endMs": 4222920
+    },
+    {
+      "index": 596,
+      "text": "Just so.",
+      "kind": "dialogue",
+      "startMs": 4224040,
+      "endMs": 4226160
+    },
+    {
+      "index": 597,
+      "text": "Three battalions as agreed.",
+      "kind": "dialogue",
+      "startMs": 4226320,
+      "endMs": 4228840
+    },
+    {
+      "index": 598,
+      "text": "As the the Emperor commands. It will be done.",
+      "kind": "dialogue",
+      "startMs": 4233120,
+      "endMs": 4237120
+    },
+    {
+      "index": 599,
+      "text": "There's something you need to know about Paul.",
+      "kind": "dialogue",
+      "startMs": 4267720,
+      "endMs": 4270000
+    },
+    {
+      "index": 600,
+      "text": "No. I don't think I wanna know.",
+      "kind": "dialogue",
+      "startMs": 4270160,
+      "endMs": 4273680
+    },
+    {
+      "index": 601,
+      "text": "Ever since you brought him before your Reverend Mother he hasn't been the same.",
+      "kind": "dialogue",
+      "startMs": 4273960,
+      "endMs": 4278001
+    },
+    {
+      "index": 602,
+      "text": "He's distracted.",
+      "kind": "dialogue",
+      "startMs": 4279480,
+      "endMs": 4282480
+    },
+    {
+      "index": 603,
+      "text": "Jessica, you gave me a son.",
+      "kind": "dialogue",
+      "startMs": 4282640,
+      "endMs": 4285760
+    },
+    {
+      "index": 604,
+      "text": "And from the moment he was born I never questioned you.",
+      "kind": "dialogue",
+      "startMs": 4285920,
+      "endMs": 4289000
+    },
+    {
+      "index": 605,
+      "text": "I trusted you completely, even when you walked in shadows.",
+      "kind": "dialogue",
+      "startMs": 4289160,
+      "endMs": 4293440
+    },
+    {
+      "index": 606,
+      "text": "Now I'm asking you this one thing.",
+      "kind": "dialogue",
+      "startMs": 4294680,
+      "endMs": 4297600
+    },
+    {
+      "index": 607,
+      "text": "If anything happens will you protect our son?",
+      "kind": "dialogue",
+      "startMs": 4299040,
+      "endMs": 4303440
+    },
+    {
+      "index": 608,
+      "text": "With my life.",
+      "kind": "dialogue",
+      "startMs": 4305320,
+      "endMs": 4306480
+    },
+    {
+      "index": 609,
+      "text": "I'm not asking his mother, I'm asking the Bene Gesserit.",
+      "kind": "dialogue",
+      "startMs": 4306640,
+      "endMs": 4310480
+    },
+    {
+      "index": 610,
+      "text": "Will you protect Paul?",
+      "kind": "dialogue",
+      "startMs": 4313280,
+      "endMs": 4316000
+    },
+    {
+      "index": 611,
+      "text": "Why are you having these thoughts?",
+      "kind": "dialogue",
+      "startMs": 4320480,
+      "endMs": 4323360
+    },
+    {
+      "index": 612,
+      "text": "Leto, this is not you.",
+      "kind": "dialogue",
+      "startMs": 4328520,
+      "endMs": 4331440
+    },
+    {
+      "index": 613,
+      "text": "I thought we'd have more time.",
+      "kind": "dialogue",
+      "startMs": 4336440,
+      "endMs": 4338840
+    },
+    {
+      "index": 614,
+      "text": "-Have a good night, Master Paul. -Good night, Dr. Yueh.",
+      "kind": "dialogue",
+      "startMs": 4356920,
+      "endMs": 4360920
+    },
+    {
+      "index": 615,
+      "text": "You need to sleep.",
+      "kind": "dialogue",
+      "startMs": 4370520,
+      "endMs": 4373080
+    },
+    {
+      "index": 616,
+      "text": "No, not like that.",
+      "kind": "dialogue",
+      "startMs": 4373240,
+      "endMs": 4376680
+    },
+    {
+      "index": 617,
+      "text": "I should have married you.",
+      "kind": "dialogue",
+      "startMs": 4390680,
+      "endMs": 4393560
+    },
+    {
+      "index": 618,
+      "text": "Hawat. Security.",
+      "kind": "dialogue",
+      "startMs": 4467920,
+      "endMs": 4470600
+    },
+    {
+      "index": 619,
+      "text": "Security!",
+      "kind": "dialogue",
+      "startMs": 4471840,
+      "endMs": 4473520
+    },
+    {
+      "index": 620,
+      "text": "Sir. Sir.",
+      "kind": "dialogue",
+      "startMs": 4533560,
+      "endMs": 4535840
+    },
+    {
+      "index": 621,
+      "text": "The shield's come down.",
+      "kind": "dialogue",
+      "startMs": 4536000,
+      "endMs": 4537840
+    },
+    {
+      "index": 622,
+      "text": "God in Heaven.",
+      "kind": "dialogue",
+      "startMs": 4546280,
+      "endMs": 4548040
+    },
+    {
+      "index": 623,
+      "text": "Get everything with guns off the ground! Go!",
+      "kind": "dialogue",
+      "startMs": 4548200,
+      "endMs": 4550440
+    },
+    {
+      "index": 624,
+      "text": "With me!",
+      "kind": "dialogue",
+      "startMs": 4654400,
+      "endMs": 4656280
+    },
+    {
+      "index": 625,
+      "text": "Atreides!",
+      "kind": "dialogue",
+      "startMs": 4684160,
+      "endMs": 4686360
+    },
+    {
+      "index": 626,
+      "text": "Sardaukar!",
+      "kind": "dialogue",
+      "startMs": 4714480,
+      "endMs": 4717000
+    },
+    {
+      "index": 627,
+      "text": "I'm sorry, my lord.",
+      "kind": "dialogue",
+      "startMs": 4738480,
+      "endMs": 4740800
+    },
+    {
+      "index": 628,
+      "text": "But I've made a bargain with the Baron.",
+      "kind": "dialogue",
+      "startMs": 4742920,
+      "endMs": 4746600
+    },
+    {
+      "index": 629,
+      "text": "-Why? -I had no choice.",
+      "kind": "dialogue",
+      "startMs": 4748040,
+      "endMs": 4752080
+    },
+    {
+      "index": 630,
+      "text": "The Harkonners have my wife, Wanna.",
+      "kind": "dialogue",
+      "startMs": 4752240,
+      "endMs": 4754483
+    },
+    {
+      "index": 631,
+      "text": "They take her apart like a doll.",
+      "kind": "dialogue",
+      "startMs": 4755897,
+      "endMs": 4758062
+    },
+    {
+      "index": 632,
+      "text": "I will buy her freedom and you are the price.",
+      "kind": "dialogue",
+      "startMs": 4759320,
+      "endMs": 4763160
+    },
+    {
+      "index": 633,
+      "text": "For Paul. I will do what I can.",
+      "kind": "dialogue",
+      "startMs": 4765800,
+      "endMs": 4768800
+    },
+    {
+      "index": 634,
+      "text": "And you will kill a man for me.",
+      "kind": "dialogue",
+      "startMs": 4769680,
+      "endMs": 4773000
+    },
+    {
+      "index": 635,
+      "text": "I'm going to replace your peg tooth.",
+      "kind": "dialogue",
+      "startMs": 4777528,
+      "endMs": 4780840
+    },
+    {
+      "index": 636,
+      "text": "If you bite them hard, this tooth will crash.",
+      "kind": "dialogue",
+      "startMs": 4781000,
+      "endMs": 4785680
+    },
+    {
+      "index": 637,
+      "text": "Breathe out, and you will fill the air with poison.",
+      "kind": "dialogue",
+      "startMs": 4785840,
+      "endMs": 4789680
+    },
+    {
+      "index": 638,
+      "text": "It will be your last breath.",
+      "kind": "dialogue",
+      "startMs": 4789840,
+      "endMs": 4791735
+    },
+    {
+      "index": 639,
+      "text": "But if you choose your moment well it will also be the Baron's.",
+      "kind": "dialogue",
+      "startMs": 4792695,
+      "endMs": 4798040
+    },
+    {
+      "index": 640,
+      "text": "Paul.",
+      "kind": "dialogue",
+      "startMs": 4888160,
+      "endMs": 4889840
+    },
+    {
+      "index": 641,
+      "text": "We will drop them in the desert, and leave them to the worms.",
+      "kind": "dialogue",
+      "startMs": 4902440,
+      "endMs": 4908280
+    },
+    {
+      "index": 642,
+      "text": "Why not just cut their throats?",
+      "kind": "dialogue",
+      "startMs": 4908400,
+      "endMs": 4911840
+    },
+    {
+      "index": 643,
+      "text": "They might use a Truthsayer.",
+      "kind": "dialogue",
+      "startMs": 4912000,
+      "endMs": 4916160
+    },
+    {
+      "index": 644,
+      "text": "Then we can honestly say that we didn't kill them.",
+      "kind": "dialogue",
+      "startMs": 4917160,
+      "endMs": 4919800
+    },
+    {
+      "index": 645,
+      "text": "The one with the scar is deaf.",
+      "kind": "dialogue",
+      "startMs": 4925720,
+      "endMs": 4929120
+    },
+    {
+      "index": 646,
+      "text": "To hell, dogs!",
+      "kind": "dialogue",
+      "startMs": 4968520,
+      "endMs": 4970360
+    },
+    {
+      "index": 647,
+      "text": "I've never had a high-born.",
+      "kind": "dialogue",
+      "startMs": 5062040,
+      "endMs": 5065600
+    },
+    {
+      "index": 648,
+      "text": "-You? -Bene Gesserit ain't no high-born.",
+      "kind": "dialogue",
+      "startMs": 5066880,
+      "endMs": 5070120
+    },
+    {
+      "index": 649,
+      "text": "She is high-born enough for me.",
+      "kind": "dialogue",
+      "startMs": 5070280,
+      "endMs": 5074080
+    },
+    {
+      "index": 650,
+      "text": "Let's feed the kid to the worms and give her a long goodbye.",
+      "kind": "dialogue",
+      "startMs": 5074240,
+      "endMs": 5078160
+    },
+    {
+      "index": 651,
+      "text": "Don't you dare touch my mother.",
+      "kind": "dialogue",
+      "startMs": 5078320,
+      "endMs": 5080400
+    },
+    {
+      "index": 652,
+      "text": "Don't talk.",
+      "kind": "dialogue",
+      "startMs": 5081160,
+      "endMs": 5083080
+    },
+    {
+      "index": 653,
+      "text": "No. You're not ready.",
+      "kind": "dialogue",
+      "startMs": 5087760,
+      "endMs": 5090760
+    },
+    {
+      "index": 654,
+      "text": "Remove her gag.",
+      "kind": "dialogue",
+      "startMs": 5093160,
+      "endMs": 5095680
+    },
+    {
+      "index": 655,
+      "text": "Shut up.",
+      "kind": "dialogue",
+      "startMs": 5103440,
+      "endMs": 5105200
+    },
+    {
+      "index": 656,
+      "text": "Find the right tone.",
+      "kind": "dialogue",
+      "startMs": 5105360,
+      "endMs": 5108200
+    },
+    {
+      "index": 657,
+      "text": "We're far enough. Let's throw the boy off.",
+      "kind": "dialogue",
+      "startMs": 5114280,
+      "endMs": 5118840
+    },
+    {
+      "index": 658,
+      "text": "Remove her gag.",
+      "kind": "dialogue",
+      "startMs": 5132720,
+      "endMs": 5135240
+    },
+    {
+      "index": 659,
+      "text": "Kill him.",
+      "kind": "dialogue",
+      "startMs": 5140280,
+      "endMs": 5142160
+    },
+    {
+      "index": 660,
+      "text": "Set us free.",
+      "kind": "dialogue",
+      "startMs": 5149640,
+      "endMs": 5152360
+    },
+    {
+      "index": 661,
+      "text": "Stop. Cut the rope.",
+      "kind": "dialogue",
+      "startMs": 5163680,
+      "endMs": 5166480
+    },
+    {
+      "index": 662,
+      "text": "Give me the knife.",
+      "kind": "dialogue",
+      "startMs": 5169160,
+      "endMs": 5170840
+    },
+    {
+      "index": 663,
+      "text": "Your pitch was too forced.",
+      "kind": "dialogue",
+      "startMs": 5179040,
+      "endMs": 5181840
+    },
+    {
+      "index": 664,
+      "text": "It's a Fremkit.",
+      "kind": "dialogue",
+      "startMs": 5189712,
+      "endMs": 5190920
+    },
+    {
+      "index": 665,
+      "text": "They've crippled the ship.",
+      "kind": "dialogue",
+      "startMs": 5203160,
+      "endMs": 5204480
+    },
+    {
+      "index": 666,
+      "text": "You have a wonderful kitchen, cousin.",
+      "kind": "dialogue",
+      "startMs": 5296240,
+      "endMs": 5299840
+    },
+    {
+      "index": 667,
+      "text": "This is Dr. Yueh's handwriting.",
+      "kind": "dialogue",
+      "startMs": 5316597,
+      "endMs": 5318800
+    },
+    {
+      "index": 668,
+      "text": "\"If anyone makes it out of Arrakeen alive there's an Atreides beacon in the Fremkit.",
+      "kind": "dialogue",
+      "startMs": 5319467,
+      "endMs": 5324043
+    },
+    {
+      "index": 669,
+      "text": "God willing they'd be able to find you.\"",
+      "kind": "dialogue",
+      "startMs": 5324228,
+      "endMs": 5326276
+    },
+    {
+      "index": 670,
+      "text": "Milord Baron, Dr. Yueh.",
+      "kind": "dialogue",
+      "startMs": 5333800,
+      "endMs": 5337120
+    },
+    {
+      "index": 671,
+      "text": "The traitor?",
+      "kind": "dialogue",
+      "startMs": 5337280,
+      "endMs": 5338672
+    },
+    {
+      "index": 672,
+      "text": "What do you want?",
+      "kind": "dialogue",
+      "startMs": 5340042,
+      "endMs": 5340900
+    },
+    {
+      "index": 673,
+      "text": "I jammed their comms and lowered their shields.",
+      "kind": "dialogue",
+      "startMs": 5342280,
+      "endMs": 5345760
+    },
+    {
+      "index": 674,
+      "text": "I gave you Duke and his family.",
+      "kind": "dialogue",
+      "startMs": 5347861,
+      "endMs": 5349960
+    },
+    {
+      "index": 675,
+      "text": "The bargain to the letter. And what was I to do for you?",
+      "kind": "dialogue",
+      "startMs": 5350120,
+      "endMs": 5354800
+    },
+    {
+      "index": 676,
+      "text": "Deliver my wife from her agony.",
+      "kind": "dialogue",
+      "startMs": 5354960,
+      "endMs": 5358200
+    },
+    {
+      "index": 677,
+      "text": "Yes.",
+      "kind": "dialogue",
+      "startMs": 5358360,
+      "endMs": 5359640
+    },
+    {
+      "index": 678,
+      "text": "I said I'd set her free, that you could join her.",
+      "kind": "dialogue",
+      "startMs": 5391800,
+      "endMs": 5396520
+    },
+    {
+      "index": 679,
+      "text": "So join her.",
+      "kind": "dialogue",
+      "startMs": 5400240,
+      "endMs": 5402160
+    },
+    {
+      "index": 680,
+      "text": "What do you think is next?",
+      "kind": "dialogue",
+      "startMs": 5410720,
+      "endMs": 5412640
+    },
+    {
+      "index": 681,
+      "text": "It's a thumper.",
+      "kind": "dialogue",
+      "startMs": 5416240,
+      "endMs": 5417800
+    },
+    {
+      "index": 682,
+      "text": "No stillsuits.",
+      "kind": "dialogue",
+      "startMs": 5418580,
+      "endMs": 5419699
+    },
+    {
+      "index": 683,
+      "text": "The one thing we actually need.",
+      "kind": "dialogue",
+      "startMs": 5420502,
+      "endMs": 5422212
+    },
+    {
+      "index": 684,
+      "text": "For hundreds of years we've traded blood for blood.",
+      "kind": "dialogue",
+      "startMs": 5426880,
+      "endMs": 5430172
+    },
+    {
+      "index": 685,
+      "text": "But no more.",
+      "kind": "dialogue",
+      "startMs": 5431337,
+      "endMs": 5432671
+    },
+    {
+      "index": 686,
+      "text": "Your son is dead. Your concubine is dead.",
+      "kind": "dialogue",
+      "startMs": 5434480,
+      "endMs": 5438400
+    },
+    {
+      "index": 687,
+      "text": "Tonight the house Atreides falls…",
+      "kind": "dialogue",
+      "startMs": 5438560,
+      "endMs": 5441520
+    },
+    {
+      "index": 688,
+      "text": "and your bloodline ends forever.",
+      "kind": "dialogue",
+      "startMs": 5443760,
+      "endMs": 5446560
+    },
+    {
+      "index": 689,
+      "text": "What did you say?",
+      "kind": "dialogue",
+      "startMs": 5459720,
+      "endMs": 5462080
+    },
+    {
+      "index": 690,
+      "text": "\"Here I am, here I remain!\"",
+      "kind": "dialogue",
+      "startMs": 5470200,
+      "endMs": 5474480
+    },
+    {
+      "index": 691,
+      "text": "-Kynes! -It's not safe for you here.",
+      "kind": "dialogue",
+      "startMs": 5574320,
+      "endMs": 5577720
+    },
+    {
+      "index": 692,
+      "text": "Will you tell the Great House of the Landsraad how we were betrayed?",
+      "kind": "dialogue",
+      "startMs": 5577880,
+      "endMs": 5580899
+    },
+    {
+      "index": 693,
+      "text": "How the best of them were murdered?",
+      "kind": "dialogue",
+      "startMs": 5580999,
+      "endMs": 5582417
+    },
+    {
+      "index": 694,
+      "text": "I am commanded to say nothing, to see nothing.",
+      "kind": "dialogue",
+      "startMs": 5583320,
+      "endMs": 5588040
+    },
+    {
+      "index": 695,
+      "text": "The Emperor sent us here to die.",
+      "kind": "dialogue",
+      "startMs": 5589960,
+      "endMs": 5592240
+    },
+    {
+      "index": 696,
+      "text": "Spice in the tank.",
+      "kind": "dialogue",
+      "startMs": 5638760,
+      "endMs": 5640920
+    },
+    {
+      "index": 697,
+      "text": "That's the future. It's coming.",
+      "kind": "dialogue",
+      "startMs": 5723360,
+      "endMs": 5725493
+    },
+    {
+      "index": 698,
+      "text": "The Holy war is spreading across the universe like an unquenchable fire.",
+      "kind": "dialogue",
+      "startMs": 5739820,
+      "endMs": 5742960
+    },
+    {
+      "index": 699,
+      "text": "Paul, you're scared. I can see it. Tell me, please, what do you fear?",
+      "kind": "dialogue",
+      "startMs": 5755640,
+      "endMs": 5760760
+    },
+    {
+      "index": 700,
+      "text": "-Somebody help me, please. -Paul…",
+      "kind": "dialogue",
+      "startMs": 5770200,
+      "endMs": 5774720
+    },
+    {
+      "index": 701,
+      "text": "It's coming.",
+      "kind": "dialogue",
+      "startMs": 5776396,
+      "endMs": 5777300
+    },
+    {
+      "index": 702,
+      "text": "The Holy war is spreading across the universe like an unquenchable fire.",
+      "kind": "dialogue",
+      "startMs": 5777384,
+      "endMs": 5781183
+    },
+    {
+      "index": 703,
+      "text": "A warrior religion that waves the Atreides banner in my father's name.",
+      "kind": "dialogue",
+      "startMs": 5781360,
+      "endMs": 5786280
+    },
+    {
+      "index": 704,
+      "text": "Fanatical legions worshiping at the shine of my father's skull.",
+      "kind": "dialogue",
+      "startMs": 5786494,
+      "endMs": 5791040
+    },
+    {
+      "index": 705,
+      "text": "A war in my name! Everyone shouting my name!",
+      "kind": "dialogue",
+      "startMs": 5791200,
+      "endMs": 5795240
+    },
+    {
+      "index": 706,
+      "text": "Paul.",
+      "kind": "dialogue",
+      "startMs": 5795400,
+      "endMs": 5796400
+    },
+    {
+      "index": 707,
+      "text": "Paul Atreides…",
+      "kind": "dialogue",
+      "startMs": 5800040,
+      "endMs": 5801920
+    },
+    {
+      "index": 708,
+      "text": "You are your father's son. You are my son.",
+      "kind": "dialogue",
+      "startMs": 5802080,
+      "endMs": 5805145
+    },
+    {
+      "index": 709,
+      "text": "You are Duke Paul Atreides.",
+      "kind": "dialogue",
+      "startMs": 5805229,
+      "endMs": 5807383
+    },
+    {
+      "index": 710,
+      "text": "You know who you are.",
+      "kind": "dialogue",
+      "startMs": 5808680,
+      "endMs": 5811356
+    },
+    {
+      "index": 711,
+      "text": "Get off me!",
+      "kind": "dialogue",
+      "startMs": 5811440,
+      "endMs": 5814080
+    },
+    {
+      "index": 712,
+      "text": "You did this to me! Your Bene Gesserit made me a freak!",
+      "kind": "dialogue",
+      "startMs": 5814240,
+      "endMs": 5818680
+    },
+    {
+      "index": 713,
+      "text": "My dad is dead.",
+      "kind": "dialogue",
+      "startMs": 5842520,
+      "endMs": 5844720
+    },
+    {
+      "index": 714,
+      "text": "Someone is near.",
+      "kind": "dialogue",
+      "startMs": 5879680,
+      "endMs": 5881800
+    },
+    {
+      "index": 715,
+      "text": "You need to drink.",
+      "kind": "dialogue",
+      "startMs": 5882131,
+      "endMs": 5884640
+    },
+    {
+      "index": 716,
+      "text": "It's recycled water from the tent.",
+      "kind": "dialogue",
+      "startMs": 5884800,
+      "endMs": 5887800
+    },
+    {
+      "index": 717,
+      "text": "Sweat and tears.",
+      "kind": "dialogue",
+      "startMs": 5894600,
+      "endMs": 5897000
+    },
+    {
+      "index": 718,
+      "text": "All right. Let's get out of here.",
+      "kind": "dialogue",
+      "startMs": 5899920,
+      "endMs": 5901480
+    },
+    {
+      "index": 719,
+      "text": "It's Duncan.",
+      "kind": "dialogue",
+      "startMs": 5972080,
+      "endMs": 5973480
+    },
+    {
+      "index": 720,
+      "text": "My Lady. Paul…",
+      "kind": "dialogue",
+      "startMs": 5983000,
+      "endMs": 5985280
+    },
+    {
+      "index": 721,
+      "text": "-I'm so sorry… Your father… -We know.",
+      "kind": "dialogue",
+      "startMs": 5985440,
+      "endMs": 5989240
+    },
+    {
+      "index": 722,
+      "text": "My Lord Duke.",
+      "kind": "dialogue",
+      "startMs": 5990840,
+      "endMs": 5992360
+    },
+    {
+      "index": 723,
+      "text": "Here.",
+      "kind": "dialogue",
+      "startMs": 6005460,
+      "endMs": 6006304
+    },
+    {
+      "index": 724,
+      "text": "Drink this.",
+      "kind": "dialogue",
+      "startMs": 6008557,
+      "endMs": 6009766
+    },
+    {
+      "index": 725,
+      "text": "The Harkonnens hit every population center on the planet at once.",
+      "kind": "dialogue",
+      "startMs": 6017115,
+      "endMs": 6020280
+    },
+    {
+      "index": 726,
+      "text": "It must've been ten legions, hundreds of ships.",
+      "kind": "dialogue",
+      "startMs": 6020440,
+      "endMs": 6022739
+    },
+    {
+      "index": 727,
+      "text": "There were Sardaukar with them.",
+      "kind": "dialogue",
+      "startMs": 6022999,
+      "endMs": 6024476
+    },
+    {
+      "index": 728,
+      "text": "-At least two battalions. -Are you sure?",
+      "kind": "dialogue",
+      "startMs": 6024560,
+      "endMs": 6027360
+    },
+    {
+      "index": 729,
+      "text": "You cross swords with the Sardaukar, you know it.",
+      "kind": "dialogue",
+      "startMs": 6027520,
+      "endMs": 6030800
+    },
+    {
+      "index": 730,
+      "text": "So, the Emperor's taken a side.",
+      "kind": "dialogue",
+      "startMs": 6032240,
+      "endMs": 6035120
+    },
+    {
+      "index": 731,
+      "text": "What says the Judge of the Change?",
+      "kind": "dialogue",
+      "startMs": 6036187,
+      "endMs": 6038362
+    },
+    {
+      "index": 732,
+      "text": "The Emperor forbids me from saying anything at all.",
+      "kind": "dialogue",
+      "startMs": 6039106,
+      "endMs": 6041180
+    },
+    {
+      "index": 733,
+      "text": "Yet you risk your life to help us.",
+      "kind": "dialogue",
+      "startMs": 6041320,
+      "endMs": 6044200
+    },
+    {
+      "index": 734,
+      "text": "The storm is coming.",
+      "kind": "dialogue",
+      "startMs": 6062720,
+      "endMs": 6064160
+    },
+    {
+      "index": 735,
+      "text": "The storm will be here in a few hours. We'll be safe here.",
+      "kind": "dialogue",
+      "startMs": 6078000,
+      "endMs": 6082520
+    },
+    {
+      "index": 736,
+      "text": "Do you know what this place is? It's an old ecological testing station.",
+      "kind": "dialogue",
+      "startMs": 6082680,
+      "endMs": 6086880
+    },
+    {
+      "index": 737,
+      "text": "The were meant to tame the planet and free the water locked beneath the sands.",
+      "kind": "dialogue",
+      "startMs": 6090480,
+      "endMs": 6094748
+    },
+    {
+      "index": 738,
+      "text": "Arrakis could have been a paradise.",
+      "kind": "dialogue",
+      "startMs": 6097549,
+      "endMs": 6099443
+    },
+    {
+      "index": 739,
+      "text": "The work had begun but then the spice was discovered. and suddenly no one wanted the desert to go away.",
+      "kind": "dialogue",
+      "startMs": 6100041,
+      "endMs": 6105748
+    },
+    {
+      "index": 740,
+      "text": "Tanat, will you find stillsuits to fit our visitors.",
+      "kind": "dialogue",
+      "startMs": 6105840,
+      "endMs": 6108614
+    },
+    {
+      "index": 741,
+      "text": "Yes, Liet.",
+      "kind": "dialogue",
+      "startMs": 6108714,
+      "endMs": 6109706
+    },
+    {
+      "index": 742,
+      "text": "-Shamir, coffee service, please. -Of course, Liet.",
+      "kind": "dialogue",
+      "startMs": 6109790,
+      "endMs": 6112560
+    },
+    {
+      "index": 743,
+      "text": "Who are you to the Fremen?",
+      "kind": "dialogue",
+      "startMs": 6114940,
+      "endMs": 6117720
+    },
+    {
+      "index": 744,
+      "text": "Do you know what the great houses fear most, Dr. Kynes?",
+      "kind": "dialogue",
+      "startMs": 6164680,
+      "endMs": 6167800
+    },
+    {
+      "index": 745,
+      "text": "Exactly what has happened to us here.",
+      "kind": "dialogue",
+      "startMs": 6169320,
+      "endMs": 6171960
+    },
+    {
+      "index": 746,
+      "text": "The Sardaukar coming and picking them off one by one.",
+      "kind": "dialogue",
+      "startMs": 6172120,
+      "endMs": 6175000
+    },
+    {
+      "index": 747,
+      "text": "Only together can they stand a chance against the Imperium.",
+      "kind": "dialogue",
+      "startMs": 6177880,
+      "endMs": 6181600
+    },
+    {
+      "index": 748,
+      "text": "Would you bare witness?",
+      "kind": "dialogue",
+      "startMs": 6183120,
+      "endMs": 6184412
+    },
+    {
+      "index": 749,
+      "text": "Testify that the Emperor has moved against us here.",
+      "kind": "dialogue",
+      "startMs": 6185305,
+      "endMs": 6187991
+    },
+    {
+      "index": 750,
+      "text": "If they believe me…",
+      "kind": "dialogue",
+      "startMs": 6188280,
+      "endMs": 6190573
+    },
+    {
+      "index": 751,
+      "text": "There would be general warfare between the great houses and the Emperor.",
+      "kind": "dialogue",
+      "startMs": 6191325,
+      "endMs": 6194797
+    },
+    {
+      "index": 752,
+      "text": "Chaos across the Imperium.",
+      "kind": "dialogue",
+      "startMs": 6194880,
+      "endMs": 6197800
+    },
+    {
+      "index": 753,
+      "text": "Let's suppose I present to the Emperor with an alternative to chaos.",
+      "kind": "dialogue",
+      "startMs": 6197960,
+      "endMs": 6202000
+    },
+    {
+      "index": 754,
+      "text": "And the Emperor has no sons, and his daughters are yet to marry.",
+      "kind": "dialogue",
+      "startMs": 6202160,
+      "endMs": 6205560
+    },
+    {
+      "index": 755,
+      "text": "You'd make a play for the throne?",
+      "kind": "dialogue",
+      "startMs": 6205720,
+      "endMs": 6208392
+    },
+    {
+      "index": 756,
+      "text": "The Emperor feared the Atreides. He brought you here to kill you.",
+      "kind": "dialogue",
+      "startMs": 6208830,
+      "endMs": 6212108
+    },
+    {
+      "index": 757,
+      "text": "What don't you understand?",
+      "kind": "dialogue",
+      "startMs": 6212208,
+      "endMs": 6214033
+    },
+    {
+      "index": 758,
+      "text": "You're a lost boy hiding in a hole in the ground.",
+      "kind": "dialogue",
+      "startMs": 6214680,
+      "endMs": 6217480
+    },
+    {
+      "index": 759,
+      "text": "The Fremen speak of the Lisan al-Gaib.",
+      "kind": "dialogue",
+      "startMs": 6221960,
+      "endMs": 6224920
+    },
+    {
+      "index": 760,
+      "text": "Careful.",
+      "kind": "dialogue",
+      "startMs": 6225080,
+      "endMs": 6226640
+    },
+    {
+      "index": 761,
+      "text": "The Voice from the Outer World who will lead them to paradise.",
+      "kind": "dialogue",
+      "startMs": 6226800,
+      "endMs": 6230240
+    },
+    {
+      "index": 762,
+      "text": "Superstition.",
+      "kind": "dialogue",
+      "startMs": 6231760,
+      "endMs": 6232682
+    },
+    {
+      "index": 763,
+      "text": "I know you loved a Fremen warrior and lost him in battle.",
+      "kind": "dialogue",
+      "startMs": 6237520,
+      "endMs": 6241560
+    },
+    {
+      "index": 764,
+      "text": "I know you walk in two worlds and are known by many names.",
+      "kind": "dialogue",
+      "startMs": 6243560,
+      "endMs": 6246920
+    },
+    {
+      "index": 765,
+      "text": "I've seen your dream.",
+      "kind": "dialogue",
+      "startMs": 6251840,
+      "endMs": 6253800
+    },
+    {
+      "index": 766,
+      "text": "As Emperor, Dr. Kynes, I could make a paradise for Arrakis with the wave of my hand.",
+      "kind": "dialogue",
+      "startMs": 6257939,
+      "endMs": 6262495
+    },
+    {
+      "index": 767,
+      "text": "Do you really think he could be the Mahdi?",
+      "kind": "dialogue",
+      "startMs": 6263880,
+      "endMs": 6267680
+    },
+    {
+      "index": 768,
+      "text": "He looks very young.",
+      "kind": "dialogue",
+      "startMs": 6268840,
+      "endMs": 6270520
+    },
+    {
+      "index": 769,
+      "text": "Sardaukar!",
+      "kind": "dialogue",
+      "startMs": 6373640,
+      "endMs": 6375760
+    },
+    {
+      "index": 770,
+      "text": "-No! Duncan! -Paul, no!",
+      "kind": "dialogue",
+      "startMs": 6377640,
+      "endMs": 6381280
+    },
+    {
+      "index": 771,
+      "text": "-Duncan, no! -He's locked the door.",
+      "kind": "dialogue",
+      "startMs": 6385040,
+      "endMs": 6388480
+    },
+    {
+      "index": 772,
+      "text": "He's gone.",
+      "kind": "dialogue",
+      "startMs": 6435840,
+      "endMs": 6436845
+    },
+    {
+      "index": 773,
+      "text": "Duncan!",
+      "kind": "dialogue",
+      "startMs": 6437470,
+      "endMs": 6438389
+    },
+    {
+      "index": 774,
+      "text": "We have to go. We have no choice.",
+      "kind": "dialogue",
+      "startMs": 6438489,
+      "endMs": 6440108
+    },
+    {
+      "index": 775,
+      "text": "Paul, run!",
+      "kind": "dialogue",
+      "startMs": 6447480,
+      "endMs": 6449600
+    },
+    {
+      "index": 776,
+      "text": "Come on, come on!",
+      "kind": "dialogue",
+      "startMs": 6467920,
+      "endMs": 6469680
+    },
+    {
+      "index": 777,
+      "text": "Follow the light. You'll find a thopter ready to fly.",
+      "kind": "dialogue",
+      "startMs": 6500120,
+      "endMs": 6503065
+    },
+    {
+      "index": 778,
+      "text": "That storm out there is your best shot.",
+      "kind": "dialogue",
+      "startMs": 6503612,
+      "endMs": 6505278
+    },
+    {
+      "index": 779,
+      "text": "Above 5000 meters, it's mostly dust. Climb into it. Stay on top.",
+      "kind": "dialogue",
+      "startMs": 6505400,
+      "endMs": 6509920
+    },
+    {
+      "index": 780,
+      "text": "-Head south. Find the Fremen. -You're not coming with us?",
+      "kind": "dialogue",
+      "startMs": 6510111,
+      "endMs": 6513019
+    },
+    {
+      "index": 781,
+      "text": "It only sits two.",
+      "kind": "dialogue",
+      "startMs": 6513103,
+      "endMs": 6514288
+    },
+    {
+      "index": 782,
+      "text": "I'll go to the next station and report this attack to the Landsraad.",
+      "kind": "dialogue",
+      "startMs": 6514372,
+      "endMs": 6517835
+    },
+    {
+      "index": 783,
+      "text": "How?",
+      "kind": "dialogue",
+      "startMs": 6517920,
+      "endMs": 6519680
+    },
+    {
+      "index": 784,
+      "text": "I'm Fremen. The desert is my home.",
+      "kind": "dialogue",
+      "startMs": 6519840,
+      "endMs": 6522754
+    },
+    {
+      "index": 785,
+      "text": "-Good luck. -Good luck.",
+      "kind": "dialogue",
+      "startMs": 6524320,
+      "endMs": 6526840
+    },
+    {
+      "index": 786,
+      "text": "Kynes, you have betrayed the emperor.",
+      "kind": "dialogue",
+      "startMs": 6677000,
+      "endMs": 6680600
+    },
+    {
+      "index": 787,
+      "text": "I serve only one master.",
+      "kind": "dialogue",
+      "startMs": 6680760,
+      "endMs": 6682620
+    },
+    {
+      "index": 788,
+      "text": "His name is Shai-Hulud.",
+      "kind": "dialogue",
+      "startMs": 6683339,
+      "endMs": 6686140
+    },
+    {
+      "index": 789,
+      "text": "There are jet flyers behind us.",
+      "kind": "dialogue",
+      "startMs": 6729840,
+      "endMs": 6731902
+    },
+    {
+      "index": 790,
+      "text": "Paul, we are not high enough!",
+      "kind": "dialogue",
+      "startMs": 6763600,
+      "endMs": 6765200
+    },
+    {
+      "index": 791,
+      "text": "I must not fear. Fear is the mind-killer.",
+      "kind": "dialogue",
+      "startMs": 6796720,
+      "endMs": 6799840
+    },
+    {
+      "index": 792,
+      "text": "Fear is the little-death that brings total obliteration.",
+      "kind": "dialogue",
+      "startMs": 6800000,
+      "endMs": 6803320
+    },
+    {
+      "index": 793,
+      "text": "See the friend.",
+      "kind": "dialogue",
+      "startMs": 6808800,
+      "endMs": 6811680
+    },
+    {
+      "index": 794,
+      "text": "The mystery of life isn't a problem to solve.",
+      "kind": "dialogue",
+      "startMs": 6820760,
+      "endMs": 6824120
+    },
+    {
+      "index": 795,
+      "text": "But a reality to experience.",
+      "kind": "dialogue",
+      "startMs": 6825800,
+      "endMs": 6828440
+    },
+    {
+      "index": 796,
+      "text": "A process that cannot be understand by stopping it.",
+      "kind": "dialogue",
+      "startMs": 6831840,
+      "endMs": 6836160
+    },
+    {
+      "index": 797,
+      "text": "We must move with the flow of the process.",
+      "kind": "dialogue",
+      "startMs": 6836320,
+      "endMs": 6839520
+    },
+    {
+      "index": 798,
+      "text": "We must join it. We must float with it.",
+      "kind": "dialogue",
+      "startMs": 6839680,
+      "endMs": 6843200
+    },
+    {
+      "index": 799,
+      "text": "Let it go. Let it go.",
+      "kind": "dialogue",
+      "startMs": 6843800,
+      "endMs": 6847240
+    },
+    {
+      "index": 800,
+      "text": "He hasn't fully healed yet.",
+      "kind": "dialogue",
+      "startMs": 6879080,
+      "endMs": 6881431
+    },
+    {
+      "index": 801,
+      "text": "We chased them into a Coriolis storm.",
+      "kind": "dialogue",
+      "startMs": 6892360,
+      "endMs": 6896240
+    },
+    {
+      "index": 802,
+      "text": "Wind's at 800 kilometers an hour.",
+      "kind": "dialogue",
+      "startMs": 6897640,
+      "endMs": 6900400
+    },
+    {
+      "index": 803,
+      "text": "Nothing survives such a storm.",
+      "kind": "dialogue",
+      "startMs": 6904200,
+      "endMs": 6906760
+    },
+    {
+      "index": 804,
+      "text": "They're dead. It's a certainty.",
+      "kind": "dialogue",
+      "startMs": 6906920,
+      "endMs": 6911160
+    },
+    {
+      "index": 805,
+      "text": "So it's done finally.",
+      "kind": "dialogue",
+      "startMs": 6918200,
+      "endMs": 6921720
+    },
+    {
+      "index": 806,
+      "text": "Send word to Giedi Prime to begin selling our spice reserves.",
+      "kind": "dialogue",
+      "startMs": 6922188,
+      "endMs": 6927480
+    },
+    {
+      "index": 807,
+      "text": "But slowly. We don't want the price to fall.",
+      "kind": "dialogue",
+      "startMs": 6927640,
+      "endMs": 6931440
+    },
+    {
+      "index": 808,
+      "text": "You have no idea how much it cost me to bring such a force to barrier.",
+      "kind": "dialogue",
+      "startMs": 6932480,
+      "endMs": 6936360
+    },
+    {
+      "index": 809,
+      "text": "Now I only have one requirement. Income.",
+      "kind": "dialogue",
+      "startMs": 6936520,
+      "endMs": 6940160
+    },
+    {
+      "index": 810,
+      "text": "So, squeeze, Rabban. Squeeze hard.",
+      "kind": "dialogue",
+      "startMs": 6941120,
+      "endMs": 6944840
+    },
+    {
+      "index": 811,
+      "text": "Yes, uncle.",
+      "kind": "dialogue",
+      "startMs": 6945000,
+      "endMs": 6946175
+    },
+    {
+      "index": 812,
+      "text": "And the Fremen?",
+      "kind": "dialogue",
+      "startMs": 6947945,
+      "endMs": 6948795
+    },
+    {
+      "index": 813,
+      "text": "Kill them all.",
+      "kind": "dialogue",
+      "startMs": 6950000,
+      "endMs": 6952160
+    },
+    {
+      "index": 814,
+      "text": "We're above 5000 meters.",
+      "kind": "dialogue",
+      "startMs": 6973880,
+      "endMs": 6975360
+    },
+    {
+      "index": 815,
+      "text": "As soon as we land, run for the rocks.",
+      "kind": "dialogue",
+      "startMs": 7069400,
+      "endMs": 7072920
+    },
+    {
+      "index": 816,
+      "text": "You breathe with this.",
+      "kind": "dialogue",
+      "startMs": 7179520,
+      "endMs": 7182040
+    },
+    {
+      "index": 817,
+      "text": "Now we have to find the Fremen.",
+      "kind": "dialogue",
+      "startMs": 7210440,
+      "endMs": 7212341
+    },
+    {
+      "index": 818,
+      "text": "-Are you good? -Yeah.",
+      "kind": "dialogue",
+      "startMs": 7214040,
+      "endMs": 7216680
+    },
+    {
+      "index": 819,
+      "text": "Paul…",
+      "kind": "dialogue",
+      "startMs": 7280840,
+      "endMs": 7282440
+    },
+    {
+      "index": 820,
+      "text": "Don't be frightened.",
+      "kind": "dialogue",
+      "startMs": 7288800,
+      "endMs": 7291560
+    },
+    {
+      "index": 821,
+      "text": "Even a little desert mouse can survive.",
+      "kind": "dialogue",
+      "startMs": 7292720,
+      "endMs": 7296360
+    },
+    {
+      "index": 822,
+      "text": "You'll need to face your fears.",
+      "kind": "dialogue",
+      "startMs": 7299880,
+      "endMs": 7302880
+    },
+    {
+      "index": 823,
+      "text": "A friend will help you.",
+      "kind": "dialogue",
+      "startMs": 7303040,
+      "endMs": 7307320
+    },
+    {
+      "index": 824,
+      "text": "Follow the friend.",
+      "kind": "dialogue",
+      "startMs": 7307480,
+      "endMs": 7310680
+    },
+    {
+      "index": 825,
+      "text": "You have much to learn.",
+      "kind": "dialogue",
+      "startMs": 7312360,
+      "endMs": 7314432
+    },
+    {
+      "index": 826,
+      "text": "And I will show you the ways of the desert.",
+      "kind": "dialogue",
+      "startMs": 7315360,
+      "endMs": 7318720
+    },
+    {
+      "index": 827,
+      "text": "Come with me.",
+      "kind": "dialogue",
+      "startMs": 7321120,
+      "endMs": 7322520
+    },
+    {
+      "index": 828,
+      "text": "The sietch, where Duncan lived.",
+      "kind": "dialogue",
+      "startMs": 7349240,
+      "endMs": 7352600
+    },
+    {
+      "index": 829,
+      "text": "Somewhere off that way.",
+      "kind": "dialogue",
+      "startMs": 7352760,
+      "endMs": 7354760
+    },
+    {
+      "index": 830,
+      "text": "I can see the green over there.",
+      "kind": "dialogue",
+      "startMs": 7357306,
+      "endMs": 7359428
+    },
+    {
+      "index": 831,
+      "text": "There.",
+      "kind": "dialogue",
+      "startMs": 7360004,
+      "endMs": 7360840
+    },
+    {
+      "index": 832,
+      "text": "That means Fremen live there.",
+      "kind": "dialogue",
+      "startMs": 7361080,
+      "endMs": 7362796
+    },
+    {
+      "index": 833,
+      "text": "We'll cross after dark. That's how the Fremen do it.",
+      "kind": "dialogue",
+      "startMs": 7367280,
+      "endMs": 7372000
+    },
+    {
+      "index": 834,
+      "text": "We're about to enter worm territory.",
+      "kind": "dialogue",
+      "startMs": 7374240,
+      "endMs": 7376121
+    },
+    {
+      "index": 835,
+      "text": "We can't walk like regular humans, if we do - we're dead.",
+      "kind": "dialogue",
+      "startMs": 7376919,
+      "endMs": 7379596
+    },
+    {
+      "index": 836,
+      "text": "We'll have to walk like the Fremen do. It's called the sand walk.",
+      "kind": "dialogue",
+      "startMs": 7379720,
+      "endMs": 7383160
+    },
+    {
+      "index": 837,
+      "text": "At least according to the film books back home.",
+      "kind": "dialogue",
+      "startMs": 7383320,
+      "endMs": 7385383
+    },
+    {
+      "index": 838,
+      "text": "Yeah. Yeah, I've got it.",
+      "kind": "dialogue",
+      "startMs": 7386333,
+      "endMs": 7387472
+    },
+    {
+      "index": 839,
+      "text": "Okay, follow me. Do the same moves.",
+      "kind": "dialogue",
+      "startMs": 7387600,
+      "endMs": 7390880
+    },
+    {
+      "index": 840,
+      "text": "I think this is the right direction.",
+      "kind": "dialogue",
+      "startMs": 7403380,
+      "endMs": 7404931
+    },
+    {
+      "index": 841,
+      "text": "It's close by. Let's get out of here.",
+      "kind": "dialogue",
+      "startMs": 7483880,
+      "endMs": 7487920
+    },
+    {
+      "index": 842,
+      "text": "Wait.",
+      "kind": "dialogue",
+      "startMs": 7489840,
+      "endMs": 7491120
+    },
+    {
+      "index": 843,
+      "text": "It's drum sand.",
+      "kind": "dialogue",
+      "startMs": 7492600,
+      "endMs": 7494280
+    },
+    {
+      "index": 844,
+      "text": "Run!",
+      "kind": "dialogue",
+      "startMs": 7498320,
+      "endMs": 7499440
+    },
+    {
+      "index": 845,
+      "text": "Go! Go!",
+      "kind": "dialogue",
+      "startMs": 7505120,
+      "endMs": 7507040
+    },
+    {
+      "index": 846,
+      "text": "It's a thumper.",
+      "kind": "dialogue",
+      "startMs": 7575520,
+      "endMs": 7577040
+    },
+    {
+      "index": 847,
+      "text": "Someone set off a thumper.",
+      "kind": "dialogue",
+      "startMs": 7582440,
+      "endMs": 7585080
+    },
+    {
+      "index": 848,
+      "text": "Paul, run!",
+      "kind": "dialogue",
+      "startMs": 7598160,
+      "endMs": 7600240
+    },
+    {
+      "index": 849,
+      "text": "How big are they? That was insane.",
+      "kind": "dialogue",
+      "startMs": 7614360,
+      "endMs": 7618200
+    },
+    {
+      "index": 850,
+      "text": "Someone called him.",
+      "kind": "dialogue",
+      "startMs": 7621400,
+      "endMs": 7623880
+    },
+    {
+      "index": 851,
+      "text": "We are not alone.",
+      "kind": "dialogue",
+      "startMs": 7631640,
+      "endMs": 7634600
+    },
+    {
+      "index": 852,
+      "text": "Do not run.",
+      "kind": "dialogue",
+      "startMs": 7654240,
+      "endMs": 7655207
+    },
+    {
+      "index": 853,
+      "text": "You will only waste your bodies water.",
+      "kind": "dialogue",
+      "startMs": 7656522,
+      "endMs": 7659573
+    },
+    {
+      "index": 854,
+      "text": "Hold.",
+      "kind": "dialogue",
+      "startMs": 7660120,
+      "endMs": 7662280
+    },
+    {
+      "index": 855,
+      "text": "Stilgar.",
+      "kind": "dialogue",
+      "startMs": 7668200,
+      "endMs": 7669840
+    },
+    {
+      "index": 856,
+      "text": "Hey, you know me. I was there when you came to my father's council.",
+      "kind": "dialogue",
+      "startMs": 7670000,
+      "endMs": 7674360
+    },
+    {
+      "index": 857,
+      "text": "This is the Duke's son.",
+      "kind": "dialogue",
+      "startMs": 7674520,
+      "endMs": 7676520
+    },
+    {
+      "index": 858,
+      "text": "Why are you waiting? We need their water.",
+      "kind": "dialogue",
+      "startMs": 7676680,
+      "endMs": 7680120
+    },
+    {
+      "index": 859,
+      "text": "This is the boy I told you about. We can't touch him.",
+      "kind": "dialogue",
+      "startMs": 7680280,
+      "endMs": 7683600
+    },
+    {
+      "index": 860,
+      "text": "-Is he Lisan al-Gaib? -He hasn't proved himself.",
+      "kind": "dialogue",
+      "startMs": 7683760,
+      "endMs": 7687720
+    },
+    {
+      "index": 861,
+      "text": "-They're weaklings. -Jamis…",
+      "kind": "dialogue",
+      "startMs": 7687880,
+      "endMs": 7691280
+    },
+    {
+      "index": 862,
+      "text": "There was a brave crossing they made in the path of Shai-Hulud.",
+      "kind": "dialogue",
+      "startMs": 7691440,
+      "endMs": 7695560
+    },
+    {
+      "index": 863,
+      "text": "He does not speak or act like a weakling.",
+      "kind": "dialogue",
+      "startMs": 7695720,
+      "endMs": 7698488
+    },
+    {
+      "index": 864,
+      "text": "Nor did his father.",
+      "kind": "dialogue",
+      "startMs": 7699713,
+      "endMs": 7701459
+    },
+    {
+      "index": 865,
+      "text": "My thumper saved his life.",
+      "kind": "dialogue",
+      "startMs": 7701543,
+      "endMs": 7703960
+    },
+    {
+      "index": 866,
+      "text": "Go back to reason, Stilgar. He's not The One.",
+      "kind": "dialogue",
+      "startMs": 7704120,
+      "endMs": 7708360
+    },
+    {
+      "index": 867,
+      "text": "We have powerful friends.",
+      "kind": "dialogue",
+      "startMs": 7710720,
+      "endMs": 7712440
+    },
+    {
+      "index": 868,
+      "text": "You help us off world, to Caladan, you will be well rewarded.",
+      "kind": "dialogue",
+      "startMs": 7712600,
+      "endMs": 7716760
+    },
+    {
+      "index": 869,
+      "text": "What wealth can you offer beyond the water in your flesh.",
+      "kind": "dialogue",
+      "startMs": 7716920,
+      "endMs": 7721840
+    },
+    {
+      "index": 870,
+      "text": "The boy is young. He can learn our ways.",
+      "kind": "dialogue",
+      "startMs": 7725880,
+      "endMs": 7728939
+    },
+    {
+      "index": 871,
+      "text": "He may have sanctuary.",
+      "kind": "dialogue",
+      "startMs": 7729694,
+      "endMs": 7731416
+    },
+    {
+      "index": 872,
+      "text": "But the woman isn't trained",
+      "kind": "dialogue",
+      "startMs": 7732400,
+      "endMs": 7734325
+    },
+    {
+      "index": 873,
+      "text": "and too old to learn.",
+      "kind": "dialogue",
+      "startMs": 7737119,
+      "endMs": 7738346
+    },
+    {
+      "index": 874,
+      "text": "Back, you dogs!",
+      "kind": "dialogue",
+      "startMs": 7769480,
+      "endMs": 7770817
+    },
+    {
+      "index": 875,
+      "text": "She'll cut my throat.",
+      "kind": "dialogue",
+      "startMs": 7772175,
+      "endMs": 7773504
+    },
+    {
+      "index": 876,
+      "text": "Why didn't you say you were a weirding woman and a fighter?",
+      "kind": "dialogue",
+      "startMs": 7778920,
+      "endMs": 7782880
+    },
+    {
+      "index": 877,
+      "text": "The conversation ran short.",
+      "kind": "dialogue",
+      "startMs": 7783040,
+      "endMs": 7785240
+    },
+    {
+      "index": 878,
+      "text": "Peace, woman, peace.",
+      "kind": "dialogue",
+      "startMs": 7785400,
+      "endMs": 7788483
+    },
+    {
+      "index": 879,
+      "text": "I misjudged.",
+      "kind": "dialogue",
+      "startMs": 7789659,
+      "endMs": 7790825
+    },
+    {
+      "index": 880,
+      "text": "The sun is rising. We must reach Sietch Tabr.",
+      "kind": "dialogue",
+      "startMs": 7799000,
+      "endMs": 7803880
+    },
+    {
+      "index": 881,
+      "text": "The fate of the strangers will be decided there.",
+      "kind": "dialogue",
+      "startMs": 7805240,
+      "endMs": 7807800
+    },
+    {
+      "index": 882,
+      "text": "Until then, they are under my protection.",
+      "kind": "dialogue",
+      "startMs": 7812800,
+      "endMs": 7817320
+    },
+    {
+      "index": 883,
+      "text": "I give you my word.",
+      "kind": "dialogue",
+      "startMs": 7818920,
+      "endMs": 7821440
+    },
+    {
+      "index": 884,
+      "text": "I would not have let you hurt my friends.",
+      "kind": "dialogue",
+      "startMs": 7828847,
+      "endMs": 7830839
+    },
+    {
+      "index": 885,
+      "text": "They say you are the Mahdi.",
+      "kind": "dialogue",
+      "startMs": 7855200,
+      "endMs": 7856791
+    },
+    {
+      "index": 886,
+      "text": "But you look like a little boy.",
+      "kind": "dialogue",
+      "startMs": 7857510,
+      "endMs": 7859312
+    },
+    {
+      "index": 887,
+      "text": "You chose the hardest way up. Follow me.",
+      "kind": "dialogue",
+      "startMs": 7860960,
+      "endMs": 7864320
+    },
+    {
+      "index": 888,
+      "text": "Take off! Take off!",
+      "kind": "dialogue",
+      "startMs": 7865960,
+      "endMs": 7868720
+    },
+    {
+      "index": 889,
+      "text": "Give it to me.",
+      "kind": "dialogue",
+      "startMs": 7870760,
+      "endMs": 7871974
+    },
+    {
+      "index": 890,
+      "text": "You would have your own maula pistol when you've earned it.",
+      "kind": "dialogue",
+      "startMs": 7879120,
+      "endMs": 7882181
+    },
+    {
+      "index": 891,
+      "text": "Give it to me.",
+      "kind": "dialogue",
+      "startMs": 7882330,
+      "endMs": 7883541
+    },
+    {
+      "index": 892,
+      "text": "Chani, take charge of the newcomers. See that they are safe in the journey.",
+      "kind": "dialogue",
+      "startMs": 7888840,
+      "endMs": 7892859
+    },
+    {
+      "index": 893,
+      "text": "Let's go.",
+      "kind": "dialogue",
+      "startMs": 7893055,
+      "endMs": 7893971
+    },
+    {
+      "index": 894,
+      "text": "I will not have them.",
+      "kind": "dialogue",
+      "startMs": 7894280,
+      "endMs": 7896760
+    },
+    {
+      "index": 895,
+      "text": "Jamis, I have spoken. Be still.",
+      "kind": "dialogue",
+      "startMs": 7901880,
+      "endMs": 7905600
+    },
+    {
+      "index": 896,
+      "text": "You talk like a leader, but the strongest leads.",
+      "kind": "dialogue",
+      "startMs": 7905760,
+      "endMs": 7909840
+    },
+    {
+      "index": 897,
+      "text": "She bested you.",
+      "kind": "dialogue",
+      "startMs": 7911200,
+      "endMs": 7913680
+    },
+    {
+      "index": 898,
+      "text": "I invoke the Amtal.",
+      "kind": "dialogue",
+      "startMs": 7913840,
+      "endMs": 7916560
+    },
+    {
+      "index": 899,
+      "text": "-You may not challenge a sayyadina. -Then who will fight in her name?",
+      "kind": "dialogue",
+      "startMs": 7916720,
+      "endMs": 7920080
+    },
+    {
+      "index": 900,
+      "text": "Jamis, don't do this. Don't. The night is fading.",
+      "kind": "dialogue",
+      "startMs": 7920240,
+      "endMs": 7925240
+    },
+    {
+      "index": 901,
+      "text": "Then the sun will witness this death.",
+      "kind": "dialogue",
+      "startMs": 7925400,
+      "endMs": 7928061
+    },
+    {
+      "index": 902,
+      "text": "Where is her champion?",
+      "kind": "dialogue",
+      "startMs": 7928289,
+      "endMs": 7929958
+    },
+    {
+      "index": 903,
+      "text": "I accept her champion.",
+      "kind": "dialogue",
+      "startMs": 7940560,
+      "endMs": 7943360
+    },
+    {
+      "index": 904,
+      "text": "Paul Atreides must die…",
+      "kind": "dialogue",
+      "startMs": 7972986,
+      "endMs": 7975813
+    },
+    {
+      "index": 905,
+      "text": "for Kwisatz Haderach to rise.",
+      "kind": "dialogue",
+      "startMs": 7978880,
+      "endMs": 7983160
+    },
+    {
+      "index": 906,
+      "text": "Don't be frightened. Don't resist.",
+      "kind": "dialogue",
+      "startMs": 7985920,
+      "endMs": 7990905
+    },
+    {
+      "index": 907,
+      "text": "When you take a life, you take your own.",
+      "kind": "dialogue",
+      "startMs": 7996880,
+      "endMs": 8001565
+    },
+    {
+      "index": 908,
+      "text": "I don't believe you are the Lisan al-Gaib.",
+      "kind": "dialogue",
+      "startMs": 8031960,
+      "endMs": 8035560
+    },
+    {
+      "index": 909,
+      "text": "But I want you to die with honor.",
+      "kind": "dialogue",
+      "startMs": 8035720,
+      "endMs": 8038280
+    },
+    {
+      "index": 910,
+      "text": "This crysknife was given to me by my great-aunt.",
+      "kind": "dialogue",
+      "startMs": 8048760,
+      "endMs": 8052120
+    },
+    {
+      "index": 911,
+      "text": "It's made from a tooth of Shai-Hulud, the great sand worm.",
+      "kind": "dialogue",
+      "startMs": 8054560,
+      "endMs": 8058800
+    },
+    {
+      "index": 912,
+      "text": "This would be a great honor if you to die holding it.",
+      "kind": "dialogue",
+      "startMs": 8059720,
+      "endMs": 8062560
+    },
+    {
+      "index": 913,
+      "text": "Where is the outworlder?",
+      "kind": "dialogue",
+      "startMs": 8066600,
+      "endMs": 8069000
+    },
+    {
+      "index": 914,
+      "text": "Jamis is a good fighter. He won't let you suffer.",
+      "kind": "dialogue",
+      "startMs": 8073280,
+      "endMs": 8078160
+    },
+    {
+      "index": 915,
+      "text": "Chani…",
+      "kind": "dialogue",
+      "startMs": 8079000,
+      "endMs": 8080480
+    },
+    {
+      "index": 916,
+      "text": "Never mind.",
+      "kind": "dialogue",
+      "startMs": 8092320,
+      "endMs": 8093360
+    },
+    {
+      "index": 917,
+      "text": "May your knife chip and shatter.",
+      "kind": "dialogue",
+      "startMs": 8146720,
+      "endMs": 8149960
+    },
+    {
+      "index": 918,
+      "text": "You should welcome my blade.",
+      "kind": "dialogue",
+      "startMs": 8156240,
+      "endMs": 8158004
+    },
+    {
+      "index": 919,
+      "text": "This world will kill you.",
+      "kind": "dialogue",
+      "startMs": 8161480,
+      "endMs": 8163600
+    },
+    {
+      "index": 920,
+      "text": "Quicker this way.",
+      "kind": "dialogue",
+      "startMs": 8166360,
+      "endMs": 8167640
+    },
+    {
+      "index": 921,
+      "text": "Do you yield?",
+      "kind": "dialogue",
+      "startMs": 8205920,
+      "endMs": 8207409
+    },
+    {
+      "index": 922,
+      "text": "The boy does not know our rule.",
+      "kind": "dialogue",
+      "startMs": 8209720,
+      "endMs": 8211880
+    },
+    {
+      "index": 923,
+      "text": "There is no yielding under the Amtal rule, only death is the test of that.",
+      "kind": "dialogue",
+      "startMs": 8212031,
+      "endMs": 8215818
+    },
+    {
+      "index": 924,
+      "text": "-Is he toying with him? -No.",
+      "kind": "dialogue",
+      "startMs": 8224000,
+      "endMs": 8225696
+    },
+    {
+      "index": 925,
+      "text": "Paul has never killed a man.",
+      "kind": "dialogue",
+      "startMs": 8227120,
+      "endMs": 8228561
+    },
+    {
+      "index": 926,
+      "text": "Kwisatz Haderach.",
+      "kind": "dialogue",
+      "startMs": 8239320,
+      "endMs": 8242920
+    },
+    {
+      "index": 927,
+      "text": "Kwisatz Haderach.",
+      "kind": "dialogue",
+      "startMs": 8246160,
+      "endMs": 8249040
+    },
+    {
+      "index": 928,
+      "text": "Climb up. Rise.",
+      "kind": "dialogue",
+      "startMs": 8249200,
+      "endMs": 8252760
+    },
+    {
+      "index": 929,
+      "text": "You're one of us now. A life for a life.",
+      "kind": "dialogue",
+      "startMs": 8360920,
+      "endMs": 8364480
+    },
+    {
+      "index": 930,
+      "text": "-Come with us to Sietch Tabr. -No.",
+      "kind": "dialogue",
+      "startMs": 8364640,
+      "endMs": 8367440
+    },
+    {
+      "index": 931,
+      "text": "Paul needs to get off world.",
+      "kind": "dialogue",
+      "startMs": 8367600,
+      "endMs": 8369080
+    },
+    {
+      "index": 932,
+      "text": "You must have ways. You have smugglers, you have ships.",
+      "kind": "dialogue",
+      "startMs": 8369180,
+      "endMs": 8372067
+    },
+    {
+      "index": 933,
+      "text": "-No. -You have...",
+      "kind": "dialogue",
+      "startMs": 8372214,
+      "endMs": 8373573
+    },
+    {
+      "index": 934,
+      "text": "The Emperor sent us to this place.",
+      "kind": "dialogue",
+      "startMs": 8374654,
+      "endMs": 8376480
+    },
+    {
+      "index": 935,
+      "text": "And my father came…",
+      "kind": "dialogue",
+      "startMs": 8377960,
+      "endMs": 8379547
+    },
+    {
+      "index": 936,
+      "text": "Not for spice, not for the riches, but for the strength of your people.",
+      "kind": "dialogue",
+      "startMs": 8380600,
+      "endMs": 8386618
+    },
+    {
+      "index": 937,
+      "text": "My road leads into the desert.",
+      "kind": "dialogue",
+      "startMs": 8390080,
+      "endMs": 8391949
+    },
+    {
+      "index": 938,
+      "text": "I could see it.",
+      "kind": "dialogue",
+      "startMs": 8394560,
+      "endMs": 8396760
+    },
+    {
+      "index": 939,
+      "text": "If you'll have us, we will come.",
+      "kind": "dialogue",
+      "startMs": 8398320,
+      "endMs": 8402074
+    },
+    {
+      "index": 940,
+      "text": "Desert power.",
+      "kind": "dialogue",
+      "startMs": 8449160,
+      "endMs": 8450268
+    },
+    {
+      "index": 941,
+      "text": "This is only the beginning.",
+      "kind": "dialogue",
+      "startMs": 8451680,
+      "endMs": 8453184
+    }
+  ],
+  "meta": {
+    "year": 2021
+  }
+}
