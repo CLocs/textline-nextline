@@ -335,6 +335,7 @@ export function ProfileScreen({
               streak={streak.streak}
               doneToday={streak.lastCompletedOn === todayIso()}
               counts={counts}
+              hero
             />
           </section>
           <ProfileAvatar user={user} onUpdated={onUpdated} />
