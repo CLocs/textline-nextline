@@ -79,7 +79,7 @@ A home-screen tile that keeps the daily streak going, in the Duolingo style. Pla
 
 **First slice.** In the repo: an Android tile inside the Capacitor shell. Signed in, it shows the streak, Done today or Not yet, and the day’s line. The shell loads the live site. Opening Home writes the tile, and finishing today’s three quotes writes it again. Not checked on a phone. iOS is that same tile as a WidgetKit extension beside the web view, in an App Store build. Not this slice: push, offline cache, a Play listing, or replacing the PWA as the way to open the app. The 10:00 PM and 11:30 PM reminders are local notifications in [2.14](#214-streak-presence), not this tile. Details: [WIDGET.md](WIDGET.md).
 
-**Spikes.** A store account and review for a wrapper. iOS. Whether “till next time” becomes a countdown. The signed-out tile, done / not yet, and a missed API call are decided for this shell: Sign in, Done today or Not yet, and the last good tile.
+**Spikes.** Who gets the shell, in [WIDGET.md](WIDGET.md#distribution). iOS. Whether “till next time” becomes a countdown. The signed-out tile, done / not yet, and a missed API call are decided for this shell: Sign in, Done today or Not yet, and the last good tile.
 
 ## 2.13 Line corrections
 
