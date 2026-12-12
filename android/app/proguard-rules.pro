@@ -9,6 +9,7 @@
 -keep class com.textlinenextline.app.ReminderBridgePlugin { *; }
 -keep class com.textlinenextline.app.ReminderReceiver { *; }
 -keep class com.textlinenextline.app.ReminderBootReceiver { *; }
+-keep class com.textlinenextline.app.WidgetFadeReceiver { *; }
 -keepclassmembers class com.textlinenextline.app.WidgetPageReader {
     @android.webkit.JavascriptInterface <methods>;
 }
