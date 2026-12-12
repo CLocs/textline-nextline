@@ -4,7 +4,7 @@ The tile on the phone home screen that shows the daily streak, whether today is 
 
 Add to Home Screen already pins the PWA. A website cannot draw a widget. Android draws the tile in the shell. iOS needs a WidgetKit extension in an App Store build. The site only feeds the data.
 
-Roadmap: [2.12](ROADMAP.md#212-home-widget). The Android shell is in the repo and loads `https://textlinenextline.com`. A debug APK is not a store listing. iOS, push, and offline are still later.
+Roadmap: [2.12](ROADMAP.md#212-home-widget). The Android shell is in the repo and loads `https://textlinenextline.com`. A debug APK is not a store listing. iOS, push, and offline are still later. The 10:00 PM and 11:30 PM reminders are local notifications in [2.14](ROADMAP.md#214-streak-presence), not server push.
 
 ## Order
 

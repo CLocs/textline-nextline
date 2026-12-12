@@ -28,6 +28,7 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 | Send streaks from Curate | Shipped |
 | **2.12 Home widget** | Android shell in the repo. Debug APK only. The tile is not on a phone yet, and there is no store listing |
 | **2.13 Line corrections** | Not started. Signed-in suggestions, owner accept or revoke, overlay on the imported file. [LINE-EDITS.md](LINE-EDITS.md) |
+| **2.14 Streak presence** | Home shows a half-width streak widget, centered on the record card. The character and the evening reminders are not built. [STREAK.md](STREAK.md) |
 | **Keep it going** | **Now** |
 | C3 hygiene | Shipped. Display titles lost `.en`; ids stayed. `year` / `tmdbId` copy from the export |
 | Security L1 | Shipped. Bearer on runs, shares, and me. Magic-link cap counts used links. Claim cannot take an account's stars |
@@ -76,7 +77,7 @@ A home-screen tile that keeps the daily streak going, in the Duolingo style. Pla
 
 **Already usable.** [PWA-lite](SHIPPED.md#mobile-home-screen-pwa-lite-before-native-apps) pins an icon and opens without browser chrome. The daily streak is on Home, Profile, and friend faces, and the site already has the day’s line. Add to Home Screen cannot draw a tile. The site only feeds the data.
 
-**First slice.** An Android tile inside a thin Capacitor shell: streak, whether today is done, and the day’s line. The shell loads the live site. iOS is that same tile as a WidgetKit extension beside the web view, in an App Store build. Not this slice: push, offline cache, a Play listing, or replacing the PWA as the way to open the app. Details: [WIDGET.md](WIDGET.md).
+**First slice.** An Android tile inside a thin Capacitor shell: streak, whether today is done, and the day’s line. The shell loads the live site. iOS is that same tile as a WidgetKit extension beside the web view, in an App Store build. Not this slice: push, offline cache, a Play listing, or replacing the PWA as the way to open the app. The 10:00 PM and 11:30 PM reminders are local notifications in [2.14](#214-streak-presence), not this tile. Details: [WIDGET.md](WIDGET.md).
 
 **Spikes.** A store account and review for a wrapper. iOS. Whether “till next time” becomes a countdown. The signed-out tile, done / not yet, and a missed API call are decided for this shell: Sign in, Done today or Not yet, and the last good tile.
 
@@ -89,6 +90,18 @@ A signed-in player can suggest a new wording for one cue. You accept it, and you
 **First slice.** Suggest the full line from Curate or Play. Five open suggestions per person. Accept, deny, or revoke in Catalog. One live wording per cue. The accepted text is drawn on top of the file for Play, Curate, search, the daily, and shares. A re-import keeps the patch when the cue still matches, marks it absorbed when the file already says the new words, and detaches it when the cue is gone. The backup is `content/line-edits.json`.
 
 **Spikes.** Another approver. Votes on a suggestion. Splits, inserts, and deletes. Retiming. Auto-fixes from Wikiquote.
+
+## 2.14 Streak presence
+
+The daily streak is the largest thing on Home, and the phone nags before midnight if today is still open. Plan: [STREAK.md](STREAK.md).
+
+**Already usable.** Home shows the streak as one mark in the record banner, beside days finished and the other counts. It reads “N-day streak” and adds “done today” after the three quotes. The day is the phone’s calendar day and ends at local midnight. The Android shell is in the repo. It can schedule a local notification on the device. It does not send one yet. A browser tab cannot be counted on at 10 PM. Server push stays on [2.12](#212-home-widget).
+
+**First slice.** A streak widget, half the width of the Home record card and centered at the top. The day count is the large type. A small character sits with it. Happy once today is done. Angry when the day is late and today is still open. The other marks stay underneath, smaller.
+
+**Then.** Two local reminders from the Android shell, only when today is not done: 10:00 PM (“2 hours left”) and 11:30 PM. Both are skipped once the three quotes are finished. They use the phone’s clock. iOS is those same two times, later.
+
+**Spikes.** The drawing. When “late” starts. A happy glance on a finished day with no notification. Whether the installed site may ask too, or only the shell. A third reminder.
 
 ## Later
 

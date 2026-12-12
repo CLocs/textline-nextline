@@ -586,6 +586,28 @@ button {
   white-space: nowrap;
 }
 
+.status-marks.is-hero {
+  align-items: center;
+}
+
+.status-marks.is-hero .streak-badge {
+  width: 50%;
+  align-self: center;
+  margin: 0;
+  padding: 0.95rem 0.7rem;
+  border-radius: 14px;
+  font-size: 1.28rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: normal;
+  box-shadow: var(--shadow);
+}
+
+.status-marks.is-hero .status-mark-list {
+  align-self: stretch;
+}
+
 .profile-streak {
   display: inline-block;
   margin: 0 0 0.85rem;

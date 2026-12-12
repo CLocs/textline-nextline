@@ -21,16 +21,28 @@ type Props = {
   compact?: boolean;
   /** Friend card closed: streak and mini-As only. */
   brief?: boolean;
+  /** Home record card: the streak is a widget, half the card, centered on top. */
+  hero?: boolean;
 };
 
 function tierProps(tier: number): { "data-tier"?: number } {
   return tier > 0 ? { "data-tier": tier } : {};
 }
 
-export function StatusMarks({ streak, doneToday = false, counts, compact = false, brief = false }: Props) {
+export function StatusMarks({
+  streak,
+  doneToday = false,
+  counts,
+  compact = false,
+  brief = false,
+  hero = false,
+}: Props) {
   const streakText = compact ? streakCompactLabel(streak) : streakLabel(streak, doneToday);
+  const marksClass = ["status-marks", compact ? "is-compact" : "", hero ? "is-hero" : ""]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <div className={compact ? "status-marks is-compact" : "status-marks"}>
+    <div className={marksClass}>
       <p
         className="streak-badge status-mark status-mark-streak"
         {...tierProps(markTier(streak, STREAK_MARKS))}

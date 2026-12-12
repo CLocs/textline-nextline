@@ -168,7 +168,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
           <h2>Home</h2>
         </div>
         <section className="status-banner" aria-label="Your record">
-          <StatusMarks streak={streak.streak} doneToday={doneToday} counts={counts} />
+          <StatusMarks streak={streak.streak} doneToday={doneToday} counts={counts} hero />
         </section>
         <FriendFaces
           friends={faces}
