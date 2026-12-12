@@ -6,6 +6,7 @@ import {
   daysLabel,
   highestMark,
   markTier,
+  perfectLabel,
   sharpLabel,
   streakLabel,
 } from "../src/lib/stats/badges.js";
@@ -24,8 +25,10 @@ describe("badge marks", () => {
   });
 
   it("labels days and mini-As the same way on your banner and a friend's", () => {
-    expect(daysLabel(1)).toBe("1 day");
-    expect(daysLabel(12)).toBe("12 days");
+    expect(daysLabel(1)).toBe("1 daily");
+    expect(daysLabel(12)).toBe("12 dailies");
+    expect(perfectLabel(1)).toBe("1 Perfect");
+    expect(perfectLabel(374)).toBe("374 Perfects");
     expect(sharpLabel(0)).toBe("0 mini-As");
     expect(sharpLabel(1)).toBe("1 mini-A");
     expect(sharpLabel(52)).toBe("52 mini-As");
