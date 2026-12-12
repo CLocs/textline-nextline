@@ -1,10 +1,13 @@
 package com.textlinenextline.app;
 
 import android.os.Bundle;
+import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
+    private ShellSignIn shellSignIn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -13,8 +16,17 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         ReminderScheduler.attach(this);
+        shellSignIn = new ShellSignIn(this);
         if (bridge != null && bridge.getWebView() != null) {
             bridge.getWebView().addJavascriptInterface(new WidgetPageReader(this), "TextlineWidget");
+            bridge.getWebView().addJavascriptInterface(shellSignIn, "TextlineAuth");
+            bridge.addWebViewListener(new WebViewListener() {
+                @Override
+                public void onPageLoaded(WebView webView) {
+                    shellSignIn.installButton(webView);
+                }
+            });
+            shellSignIn.installButton(bridge.getWebView());
         }
     }
 

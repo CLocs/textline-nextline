@@ -12,6 +12,9 @@
 -keepclassmembers class com.textlinenextline.app.WidgetPageReader {
     @android.webkit.JavascriptInterface <methods>;
 }
+-keepclassmembers class com.textlinenextline.app.ShellSignIn {
+    @android.webkit.JavascriptInterface <methods>;
+}
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.
