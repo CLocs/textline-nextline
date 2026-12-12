@@ -7,4 +7,6 @@
     <color name="widget_ink">#2A3728</color>
     <color name="widget_muted">#636661</color>
     <color name="widget_wine">#912F56</color>
+    <color name="widget_on">#FFFFFF</color>
+    <color name="widget_on_soft">#E6FFFFFF</color>
 </resources>

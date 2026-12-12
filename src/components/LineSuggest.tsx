@@ -83,13 +83,14 @@ export function LineSuggest({ titleId, lineIndex, startMs, shownText, pending = 
               Cancel
             </button>
           </div>
+          {message ? <p className="muted line-suggest-note">{message}</p> : null}
         </form>
       ) : (
         <button type="button" className="button ghost line-suggest-open" onClick={openForm}>
           {pending ? "Fix pending" : "Suggest a fix"}
         </button>
       )}
-      {message ? <p className="muted line-suggest-note">{message}</p> : null}
+      {!open && message ? <p className="muted line-suggest-note">{message}</p> : null}
     </div>
   );
 }

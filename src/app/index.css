@@ -586,6 +586,41 @@ button {
   white-space: nowrap;
 }
 
+.status-marks.is-hero {
+  align-items: center;
+}
+
+.status-marks.is-hero .streak-badge {
+  width: 50%;
+  align-self: center;
+  margin: 0;
+  padding: 0.95rem 0.7rem;
+  border-radius: 14px;
+  font-size: 1.28rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: normal;
+  box-shadow: var(--shadow);
+}
+
+.status-marks.is-hero button.streak-badge {
+  display: block;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+
+.status-marks.is-hero button.streak-badge:hover {
+  background: color-mix(in srgb, var(--green) 40%, white);
+  border-color: color-mix(in srgb, var(--green) 55%, var(--ink));
+}
+
+.status-marks.is-hero .status-mark-list {
+  align-self: stretch;
+}
+
 .profile-streak {
   display: inline-block;
   margin: 0 0 0.85rem;
@@ -4087,7 +4122,68 @@ code {
 }
 
 .line-suggest {
-  margin-top: 0.45rem;
+  margin-top: 0;
+}
+
+.prompt-header-actions .line-suggest {
+  position: relative;
+}
+
+.prompt-header-actions .line-suggest-form {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 3;
+  width: min(24rem, 70vw);
+  margin: 0;
+  padding: 0.7rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.prompt-header-actions .line-suggest-note {
+  position: static;
+  width: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.curate-side-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  position: relative;
+}
+
+.curate-side-actions .line-suggest {
+  display: inline-flex;
+  justify-content: flex-start;
+}
+
+.curate-side-actions .line-suggest-open {
+  margin-top: 0;
+  padding: 0.12rem 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  border-radius: 8px;
+}
+
+.curate-side-actions .line-suggest-form {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.3rem);
+  z-index: 5;
+  width: min(26rem, 68vw);
+  margin: 0;
+  padding: 0.65rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
 }
 
 .line-suggest-open {

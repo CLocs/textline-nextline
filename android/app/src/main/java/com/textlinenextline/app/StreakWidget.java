@@ -10,9 +10,23 @@ public class StreakWidget extends AppWidgetProvider {
     static void refresh(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         int[] ids = manager.getAppWidgetIds(new ComponentName(context, StreakWidget.class));
+        if (ids.length == 0) {
+            WidgetFade.cancel(context);
+            return;
+        }
         for (int id : ids) {
             manager.updateAppWidget(id, WidgetStore.views(context));
         }
+    }
+
+    @Override
+    public void onEnabled(Context context) {
+        refresh(context);
+    }
+
+    @Override
+    public void onDisabled(Context context) {
+        WidgetFade.cancel(context);
     }
 
     @Override

@@ -146,6 +146,8 @@ final class WidgetStore {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
         views.setOnClickPendingIntent(R.id.widget_root, pending);
+        views.setImageViewBitmap(R.id.widget_backdrop, WidgetBackdrop.bitmap(Calendar.getInstance()));
+        WidgetFade.schedule(context);
 
         if (!READY.equals(state)) {
             views.setTextViewText(R.id.widget_message, SIGNED_OUT.equals(state) ? "Sign in" : "Open the app");

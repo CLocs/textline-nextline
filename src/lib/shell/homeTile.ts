@@ -1,3 +1,5 @@
+import { syncEveningReminders } from "./eveningReminders.js";
+
 export type HomeTile = {
   signedIn: boolean;
   streak: number;
@@ -68,12 +70,19 @@ type NativeWindow = Window & {
   Capacitor?: { isNativePlatform?: () => boolean };
 };
 
-/** No-op in the browser and the PWA. The Android shell is the only caller that lands. */
+/** No-op in the browser and the PWA. The Android shell writes the tile and reschedules the evening reminders. */
 export async function pushHomeTile(tile: HomeTile): Promise<void> {
   if (typeof window === "undefined") return;
   const native = (window as NativeWindow).Capacitor;
   if (!native?.isNativePlatform?.()) return;
-  const { registerPlugin } = await import("@capacitor/core");
-  const bridge = registerPlugin<WidgetBridgePlugin>("WidgetBridge");
-  await bridge.setTile(nativeTile(tile));
+  try {
+    const { registerPlugin } = await import("@capacitor/core");
+    const bridge = registerPlugin<WidgetBridgePlugin>("WidgetBridge");
+    await bridge.setTile(nativeTile(tile));
+  } finally {
+    await syncEveningReminders({
+      signedIn: tile.signedIn,
+      lastCompletedOn: tile.lastCompletedOn,
+    });
+  }
 }

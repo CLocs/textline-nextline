@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getTitle } from "../lib/content/browser";
+import { getLine } from "../lib/content/lines";
+import { isLocalDevSession, isLoggedIn, getSessionToken } from "../lib/auth/session";
+import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
 import { buildMcq, type McqQuestion } from "../lib/game/mcq";
 import { rotateCards, type DailyLine } from "../lib/game/dailyPick";
 import { loadInstantCards, loadTodaysCards } from "../lib/game/dailyLoad";
@@ -86,6 +89,21 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
     const score =
       total > 0 ? { ...scoreRef.current, questionTotal: total } : undefined;
     void completeDaily(undefined, score).then((state) => {
+      const global = cards?.find((card) => card.slot === "global");
+      const show = global ? getTitle(global.titleId) : undefined;
+      const prompt = show && global ? getLine(show, global.lineIndex) : undefined;
+      void pushHomeTile(
+        homeTilePayload({
+          loggedIn: isLoggedIn(),
+          localDev: isLocalDevSession(),
+          token: getSessionToken(),
+          apiBase: import.meta.env.VITE_API_URL ?? null,
+          streak: state.streak,
+          lastCompletedOn: state.lastCompletedOn,
+          line: prompt?.text ?? "",
+          showTitle: show?.title ?? "",
+        }),
+      );
       if (!cancelled) {
         setStreakLabel(state.streak > 0 ? `${state.streak}-day streak` : null);
       }
