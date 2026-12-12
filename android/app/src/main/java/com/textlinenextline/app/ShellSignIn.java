@@ -156,6 +156,7 @@ public final class ShellSignIn {
             "localStorage.setItem('textline-nextline-user', JSON.stringify(data.user));" +
             "location.reload();" +
             "}catch(e){}})();";
+        WidgetPin.arm(activity);
         webView.evaluateJavascript(js, null);
         busy = false;
     }

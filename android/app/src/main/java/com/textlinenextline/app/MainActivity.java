@@ -24,6 +24,7 @@ public class MainActivity extends BridgeActivity {
                 @Override
                 public void onPageLoaded(WebView webView) {
                     shellSignIn.installButton(webView);
+                    webView.postDelayed(() -> WidgetPin.maybeOffer(MainActivity.this), 700);
                 }
             });
             shellSignIn.installButton(bridge.getWebView());
