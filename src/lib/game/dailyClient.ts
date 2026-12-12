@@ -1,4 +1,5 @@
-import { getSessionToken } from "../auth/session.js";
+import { getSessionToken, isLoggedIn } from "../auth/session.js";
+import { syncEveningReminders } from "../shell/eveningReminders.js";
 import { getOrCreatePlayerId } from "../stars/playerId.js";
 import { todayIso } from "./dailyPick.js";
 import { EMPTY_STREAK, nextStreak, preferStreak, type StreakState } from "./dailyStreak.js";
@@ -73,14 +74,21 @@ export async function completeDaily(
 ): Promise<StreakState> {
   const local = nextStreak(readLocalStreak(), completedOn);
   writeLocalStreak(local);
+  let result = local;
   const response = await apiFetch("/api/daily/streak", {
     method: "POST",
     body: JSON.stringify({ date: completedOn, ...score }),
   });
-  if (!response?.ok) return local;
-  const remote = parseStreak(await response.json());
-  if (!remote) return local;
-  const best = preferStreak(local, remote);
-  writeLocalStreak(best);
-  return best;
+  if (response?.ok) {
+    const remote = parseStreak(await response.json());
+    if (remote) {
+      result = preferStreak(local, remote);
+      writeLocalStreak(result);
+    }
+  }
+  await syncEveningReminders({
+    signedIn: isLoggedIn(),
+    lastCompletedOn: result.lastCompletedOn,
+  });
+  return result;
 }

@@ -6,6 +6,9 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 -keep class com.textlinenextline.app.WidgetBridgePlugin { *; }
+-keep class com.textlinenextline.app.ReminderBridgePlugin { *; }
+-keep class com.textlinenextline.app.ReminderReceiver { *; }
+-keep class com.textlinenextline.app.ReminderBootReceiver { *; }
 -keepclassmembers class com.textlinenextline.app.WidgetPageReader {
     @android.webkit.JavascriptInterface <methods>;
 }

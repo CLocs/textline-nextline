@@ -8,12 +8,12 @@ Roadmap: [2.14](ROADMAP.md#214-streak-presence). The home-screen tile is a diffe
 
 Home shows the streak as one mark in the record banner, next to the other counts. Finishing the three daily quotes marks the day done. The day is the phone’s local calendar day.
 
-The Android shell can schedule a notification on the device without a push server. Nothing in the app does that yet. A site left in a browser tab will not reliably fire at 10 PM.
+The Android shell schedules two local notifications on the phone’s clock when today is not done, and cancels them when the three quotes are finished. A site left in a browser tab will not reliably fire at 10 PM. The character is not built. The reminders have not been checked on a phone.
 
 ## Order
 
-1. The streak widget is half the width of the Home record card, centered at the top. The day count is the large type. A small character sits with it. Happy when today is done. Angry when it is late and today is still open. The other marks stay smaller, under the widget.
-2. The Android shell schedules two local notifications when today is not done: 10:00 PM, with two hours left, and 11:30 PM. Finishing the three quotes cancels both. The clock is the phone’s.
+1. The streak widget is half the width of the Home record card, centered at the top. The day count is the large type. A small character sits with it. Happy when today is done. Angry when it is late and today is still open. The other marks stay smaller, under the widget. The card is on Home. The character is not built.
+2. The Android shell schedules two local notifications when today is not done: 10:00 PM (“2 hours left”) and 11:30 PM (“30 minutes left”). Finishing the three quotes cancels both. The clock is the phone’s. Done in the repo, not checked on a phone.
 3. The same two times on iOS, after the Android reminders are real on a phone.
 
 ## Not this

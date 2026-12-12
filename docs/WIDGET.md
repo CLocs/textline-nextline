@@ -6,14 +6,18 @@ Add to Home Screen already pins the PWA. A website cannot draw a widget. Android
 
 Roadmap: [2.12](ROADMAP.md#212-home-widget). The Android shell is in the repo and loads `https://textlinenextline.com`. A debug APK is not a store listing. iOS, push, and offline are still later. The 10:00 PM and 11:30 PM reminders are local notifications in [2.14](ROADMAP.md#214-streak-presence), not server push.
 
+## On the Android tile
+
+Signed in, the tile shows the streak count, Done today or Not yet, and the day’s line. Signed out, it says Sign in. With no saved tile, it says Open the app. If the streak API is unreachable, the tile keeps the last good streak and line. The day is the phone’s calendar day and ends at local midnight.
+
+Opening the app on Home writes the tile through `WidgetBridge`. Finishing today’s three quotes writes it again. The shell also reads the streak and the line off the Home page that is already open, so that read does not wait on a site deploy. The tile has not been checked on a phone.
+
 ## Order
 
-1. Android tile in a thin shell. Three facts, for a signed-in player: streak, done today or not, the day’s line. The shell is `android/` (Capacitor). The tile is `StreakWidget`. Opening the app on Home writes the tile. A later site deploy lets Home push the full line through `WidgetBridge`. Until then the shell reads the streak and the line of the day off the page that is already live.
+1. Android tile in the shell. Done in the repo, not checked on a phone.
 2. The same tile on iOS. WidgetKit beside the web view.
 3. Push, offline, and store polish wait until the tile is real on a phone.
 
 ## Not decided
 
-- What the tile shows when nobody is signed in — for now it says Sign in. With no saved tile it says Open the app.
-- A countdown (“till next time”) or only done / not yet. The streak today is a calendar day, and the tile says Done today or Not yet.
-- What the tile shows when the API is unreachable — it keeps the last good streak and line.
+- A countdown (“till next time”). The tile says Done today or Not yet.
