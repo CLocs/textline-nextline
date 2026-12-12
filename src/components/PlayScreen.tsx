@@ -286,6 +286,18 @@ export function PlayScreen({
                 {quoted ? "“ Quoted" : "“ Quote"}
               </button>
               <LineSendControl titleId={title.id} lineIndex={question.promptLineIndex} />
+              <LineSuggest
+                titleId={title.id}
+                lineIndex={question.promptLineIndex}
+                startMs={getLine(title, question.promptLineIndex)?.startMs ?? 0}
+                shownText={question.promptText}
+                pending={fixPending}
+                onSubmitted={() => {
+                  void fetchMyPendingEdits(title.id).then((rows) => {
+                    setFixPending(rows.some((row) => row.lineIndex === question.promptLineIndex));
+                  });
+                }}
+              />
             </div>
           </div>
           <blockquote className="prompt-text">
@@ -295,18 +307,6 @@ export function PlayScreen({
               </p>
             ))}
             <p className="prompt-current">{question.promptText}</p>
-            <LineSuggest
-              titleId={title.id}
-              lineIndex={question.promptLineIndex}
-              startMs={getLine(title, question.promptLineIndex)?.startMs ?? 0}
-              shownText={question.promptText}
-              pending={fixPending}
-              onSubmitted={() => {
-                void fetchMyPendingEdits(title.id).then((rows) => {
-                  setFixPending(rows.some((row) => row.lineIndex === question.promptLineIndex));
-                });
-              }}
-            />
           </blockquote>
         </div>
         </div>

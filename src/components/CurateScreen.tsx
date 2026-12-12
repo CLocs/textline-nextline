@@ -989,6 +989,20 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                       saveLineNote(entry.id, lineIndex, words);
                       setRevision((value) => value + 1);
                     }}
+                    suggest={
+                      <LineSuggest
+                        titleId={entry.id}
+                        lineIndex={lineIndex}
+                        startMs={line.startMs}
+                        shownText={line.text}
+                        pending={pendingFixes.has(lineIndex)}
+                        onSubmitted={() => {
+                          void fetchMyPendingEdits(entry.id).then((rows) => {
+                            setPendingFixes(new Set(rows.map((row) => row.lineIndex)));
+                          });
+                        }}
+                      />
+                    }
                     marks={
                       <label className="curate-select">
                         <input
@@ -1069,18 +1083,6 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                         </p>
                       ))}
                     <p className="curate-text">{line.text}</p>
-                    <LineSuggest
-                      titleId={entry.id}
-                      lineIndex={lineIndex}
-                      startMs={line.startMs}
-                      shownText={line.text}
-                      pending={pendingFixes.has(lineIndex)}
-                      onSubmitted={() => {
-                        void fetchMyPendingEdits(entry.id).then((rows) => {
-                          setPendingFixes(new Set(rows.map((row) => row.lineIndex)));
-                        });
-                      }}
-                    />
                     {fromWikiquote ? <span className="curate-origin">Wikiquote</span> : null}
                   </LineNoteField>
                   <LazyLineSendControl
@@ -1161,6 +1163,7 @@ function LineNoteField({
   onSave,
   marks,
   icons,
+  suggest,
   children,
 }: {
   text: string;
@@ -1171,6 +1174,7 @@ function LineNoteField({
   onSave: (words: string) => void;
   marks: ReactNode;
   icons: ReactNode;
+  suggest?: ReactNode;
   children: ReactNode;
 }) {
   const [draft, setDraft] = useState(text);
@@ -1201,14 +1205,17 @@ function LineNoteField({
         {marks}
         <div className="curate-mark-stack">
           <div className="curate-marks">{icons}</div>
-          <button
-            type="button"
-            className={`button ghost curate-note-open${text ? " has-note" : ""}`}
-            aria-label={text ? "Edit note" : "Add a note"}
-            onClick={onEdit}
-          >
-            Note
-          </button>
+          <div className="curate-side-actions">
+            <button
+              type="button"
+              className={`button ghost curate-note-open${text ? " has-note" : ""}`}
+              aria-label={text ? "Edit note" : "Add a note"}
+              onClick={onEdit}
+            >
+              Note
+            </button>
+            {suggest}
+          </div>
         </div>
       </div>
       <div className="curate-copy">
