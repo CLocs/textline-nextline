@@ -604,6 +604,19 @@ button {
   box-shadow: var(--shadow);
 }
 
+.status-marks.is-hero button.streak-badge {
+  display: block;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+
+.status-marks.is-hero button.streak-badge:hover {
+  background: color-mix(in srgb, var(--green) 40%, white);
+  border-color: color-mix(in srgb, var(--green) 55%, var(--ink));
+}
+
 .status-marks.is-hero .status-mark-list {
   align-self: stretch;
 }

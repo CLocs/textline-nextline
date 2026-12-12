@@ -23,6 +23,8 @@ type Props = {
   brief?: boolean;
   /** Home record card: the streak is a widget, half the card, centered on top. */
   hero?: boolean;
+  /** Home, when the widget reads Start a streak: open today's three. */
+  onStartStreak?: () => void;
 };
 
 function tierProps(tier: number): { "data-tier"?: number } {
@@ -36,19 +38,30 @@ export function StatusMarks({
   compact = false,
   brief = false,
   hero = false,
+  onStartStreak,
 }: Props) {
   const streakText = compact ? streakCompactLabel(streak) : streakLabel(streak, doneToday);
   const marksClass = ["status-marks", compact ? "is-compact" : "", hero ? "is-hero" : ""]
     .filter(Boolean)
     .join(" ");
+  const startStreak = hero && streak <= 0 && onStartStreak != null;
+  const streakClass = "streak-badge status-mark status-mark-streak";
   return (
     <div className={marksClass}>
-      <p
-        className="streak-badge status-mark status-mark-streak"
-        {...tierProps(markTier(streak, STREAK_MARKS))}
-      >
-        {streakText}
-      </p>
+      {startStreak ? (
+        <button
+          type="button"
+          className={streakClass}
+          {...tierProps(markTier(streak, STREAK_MARKS))}
+          onClick={onStartStreak}
+        >
+          {streakText}
+        </button>
+      ) : (
+        <p className={streakClass} {...tierProps(markTier(streak, STREAK_MARKS))}>
+          {streakText}
+        </p>
+      )}
       {counts ? (
         <ul className="status-mark-list">
           {!brief ? (
