@@ -43,6 +43,10 @@ flowchart TD
 
 ## Sync
 
+A filter hit is only the matching lines. **Sync and Jump to line**, on that hit, clears the filter and leaves the full transcript on that cue, with the lines before and after it. It does not start the clock.
+
+**Start here**, on a line, starts the clock when the mic cannot find the first line. Now is the start of that cue. The list moves forward on the transcript times, and the mic stays on. A later match near the clock can pull the highlight back. A filter that was on clears, so the next lines are the next cues.
+
 In Curate. Tap Sync. The mic stays on. The first matching line is a rough start: the list jumps there and the clock runs from the moment that phrase was heard. The live line sits at the bottom of the list, so the lines just said stay on screen. Scrolling the list parks it there, and the highlight keeps moving. Current line, at the top and the bottom of the list, jumps back and follows again. A clean line locks as soon as it is said, and the clock moves to the end of that cue so the next line is the one on screen. If the speech runs on before the first lock, every 5 seconds the words already heard are checked again, against lines long enough to be a place in the movie. That stretch starts at 5 seconds and grows until one of those lines is close. The clock starts from when those words were heard, so a late lock catches up. While Sync is still searching, the words it hears stay on screen. After a lock, that line hides. The mic keeps listening. Every 5 seconds the words just heard are matched again, against lines a little behind the clock and a little ahead of it, and a hit pulls the highlight back onto the picture. Not this drops the rough start and keeps listening. Stop holds the list. Tap Sync again after a pause, a seek, or a bad lock. The movie file is not required. The transcript timings are the clock.
 
 ## Notes

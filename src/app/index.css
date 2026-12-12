@@ -2576,6 +2576,18 @@ code {
   gap: 0.35rem;
 }
 
+.curate-line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.curate-line-actions .button {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.78rem;
+}
+
 .curate-origin {
   display: inline-block;
   margin-top: 0.35rem;

@@ -62,6 +62,8 @@ Steam, premium GIFs, and automatic SRT/video fill already stop on this same righ
 
 **Shipped.** Sync, in Curate. Tap Sync, the first heard line starts the clock, and a finished line hands off to the next cue. Every few seconds the words just heard are matched again, behind the clock and ahead of it, so a drift gets pulled back. Stop holds the list. Tap Sync again after a pause, a seek, or a bad lock.
 
+**In Curate.** **Sync and Jump to line** clears a filter and shows that cue. **Start here** starts the clock on that cue, then advances on the transcript while the mic keeps listening. [W2G.md](W2G.md).
+
 ## 2.11 Line notes
 
 The note half of **w2g**. Same plan: [W2G.md](W2G.md). Procedure: [line-notes](../.cursor/skills/line-notes/SKILL.md).
@@ -91,6 +93,8 @@ A signed-in player can suggest a new wording for one cue. You accept it, and you
 ## Later
 
 Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
+
+**Textline mark.** The star named a private highlight. It does not say what a textline is. Replace the icon and the word with a mark that reads as the line moving on: an arrow (`→`) or a dash (`—`). Curate, counts, streaks, and every “star” in the copy follow that mark. The stored row can stay until a rename is worth a migration.
 
 **Popular-line room** *(name open).* Turn-based room for 2–4, same board as a full-transcript room, walking the title’s crowd-popular starred lines (all or most) in transcript order. Longer than a 10-pack, shorter than every cue. Name is unset.
 
