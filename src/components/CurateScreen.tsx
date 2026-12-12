@@ -136,6 +136,8 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   const skipSpokenRef = useRef<{ heard: string; lineIndex: number } | null>(null);
   /** They scrolled the list. Sync keeps selecting, and does not move the list until Current line. */
   const followHoldRef = useRef(false);
+  /** One-shot scroll after Sync and Jump clears the filter. */
+  const jumpLineRef = useRef<number | null>(null);
   const [followPaused, setFollowPaused] = useState(false);
   const ignoreScrollUntilRef = useRef(0);
 
@@ -244,7 +246,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   const listRef = useRef<HTMLDivElement>(null);
   const sizeMapRef = useRef(new Map<number, number>());
   const prevOffsetsRef = useRef<number[] | null>(null);
-  const layoutKey = `${entry.id}:${showPreviousLines ? 1 : 0}:${showStills ? 1 : 0}`;
+  const layoutKey = `${entry.id}:${showPreviousLines ? 1 : 0}:${showStills ? 1 : 0}:${query.trim() ? 1 : 0}`;
   const layoutKeyRef = useRef(layoutKey);
   if (layoutKeyRef.current !== layoutKey) {
     layoutKeyRef.current = layoutKey;
@@ -278,16 +280,6 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   }, []);
 
   useEffect(() => {
-    // A Sync pin owns the scroll. Clearing the filter to reveal that line must not jump to the top.
-    if (pinnedLine !== null) return;
-    // Keep scroll position free for focusLineIndex jump from global search.
-    if (typeof focusLineIndex === "number" && !didFocusRef.current) return;
-    const el = listRef.current;
-    if (el) el.scrollTop = 0;
-    setScrollTop(0);
-  }, [query, starredOnly, entry.id, focusLineIndex]);
-
-  useEffect(() => {
     const el = listRef.current;
     if (!el) return;
     const update = () => setViewportHeight(el.clientHeight);
@@ -309,6 +301,34 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   }, [filteredIndices, showPreviousLines, showStills, sceneFrames, sizeRev]);
 
   const totalSize = offsets[filteredIndices.length] ?? 0;
+  const listSnapshotRef = useRef({ indices: filteredIndices, offsets });
+  listSnapshotRef.current = { indices: filteredIndices, offsets };
+
+  useEffect(() => {
+    const el = listRef.current;
+    const jump = jumpLineRef.current;
+    if (jump !== null && el) {
+      const { indices, offsets: offs } = listSnapshotRef.current;
+      const pos = indices.indexOf(jump);
+      if (pos >= 0) {
+        const top = offs[pos] ?? 0;
+        const nextTop = offs[pos + 1] ?? top;
+        const lineHeight = Math.max(0, nextTop - top - VIRTUAL_LIST_GAP);
+        const next = Math.max(0, top - Math.max(0, (el.clientHeight - lineHeight) / 2));
+        ignoreScrollUntilRef.current = performance.now() + 300;
+        el.scrollTop = next;
+        setScrollTop(next);
+        jumpLineRef.current = null;
+        return;
+      }
+    }
+    // A Sync pin owns the scroll. Clearing the filter to reveal that line must not jump to the top.
+    if (pinnedLineRef.current !== null) return;
+    // Keep scroll position free for focusLineIndex jump from global search.
+    if (typeof focusLineIndex === "number" && !didFocusRef.current) return;
+    if (el) el.scrollTop = 0;
+    setScrollTop(0);
+  }, [query, starredOnly, entry.id, focusLineIndex]);
 
   // Measured rows above the viewport shrink the list. Keep the same line on screen.
   useLayoutEffect(() => {
@@ -484,32 +504,12 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
     lockHeardLine(match.lineIndex, match.heardAt, false);
   };
 
-  function beginListening() {
-    stopListening();
-    setQuery("");
-    setStarredOnly(false);
-    setSyncMessage(null);
-    setSyncHint(null);
-    setHeardPreview("");
-    heardPreviewRef.current = "";
-    lastFinalRef.current = "";
-    heardLogRef.current.clear();
-    reviewWindowRef.current = REVIEW_WINDOW_START_MS;
-    followHoldRef.current = false;
-    setFollowPaused(false);
-    setPinnedLine(null);
+  function openMic() {
+    if (listenRef.current) return;
     if (!speechRecognitionSupported()) {
-      setSyncPhase({ kind: "idle" });
       setSyncMessage("This browser has no speech recognition. Open this page in Chrome.");
       return;
     }
-    const listening = { kind: "listening" as const };
-    syncPhaseRef.current = listening;
-    setSyncPhase(listening);
-    hintTimerRef.current = window.setTimeout(() => {
-      if (!heardPreviewRef.current) setSyncHint(QUIET_HINT);
-    }, QUIET_HINT_MS);
-    scheduleReview();
     listenRef.current = openSpeechListener({
       onPhrase: (phrase, isFinal) => {
         heardPreviewRef.current = phrase;
@@ -540,6 +540,73 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
         setSyncMessage(message);
       },
     });
+  }
+
+  function beginListening() {
+    stopListening();
+    setQuery("");
+    setStarredOnly(false);
+    setSyncMessage(null);
+    setSyncHint(null);
+    setHeardPreview("");
+    heardPreviewRef.current = "";
+    lastFinalRef.current = "";
+    heardLogRef.current.clear();
+    reviewWindowRef.current = REVIEW_WINDOW_START_MS;
+    followHoldRef.current = false;
+    setFollowPaused(false);
+    setPinnedLine(null);
+    if (!speechRecognitionSupported()) {
+      setSyncPhase({ kind: "idle" });
+      syncPhaseRef.current = { kind: "idle" };
+      setSyncMessage("This browser has no speech recognition. Open this page in Chrome.");
+      return;
+    }
+    const listening = { kind: "listening" as const };
+    syncPhaseRef.current = listening;
+    setSyncPhase(listening);
+    hintTimerRef.current = window.setTimeout(() => {
+      if (!heardPreviewRef.current) setSyncHint(QUIET_HINT);
+    }, QUIET_HINT_MS);
+    scheduleReview();
+    openMic();
+  }
+
+  function jumpToLine(lineIndex: number) {
+    jumpLineRef.current = lineIndex;
+    setHighlightLine(lineIndex);
+    setBrowseLine(null);
+    setQuery("");
+    setStarredOnly(false);
+    if (syncPhaseRef.current.kind === "tracking" || syncPhaseRef.current.kind === "held") {
+      holdFollow();
+    }
+  }
+
+  function startHere(lineIndex: number) {
+    const line = title ? getLine(title, lineIndex) : undefined;
+    if (!line) return;
+    window.clearTimeout(hintTimerRef.current);
+    setSyncHint(null);
+    setSyncMessage(null);
+    skipSpokenRef.current = null;
+    const next = {
+      kind: "tracking" as const,
+      startMs: line.startMs,
+      heardAt: Date.now(),
+      lineIndex,
+    };
+    syncPhaseRef.current = next;
+    setSyncPhase(next);
+    pinLine(lineIndex);
+    followHoldRef.current = false;
+    setFollowPaused(false);
+    setBrowseLine(null);
+    reviewWindowRef.current = TRACK_REVIEW_START_MS;
+    setQuery("");
+    setStarredOnly(false);
+    openMic();
+    scheduleReview();
   }
 
   function rejectLock() {
@@ -1069,6 +1136,20 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                         </p>
                       ))}
                     <p className="curate-text">{line.text}</p>
+                    <div className="curate-line-actions">
+                      {query.trim() ? (
+                        <button
+                          type="button"
+                          className="button ghost"
+                          onClick={() => jumpToLine(lineIndex)}
+                        >
+                          Sync and Jump to line
+                        </button>
+                      ) : null}
+                      <button type="button" className="button ghost" onClick={() => startHere(lineIndex)}>
+                        Start here
+                      </button>
+                    </div>
                     <LineSuggest
                       titleId={entry.id}
                       lineIndex={lineIndex}
