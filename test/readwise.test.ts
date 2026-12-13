@@ -265,6 +265,15 @@ describe("titlesLikelyMatch", () => {
     ).toBe(true);
   });
 
+  it("matches a Readwise transcript title to Dune: Part Two", () => {
+    expect(
+      titlesLikelyMatch(
+        { title: "Dune: Part Two |", year: 2024 },
+        { title: "Dune: Part Two (2024)", year: 2024 },
+      ),
+    ).toBe(true);
+  });
+
   it("treats Ocean's 11 Script as Ocean's Eleven", () => {
     expect(
       titlesLikelyMatch(

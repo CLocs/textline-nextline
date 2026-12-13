@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { getLine } from "../lib/content/lines";
 import { getSourceTitle } from "../lib/content/browser";
 import { suggestLineEdit } from "../lib/content/lineEditsApi";
@@ -20,6 +20,7 @@ export function LineSuggest({ titleId, lineIndex, startMs, shownText, pending = 
   const [draft, setDraft] = useState(shownText);
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false);
   const source = getSourceTitle(titleId);
   const original = source ? getLine(source, lineIndex)?.text ?? shownText : shownText;
   const owner = isOwnerEmail(getStoredUser()?.email);
@@ -33,11 +34,13 @@ export function LineSuggest({ titleId, lineIndex, startMs, shownText, pending = 
   }
 
   async function submit() {
+    if (sending.current) return;
     const problem = suggestionError(original, draft);
     if (problem) {
       setMessage(problem);
       return;
     }
+    sending.current = true;
     setBusy(true);
     const result = await suggestLineEdit({
       titleId,
@@ -47,6 +50,7 @@ export function LineSuggest({ titleId, lineIndex, startMs, shownText, pending = 
       suggestedText: draft,
       publish: owner,
     });
+    sending.current = false;
     setBusy(false);
     if ("error" in result) {
       setMessage(result.error);
@@ -73,6 +77,12 @@ export function LineSuggest({ titleId, lineIndex, startMs, shownText, pending = 
               value={draft}
               rows={3}
               onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" || event.shiftKey || event.altKey) return;
+                if (!event.metaKey && !event.ctrlKey) return;
+                event.preventDefault();
+                void submit();
+              }}
             />
           </label>
           <div className="line-suggest-actions">
