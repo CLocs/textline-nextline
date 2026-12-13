@@ -32,7 +32,7 @@ export function streakCompactLabel(streak: number): string {
 }
 
 export function daysLabel(days: number): string {
-  return days === 1 ? "1 day" : `${days} days`;
+  return days === 1 ? "1 daily" : `${days} dailies`;
 }
 
 /** A finished mini with 9 or 10 correct. One is a mini-A; the rest are mini-As. */
@@ -45,7 +45,7 @@ export function minisLabel(count: number): string {
 }
 
 export function perfectLabel(weight: number): string {
-  return `perfect ${weight}`;
+  return weight === 1 ? "1 Perfect" : `${weight} Perfects`;
 }
 
 export function dmsLabel(count: number): string {
