@@ -22,7 +22,7 @@ SRT: `[x]` downloaded into `inbox/srt/`, `[ ] missing`, `[x] short` if the file 
 | 1 | 2 | 90 | [RocknRolla](https://boxd.it/1PmI) | 2008 | 5 | yes | [x] |
 | 1 | 2 | 78 | [Parasite](https://boxd.it/hTha) | 2019 | 5 | yes | [ ] missing |
 | 1 | 2 | 77 | [Caught Stealing](https://boxd.it/LnyS) | 2025 | 5 | yes | [ ] missing |
-| 1 | 2 | 72 | [Catch Me If You Can](https://boxd.it/29VS) | 2002 | 5 | yes | [ ] missing |
+| 1 | 2 | 72 | [Catch Me If You Can](https://boxd.it/29VS) | 2002 | 5 | yes | [x] |
 | 1 | 2 | 65 | [Marty Supreme](https://boxd.it/Off0) | 2025 | 5 | yes | [ ] missing |
 | 1 | 2 | 55 | [Friday](https://boxd.it/1VLO) | 1995 | 5 | yes | [x] |
 | 1 | 2 | 39 | [The Fifth Element](https://boxd.it/71k) | 1997 | 5 | yes | [ ] missing |
