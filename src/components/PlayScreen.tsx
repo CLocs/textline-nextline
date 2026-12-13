@@ -20,6 +20,7 @@ import { LineSendControl } from "./LineSendControl";
 import { LineSuggest } from "./LineSuggest";
 import { getLine } from "../lib/content/lines";
 import { fetchMyPendingEdits } from "../lib/content/lineEditsApi";
+import { ChoiceBubble, Icon, choiceState } from "./Icon";
 
 /** Hold the illuminated correct choice before advancing (Fun skip + any correct). */
 export const CORRECT_HOLD_MS = 2000;
@@ -187,15 +188,17 @@ export function PlayScreen({
       <section className="panel play-panel" ref={panelRef}>
         <div className="play-toolbar">
           <div className="play-toolbar-actions">
-            <button type="button" className="button ghost" onClick={onQuit}>
-              ← Library
+            <button type="button" className="button ghost has-icon" onClick={onQuit}>
+              <Icon name="back" />
+              Library
             </button>
             <button
               type="button"
-              className="button ghost history-toggle"
+              className="button ghost history-toggle has-icon"
               aria-expanded={historyOpen}
               onClick={() => setHistoryOpen((open) => !open)}
             >
+              <Icon name="transcript" />
               {historyOpen ? "Close transcript" : "Transcript"}
             </button>
           </div>
@@ -205,7 +208,10 @@ export function PlayScreen({
             <span
               className={`play-score${scorePulse ? ` pulse-${scorePulse}` : ""}`}
             >
-              ✓ {run.correctCount} · ✗ {run.wrongCount}
+              <Icon name="right" className="play-score-icon is-right" />
+              <span className="sr-only">right</span> {run.correctCount}{" "}
+              <Icon name="wrong" className="play-score-icon is-wrong" />
+              <span className="sr-only">wrong</span> {run.wrongCount}
               {run.skipCount > 0 ? ` · skip ${run.skipCount}` : ""}
               {" · "}
               {formatScoreCredit(run.scoreCredit)} pts
@@ -258,32 +264,35 @@ export function PlayScreen({
             <div className="prompt-header-actions">
               <button
                 type="button"
-                className={`star-button${starred ? " starred" : ""}`}
+                className={`star-button has-icon${starred ? " starred" : ""}`}
                 aria-pressed={starred}
                 aria-label={starred ? "Unstar this line" : "Star this line for mini-games"}
                 onClick={handleToggleStar}
               >
-                {starred ? "★ Starred" : "☆ Star"}
+                <Icon name="star" filled={starred} />
+                {starred ? "Starred" : "Star"}
               </button>
               {starred && (
                 <button
                   type="button"
-                  className={`love-button${loved ? " loved" : ""}`}
+                  className={`love-button has-icon${loved ? " loved" : ""}`}
                   aria-pressed={loved}
                   aria-label={loved ? "Unlove this line" : "Love this line for mini-games"}
                   onClick={handleToggleLove}
                 >
-                  {loved ? "♥ Loved" : "♡ Love"}
+                  <Icon name="love" filled={loved} />
+                  {loved ? "Loved" : "Love"}
                 </button>
               )}
               <button
                 type="button"
-                className={`quote-button${quoted ? " quoted" : ""}`}
+                className={`quote-button has-icon${quoted ? " quoted" : ""}`}
                 aria-pressed={quoted}
                 aria-label={quoted ? "Remove quote mark" : "Mark this line as a quote"}
                 onClick={handleToggleQuote}
               >
-                {quoted ? "“ Quoted" : "“ Quote"}
+                <Icon name="quote" />
+                {quoted ? "Quoted" : "Quote"}
               </button>
               <LineSendControl titleId={title.id} lineIndex={question.promptLineIndex} />
               <LineSuggest
@@ -338,8 +347,14 @@ export function PlayScreen({
                     onClick={() => handleChoose(choice.lineIndex)}
                   >
                     <span className="choice-letter" aria-hidden="true">
-                      <span className="choice-radio" />
-                      {label}
+                      <ChoiceBubble
+                        letter={label}
+                        state={choiceState({
+                          picked: isPicked,
+                          correct: showCorrect,
+                          missed: isPicked && feedback === "wrong",
+                        })}
+                      />
                     </span>
                     <span className="choice-text">{choice.text}</span>
                     {feedback === "correct" && showCorrect && (
@@ -360,19 +375,21 @@ export function PlayScreen({
             {canGoBack(run) && (
               <button
                 type="button"
-                className="button ghost"
+                className="button ghost has-icon"
                 disabled={feedback !== null}
                 onClick={onGoBack}
               >
-                ← Previous question
+                <Icon name="previous" />
+                Previous question
               </button>
             )}
             <button
               type="button"
-              className="skip-button"
+              className="skip-button has-icon"
               disabled={feedback === "correct" || feedback === "skipped"}
               onClick={onSkip}
             >
+              <Icon name="skip" />
               Skip — show answer
             </button>
           </div>

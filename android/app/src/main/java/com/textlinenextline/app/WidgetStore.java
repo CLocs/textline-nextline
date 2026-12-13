@@ -1,9 +1,14 @@
 package com.textlinenextline.app;
 
 import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.ArrayMap;
+import android.util.SizeF;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.io.BufferedReader;
@@ -12,7 +17,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
-import java.util.Locale;
+import java.util.Map;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -133,8 +138,30 @@ final class WidgetStore {
         }
     }
 
+    /** Tiles at least this wide get the side-by-side layout with the line of the day. */
+    static final int WIDE_MIN_DP = 250;
+
+    /** One RemoteViews for the widget: on Android 12+ both sizes, otherwise the layout for its current width. */
+    static RemoteViews views(Context context, Bundle options) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            Map<SizeF, RemoteViews> sizes = new ArrayMap<>();
+            sizes.put(new SizeF(110f, 110f), build(context, false));
+            sizes.put(new SizeF(WIDE_MIN_DP, 110f), build(context, true));
+            return new RemoteViews(sizes);
+        }
+        int width = options == null ? 0 : options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
+        return build(context, width >= WIDE_MIN_DP);
+    }
+
     static RemoteViews views(Context context) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_streak);
+        return views(context, null);
+    }
+
+    private static RemoteViews build(Context context, boolean wide) {
+        RemoteViews views = new RemoteViews(
+            context.getPackageName(),
+            wide ? R.layout.widget_streak_wide : R.layout.widget_streak
+        );
         SharedPreferences prefs = prefs(context);
         String state = prefs.getString(STATE, EMPTY);
         Intent open = new Intent(context, MainActivity.class);
@@ -146,56 +173,66 @@ final class WidgetStore {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
         views.setOnClickPendingIntent(R.id.widget_root, pending);
-        views.setImageViewBitmap(R.id.widget_backdrop, WidgetBackdrop.bitmap(Calendar.getInstance()));
+        // Repaints at 22:00, every 15 minutes to midnight, then midnight: Cue's mood moves without the app.
         WidgetFade.schedule(context);
 
         if (!READY.equals(state)) {
-            views.setTextViewText(R.id.widget_message, SIGNED_OUT.equals(state) ? "Sign in" : "Open the app");
-            views.setViewVisibility(R.id.widget_done, View.GONE);
-            views.setViewVisibility(R.id.widget_line, View.GONE);
-            views.setViewVisibility(R.id.widget_title, View.GONE);
+            paint(views, CueMood.WAITING);
+            views.setViewVisibility(R.id.widget_count_row, View.GONE);
+            views.setTextViewText(R.id.widget_status, "Open Textline");
+            if (wide) {
+                views.setViewVisibility(R.id.widget_line, View.GONE);
+                views.setViewVisibility(R.id.widget_title, View.GONE);
+            }
             return views;
         }
 
         int streak = prefs.getInt(STREAK, 0);
         String last = prefs.getString(LAST, "");
+        Calendar now = Calendar.getInstance();
+        int live = CueMood.liveStreak(streak, last, now);
+        String mood = CueMood.mood(streak, last, now);
+        paint(views, mood);
+        views.setViewVisibility(R.id.widget_count_row, View.VISIBLE);
+        views.setTextViewText(R.id.widget_count, String.valueOf(live));
+        views.setContentDescription(R.id.widget_count_row, streakLabel(live));
+        views.setTextViewText(R.id.widget_status, CueMood.tileLine(mood));
+        if (!wide) return views;
+
+        int ink = CueMood.textColor(mood);
         String line = prefs.getString(LINE, "");
         String title = prefs.getString(TITLE, "");
-        views.setTextViewText(R.id.widget_message, streakLabel(streak));
-        boolean done = last != null && !last.isBlank() && last.equals(today());
-        views.setTextViewText(R.id.widget_done, done ? "Done today" : "Not yet");
-        views.setViewVisibility(R.id.widget_done, View.VISIBLE);
         if (line == null || line.isBlank()) {
             views.setViewVisibility(R.id.widget_line, View.GONE);
             views.setViewVisibility(R.id.widget_title, View.GONE);
         } else {
             views.setTextViewText(R.id.widget_line, line);
+            views.setTextColor(R.id.widget_line, ink);
             views.setViewVisibility(R.id.widget_line, View.VISIBLE);
             if (title == null || title.isBlank()) {
                 views.setViewVisibility(R.id.widget_title, View.GONE);
             } else {
                 views.setTextViewText(R.id.widget_title, title);
+                views.setTextColor(R.id.widget_title, ink);
                 views.setViewVisibility(R.id.widget_title, View.VISIBLE);
             }
         }
         return views;
     }
 
+    /** Background, Cue and text color for a mood. */
+    private static void paint(RemoteViews views, String mood) {
+        int ink = CueMood.textColor(mood);
+        views.setImageViewResource(R.id.widget_backdrop, CueMood.background(mood));
+        views.setImageViewResource(R.id.widget_cue, CueMood.drawable(mood));
+        views.setTextColor(R.id.widget_count, ink);
+        views.setTextColor(R.id.widget_status, ink);
+    }
+
     private static String streakLabel(int streak) {
         if (streak <= 0) return "Start a streak";
         if (streak == 1) return "1-day streak";
         return streak + "-day streak";
-    }
-
-    private static String today() {
-        Calendar calendar = Calendar.getInstance();
-        return String.format(
-            Locale.US,
-            "%04d-%02d-%02d",
-            calendar.get(Calendar.YEAR),
-            calendar.get(Calendar.MONTH) + 1,
-            calendar.get(Calendar.DAY_OF_MONTH)
-        );
     }
 
     private static String preferLine(String stored, String incoming) {

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cue, asleep. Generated from design/mascot-v1/cue-*.svg (viewBox -2 -2 124 114). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="62dp"
+    android:height="57dp"
+    android:viewportWidth="124"
+    android:viewportHeight="114">
+    <group
+        android:translateX="2"
+        android:translateY="2">
+        <path
+            android:fillColor="#FFBFD9E5"
+            android:pathData="M44,14 H76 C97,14 108,27 108,46 V56 C108,75 97,88 76,88 H50 L30,106 L35,86 C20,82 12,71 12,56 V46 C12,27 23,14 44,14 Z"
+            android:strokeColor="#FF6F8E9C"
+            android:strokeWidth="4"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M37,49 Q46,55 55,49"
+            android:strokeColor="#FF2A3728"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M65,49 Q74,55 83,49"
+            android:strokeColor="#FF2A3728"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FF2A3728"
+            android:pathData="M55,69 a5,4 0 1,0 10,0 a5,4 0 1,0 -10,0 Z" />
+        <path
+            android:fillColor="#FFA9B0AA"
+            android:pathData="M84,2 H102 C110,2 116,7 116,15 C116,23 110,28 102,28 H96 L90,34 L90,28 C83,27 78,22 78,15 C78,7 83,2 84,2 Z"
+            android:strokeColor="#FF6F7670"
+            android:strokeWidth="3"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M88,11 H93 L88,19 H93"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M101,11 H106 L101,19 H106"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

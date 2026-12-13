@@ -18,9 +18,12 @@ import { ProfileAvatar } from "./ProfileAvatar";
 import { ChatsList } from "./ChatsList";
 import { useChatsUnreadCount } from "../lib/chats/useChatsUnreadCount";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
+import { liveStreak } from "../lib/game/dailyStreak";
+import { cueMood } from "../lib/game/cueMood";
 import { todayIso } from "../lib/game/dailyPick";
 import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
 import { StatusMarks } from "./StatusMarks";
+import { Icon } from "./Icon";
 
 type Props = {
   user: AuthUser;
@@ -275,8 +278,9 @@ export function ProfileScreen({
   return (
     <section className="panel">
       <div className="section-header">
-        <button type="button" className="button ghost back-link" onClick={onBack}>
-          ← Library
+        <button type="button" className="button ghost back-link has-icon" onClick={onBack}>
+          <Icon name="back" />
+          Library
         </button>
         <h2>Profile</h2>
         <p className="muted">{user.email}</p>
@@ -332,10 +336,15 @@ export function ProfileScreen({
         <>
           <section className="status-banner profile-status" aria-label="Your record">
             <StatusMarks
-              streak={streak.streak}
+              streak={liveStreak(streak)}
               doneToday={streak.lastCompletedOn === todayIso()}
               counts={counts}
               hero
+              mood={cueMood({
+                streak: streak.streak,
+                lastCompletedOn: streak.lastCompletedOn,
+                doneToday: streak.lastCompletedOn === todayIso(),
+              })}
             />
           </section>
           <ProfileAvatar user={user} onUpdated={onUpdated} />

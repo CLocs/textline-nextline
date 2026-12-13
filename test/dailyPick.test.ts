@@ -7,7 +7,7 @@ import {
   standaloneQuoteOn,
   type DailyLine,
 } from "../src/lib/game/dailyPick.js";
-import { nextStreak } from "../src/lib/game/dailyStreak.js";
+import { liveStreak, nextStreak } from "../src/lib/game/dailyStreak.js";
 
 function line(titleId: string, lineIndex: number, count: number, loved = false): DailyLine {
   return { titleId, lineIndex, count, loved };
@@ -102,5 +102,19 @@ describe("nextStreak", () => {
     expect(second.streak).toBe(2);
     expect(nextStreak(second, "2026-09-02").streak).toBe(2);
     expect(nextStreak(second, "2026-09-04").streak).toBe(1);
+  });
+});
+
+describe("liveStreak", () => {
+  const today = "2026-12-13";
+
+  it("keeps the count when the last finish was today or yesterday", () => {
+    expect(liveStreak({ lastCompletedOn: "2026-12-13", streak: 5 }, today)).toBe(5);
+    expect(liveStreak({ lastCompletedOn: "2026-12-12", streak: 5 }, today)).toBe(5);
+  });
+
+  it("reads 0 after a missed day", () => {
+    expect(liveStreak({ lastCompletedOn: "2026-12-11", streak: 5 }, today)).toBe(0);
+    expect(liveStreak({ lastCompletedOn: null, streak: 0 }, today)).toBe(0);
   });
 });

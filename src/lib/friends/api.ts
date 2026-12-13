@@ -1,4 +1,5 @@
 import { getSessionToken, type AuthUser } from "../auth/session.js";
+import { todayIso } from "../game/dailyPick.js";
 
 function apiBaseUrl(): string | null {
   const url = import.meta.env.VITE_API_URL?.trim();
@@ -40,6 +41,8 @@ export type FriendListItem = {
   sharpPlays: number;
   /** False when this payload has no badge counts yet. The streak still shows. */
   countsKnown: boolean;
+  /** Finished the daily on the viewer's local date. The server sends only this flag, never the date. */
+  doneToday?: boolean;
 };
 
 function countField(value: unknown): number {
@@ -95,7 +98,7 @@ export async function acceptFriendInvite(
 }
 
 export async function fetchFriends(): Promise<FriendListItem[] | { error: string }> {
-  const response = await friendsFetch("/api/friends");
+  const response = await friendsFetch(`/api/friends?today=${encodeURIComponent(todayIso())}`);
   if (!response) return { error: "API unavailable" };
   if (response.status === 401) return { error: "Please sign in first" };
   if (!response.ok) return { error: await readError(response, "Could not load friends") };
@@ -111,6 +114,7 @@ export async function fetchFriends(): Promise<FriendListItem[] | { error: string
     perfectWeight: countField(friend.perfectWeight),
     dmsCorrect: countField(friend.dmsCorrect),
     sharpPlays: countField(friend.sharpPlays),
+    doneToday: friend.doneToday === true,
     countsKnown: [
       friend.minisPlayed,
       friend.dailiesPlayed,

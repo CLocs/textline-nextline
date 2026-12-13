@@ -5,6 +5,7 @@ import { fetchSharedRuns, type SharedRun } from "../lib/auth/api";
 import { rateRun, shareCompletedRun, type Thumb } from "../lib/runs/api";
 import { DailyMailPrompt } from "./DailyMailPrompt";
 import { FavoriteQuote } from "./FavoriteQuote";
+import { Icon } from "./Icon";
 
 type Props = {
   title: Title;
@@ -121,8 +122,9 @@ export function CompleteScreen({
   return (
     <section className="panel complete-panel">
       <DailyMailPrompt />
-      <button type="button" className="button ghost back-link" onClick={onBack}>
-        ← Return to library
+      <button type="button" className="button ghost back-link has-icon" onClick={onBack}>
+        <Icon name="back" />
+        Return to library
       </button>
 
       <h2>{finished ? sessionLabel : "Run over"}</h2>
@@ -217,10 +219,11 @@ export function CompleteScreen({
         <>
           <button
             type="button"
-            className="button ghost curate-link"
+            className="button ghost curate-link has-icon"
             disabled={shareBusy}
             onClick={() => void handleShare()}
           >
+            <Icon name="share" />
             {shareBusy
               ? effectiveShareId
                 ? "Copying link…"

@@ -4,6 +4,7 @@ import { friendFaceLabel, friendInitials } from "../lib/friends/faces";
 import type { FriendListItem } from "../lib/friends/api";
 import type { PlayCounts } from "../lib/stats/counts";
 import { StatusMarks } from "./StatusMarks";
+import { Cue } from "./Cue";
 
 type Props = {
   friends: FriendListItem[];
@@ -31,7 +32,7 @@ function countsOf(friend: FriendListItem): PlayCounts | null {
 
 function FriendFace({ friend, brief }: { friend: FriendListItem; brief: boolean }) {
   const [src, setSrc] = useState<string | null>(null);
-  const text = friendFaceLabel(friend);
+  const text = friend.doneToday ? `${friendFaceLabel(friend)}, finished today` : friendFaceLabel(friend);
 
   useEffect(() => {
     if (!friend.avatarAt) {
@@ -62,6 +63,7 @@ function FriendFace({ friend, brief }: { friend: FriendListItem; brief: boolean 
         ) : (
           <span className="friend-face-initials">{friendInitials(friend.displayName)}</span>
         )}
+        {friend.doneToday ? <Cue mood="done" size={18} headOnly className="friend-face-cue" /> : null}
       </span>
       <span className="friend-status-name">{friend.displayName}</span>
       <StatusMarks streak={friend.streak} counts={countsOf(friend)} compact brief={brief} />

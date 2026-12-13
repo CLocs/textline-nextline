@@ -235,16 +235,32 @@ function jsonRequest(
 describe("current daily streak", () => {
   const now = new Date("2026-09-28T20:00:00.000Z");
 
-  it("keeps a streak finished today, yesterday, or tomorrow UTC", () => {
-    expect(currentDailyStreak({ lastCompletedOn: "2026-09-28", streak: 4 }, now)).toBe(4);
+  it("keeps a streak finished from 2 days back through tomorrow UTC", () => {
+    expect(currentDailyStreak({ lastCompletedOn: "2026-09-26", streak: 4 }, now)).toBe(4);
     expect(currentDailyStreak({ lastCompletedOn: "2026-09-27", streak: 4 }, now)).toBe(4);
+    expect(currentDailyStreak({ lastCompletedOn: "2026-09-28", streak: 4 }, now)).toBe(4);
     expect(currentDailyStreak({ lastCompletedOn: "2026-09-29", streak: 4 }, now)).toBe(4);
   });
 
   it("hides a lapsed or empty streak", () => {
-    expect(currentDailyStreak({ lastCompletedOn: "2026-09-26", streak: 9 }, now)).toBe(0);
+    expect(currentDailyStreak({ lastCompletedOn: "2026-09-25", streak: 9 }, now)).toBe(0);
+    expect(currentDailyStreak({ lastCompletedOn: "2026-09-30", streak: 9 }, now)).toBe(0);
+    expect(currentDailyStreak({ lastCompletedOn: "not-a-date", streak: 9 }, now)).toBe(0);
     expect(currentDailyStreak({ lastCompletedOn: null, streak: 3 }, now)).toBe(0);
     expect(currentDailyStreak({ lastCompletedOn: "2026-09-28", streak: 0 }, now)).toBe(0);
+  });
+
+  it("still counts local yesterday at 7:30 PM Eastern (00:30 UTC the next day)", () => {
+    // Dec 13, 7:30 PM EST is Dec 14 00:30 UTC. The last finish was local yesterday, Dec 12.
+    const evening = new Date("2026-12-14T00:30:00.000Z");
+    expect(currentDailyStreak({ lastCompletedOn: "2026-12-12", streak: 6 }, evening)).toBe(6);
+  });
+
+  it("still counts local yesterday at 9 PM Pacific (05:00 UTC the next day)", () => {
+    // Dec 13, 9 PM PST is Dec 14 05:00 UTC. The last finish was local yesterday, Dec 12.
+    const evening = new Date("2026-12-14T05:00:00.000Z");
+    expect(currentDailyStreak({ lastCompletedOn: "2026-12-12", streak: 3 }, evening)).toBe(3);
+    expect(currentDailyStreak({ lastCompletedOn: "2026-12-11", streak: 3 }, evening)).toBe(0);
   });
 });
 
@@ -298,7 +314,7 @@ describe("friends API", () => {
     const list = await handleRequest(jsonRequest("/api/friends", { token: "sess-bob" }), envFor(db));
     const data = (await list.json()) as { friends: Array<{ userId: string; displayName: string }> };
     expect(data.friends).toEqual([
-      { userId: ALICE_ID, displayName: "Alice", streak: 0, avatarAt: null, ...EMPTY_COUNTS },
+      { userId: ALICE_ID, displayName: "Alice", streak: 0, avatarAt: null, doneToday: false, ...EMPTY_COUNTS },
     ]);
     expect(JSON.stringify(data)).not.toContain("@example.com");
   });
@@ -319,9 +335,10 @@ describe("friends API", () => {
       friends: Array<{ userId: string; displayName: string; streak: number }>;
     };
     expect(bobList.friends).toEqual([
-      { userId: ALICE_ID, displayName: "Alice", streak: 4, avatarAt: null, ...EMPTY_COUNTS },
+      { userId: ALICE_ID, displayName: "Alice", streak: 4, avatarAt: null, doneToday: false, ...EMPTY_COUNTS },
     ]);
     expect(JSON.stringify(bobList)).not.toContain("lastCompletedOn");
+    expect(JSON.stringify(bobList)).not.toContain(utcToday);
 
     const asAlice = await handleRequest(
       jsonRequest("/api/friends", { token: "sess-alice" }),
@@ -331,8 +348,31 @@ describe("friends API", () => {
       friends: Array<{ userId: string; displayName: string; streak: number }>;
     };
     expect(aliceList.friends).toEqual([
-      { userId: BOB_ID, displayName: "Bob", streak: 0, avatarAt: null, ...EMPTY_COUNTS },
+      { userId: BOB_ID, displayName: "Bob", streak: 0, avatarAt: null, doneToday: false, ...EMPTY_COUNTS },
     ]);
+  });
+
+  it("flags a friend who finished on the viewer's date, without sending the date", async () => {
+    const { db, friendships, streaks } = createFriendsDb();
+    friendships.push({ user_a: ALICE_ID, user_b: BOB_ID, created_at: "2026-01-02T00:00:00.000Z" });
+    const utcToday = new Date().toISOString().slice(0, 10);
+    streaks.push({ user_id: ALICE_ID, last_completed_on: utcToday, streak: 4 });
+
+    async function aliceDone(query: string): Promise<boolean | undefined> {
+      const res = await handleRequest(jsonRequest(`/api/friends${query}`, { token: "sess-bob" }), envFor(db));
+      const list = (await res.json()) as { friends: Array<{ doneToday?: boolean }> };
+      const text = JSON.stringify(list);
+      expect(text).not.toContain("lastCompletedOn");
+      expect(text).not.toContain(utcToday);
+      return list.friends[0]?.doneToday;
+    }
+
+    expect(await aliceDone(`?today=${utcToday}`)).toBe(true);
+    const otherDay = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    expect(await aliceDone(`?today=${otherDay}`)).toBe(false);
+    expect(await aliceDone("")).toBe(false);
+    expect(await aliceDone("?today=not-a-date")).toBe(false);
+    expect(await aliceDone("?today=2020-01-01")).toBe(false);
   });
 
   it("rejects self-accept, blocking, and has no user directory", async () => {

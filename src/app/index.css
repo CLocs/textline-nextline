@@ -51,6 +51,11 @@ body,
   min-height: 100%;
 }
 
+/* Safety net only: the layouts are fixed to fit; this stops any future stray element from side-scrolling the page. */
+html {
+  overflow-x: clip;
+}
+
 body {
   background:
     radial-gradient(ellipse 120% 70% at 18% -10%, color-mix(in srgb, var(--blue) 22%, white), transparent 52%),
@@ -265,7 +270,9 @@ button {
 }
 
 .brand-mark {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0;
   border: none;
   border-radius: 8px;
@@ -278,6 +285,12 @@ button {
   display: block;
   height: 5.5rem;
   width: auto;
+}
+
+.brand-cue {
+  flex: none;
+  width: 40px;
+  height: auto;
 }
 
 .brand-mark:hover {
@@ -342,6 +355,8 @@ button {
 
 .home-stack {
   display: grid;
+  /* minmax(0, 1fr), not auto: a wide child (the friend row) must not widen the page on phones. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -434,6 +449,35 @@ button {
 
 .daily-fold-header .library-group-heading {
   margin-bottom: 0;
+}
+
+.daily-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: auto;
+  flex: none;
+}
+
+.daily-dots {
+  display: block;
+}
+
+.daily-progress-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.daily-today-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.daily-today-cue .cue {
+  flex: none;
 }
 
 .daily-folded-note,
@@ -560,18 +604,7 @@ button {
 }
 
 .status-marks.is-compact {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.status-marks.is-compact .status-mark-list {
-  display: contents;
-}
-
-.status-marks.is-compact .status-mark {
-  font-size: 0.75rem;
-  padding: 0.1rem 0.45rem;
+  align-items: stretch;
 }
 
 .streak-badge {
@@ -619,6 +652,192 @@ button {
 
 .status-marks.is-hero .status-mark-list {
   align-self: stretch;
+  justify-content: center;
+}
+
+/* Equal tiles for the record: number on top, label below. */
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 0.5rem;
+  align-self: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 4.1rem;
+  padding: 0.5rem 0.4rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.stat-tile-num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stat-tile.is-blue .stat-tile-num {
+  color: color-mix(in srgb, var(--blue) 60%, var(--ink));
+}
+
+.stat-tile.is-wine .stat-tile-num {
+  color: var(--wine);
+}
+
+.stat-tile.is-blue[data-tier] {
+  border-top-color: var(--blue);
+}
+
+.stat-tile.is-wine[data-tier] {
+  border-top-color: var(--wine);
+}
+
+.stat-tiles.is-pending .stat-tile-num {
+  color: var(--line);
+}
+
+/* Friend cards: chips stacked at full card width, one height. */
+.stat-chips {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stat-chip {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem;
+  height: 1.55rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.55rem;
+  white-space: nowrap;
+}
+
+.stat-chip-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-chip-label {
+  font-weight: 600;
+}
+
+.stat-chip.is-wine {
+  border-color: var(--star-border);
+  background: var(--star-bg);
+  color: var(--star-ink);
+}
+
+/* Ticket stub: wine, with notches cut on both sides. */
+.stat-chip-streak {
+  border-color: #5e1b36;
+  background: var(--wine);
+  color: #fff;
+  border-radius: 4px;
+  gap: 0;
+}
+
+.stat-chip-streak::before,
+.stat-chip-streak::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.stat-chip-streak::before {
+  left: -0.3rem;
+}
+
+.stat-chip-streak::after {
+  right: -0.3rem;
+}
+
+/* Home streak card: the Android tile on the web. Colors come from CUE_MOOD_COLORS via --mood-bg/--mood-ink. */
+.streak-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 50%;
+  min-width: 16rem;
+  padding: 0.9rem 1.1rem 0.75rem;
+  border-radius: 22px;
+  background: var(--mood-bg, #1e3a4c);
+  color: var(--mood-ink, #fff);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.streak-card-count {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.streak-card-ticket {
+  display: block;
+  flex: none;
+  /* Light rim so the wine ticket reads on the coral and navy cards. */
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 85%));
+}
+
+.streak-card-num {
+  font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.streak-card-line {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.streak-card-cue {
+  display: block;
+  flex: none;
+  margin-top: 0.25rem;
+}
+
+.streak-card-start {
+  white-space: nowrap;
 }
 
 .profile-streak {
@@ -762,6 +981,7 @@ button {
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -797,6 +1017,7 @@ button {
 .title-card-copy {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -869,6 +1090,21 @@ button {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: color-mix(in srgb, var(--surface) 70%, white);
+}
+
+.play-progress.is-bubbles {
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.progress-bubbles {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .play-progress-count {
@@ -1702,10 +1938,6 @@ code {
   gap: 0.4rem;
 }
 
-.nav-label-short {
-  display: none;
-}
-
 .auth-nav-button svg {
   display: block;
   width: 1.05rem;
@@ -1858,7 +2090,7 @@ code {
 
 .friend-faces {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 0.65rem;
   list-style: none;
   margin: 0;
@@ -1879,12 +2111,20 @@ code {
 }
 
 .friend-status-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: calc(2 * 1.2em);
   font-weight: 700;
   font-size: 0.92rem;
   line-height: 1.2;
   max-width: 100%;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.friend-status .status-marks {
+  width: 100%;
+  margin-top: auto;
 }
 
 .home-friend-faces {
@@ -1902,7 +2142,7 @@ code {
 }
 
 .home-friend-faces > li {
-  flex: 0 0 8rem;
+  flex: 0 0 140px;
   scroll-snap-align: start;
 }
 
@@ -1981,6 +2221,14 @@ code {
   color: var(--ink);
   font-weight: 700;
   font-size: 0.8rem;
+}
+
+.friend-face-cue {
+  position: absolute;
+  right: -0.35rem;
+  bottom: -0.3rem;
+  z-index: 1;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff);
 }
 
 .friend-face-photo {
@@ -3068,6 +3316,19 @@ code {
     height: 3.35rem;
   }
 
+  .brand-mark {
+    gap: 0.35rem;
+  }
+
+  .brand-cue {
+    width: 32px;
+  }
+
+  .streak-card {
+    width: 100%;
+    min-width: 0;
+  }
+
   .auth-bar-tools,
   .auth-bar-account {
     flex-wrap: nowrap;
@@ -3080,12 +3341,23 @@ code {
     font-size: 0.78rem;
   }
 
-  .nav-label-full {
+  /* Phones: header buttons go icon only; each keeps its name in aria-label. */
+  .app-header .nav-label,
+  .app-header .auth-user-name {
     display: none;
   }
 
-  .nav-label-short {
-    display: inline;
+  .app-header .auth-nav-button,
+  .app-header .auth-user-button {
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .app-header .auth-nav-button svg,
+  .app-header .auth-user-button .icon {
+    width: 1.3rem;
+    height: 1.3rem;
   }
 
   .auth-user-button {
@@ -4299,4 +4571,63 @@ code {
   width: 6rem;
   margin-left: 0.3rem;
   font: inherit;
+}
+
+/* Icon set v1 (components/Icon.tsx; art in design/icons-v1). */
+.icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.has-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stat-mark {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.stat-tile-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.stat-tiles.is-pending .stat-mark {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.stat-chip-mark {
+  align-self: center;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.2rem;
+}
+
+.choice-bubble {
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.play-score-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+  stroke-width: 2.6;
+}
+
+.play-score-icon.is-right {
+  color: var(--success);
+}
+
+.play-score-icon.is-wrong {
+  color: var(--danger);
 }

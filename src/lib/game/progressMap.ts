@@ -114,3 +114,43 @@ export function setSlotOutcome(
   next[slot] = outcome;
   return next;
 }
+
+export type BubbleLink = "none" | "correct" | "missed" | "current" | "neutral";
+
+export type BubbleGroupSlot = {
+  /** Speech tail: only the last bubble of a run (or a lone bubble) keeps it, like grouped chat messages. */
+  tail: boolean;
+  /** Joined to the next bubble by a connector bar, and how that bar is colored. */
+  link: BubbleLink;
+};
+
+function linkLook(a: SlotState, b: SlotState): BubbleLink {
+  if (b === "current") return "current";
+  if (a === "correct" && b === "correct") return "correct";
+  const missed = (s: SlotState) => s === "miss" || s === "skip";
+  if (missed(a) && missed(b)) return "missed";
+  return "neutral";
+}
+
+/** Tails and connectors for a row of bubbles, from the same sequence links as the dot line. */
+export function bubbleGroups(states: SlotState[], connected: boolean[]): BubbleGroupSlot[] {
+  return states.map((state, i) => {
+    const joined = i < states.length - 1 && Boolean(connected[i]);
+    return { tail: !joined, link: joined ? linkLook(state, states[i + 1]!) : "none" };
+  });
+}
+
+/** Where slot `index` sits in its run of back-to-back lines, or null when it stands alone. */
+export function runPlace(
+  connected: boolean[],
+  total: number,
+  index: number,
+): { position: number; length: number } | null {
+  if (index < 0 || index >= total) return null;
+  let start = index;
+  while (start > 0 && connected[start - 1]) start -= 1;
+  let end = index;
+  while (end < total - 1 && connected[end]) end += 1;
+  if (end === start) return null;
+  return { position: index - start + 1, length: end - start + 1 };
+}

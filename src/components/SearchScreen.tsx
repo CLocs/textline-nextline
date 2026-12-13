@@ -11,6 +11,7 @@ import { listStars, loadPopularStarsGlobal } from "../lib/stars/sync";
 import { lineEditGeneration, subscribeLineEdits } from "../lib/content/lineEditStore";
 import { isCatalogMovie } from "../lib/content/libraryGroups";
 import { TitleRequestSearch } from "./TitleRequestSearch";
+import { Icon } from "./Icon";
 
 type Props = {
   entries: CatalogEntry[];
@@ -122,8 +123,9 @@ export function SearchScreen({ entries, onBack, onOpenTitle, onOpenLine }: Props
 
   return (
     <section className="panel search-panel">
-      <button type="button" className="button ghost back-link" onClick={onBack}>
-        ← Home
+      <button type="button" className="button ghost back-link has-icon" onClick={onBack}>
+        <Icon name="back" />
+        Home
       </button>
 
       <div className="section-header">

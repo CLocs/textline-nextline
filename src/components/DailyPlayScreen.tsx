@@ -4,15 +4,18 @@ import { getLine } from "../lib/content/lines";
 import { isLocalDevSession, isLoggedIn, getSessionToken } from "../lib/auth/session";
 import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
 import { buildMcq, type McqQuestion } from "../lib/game/mcq";
-import { rotateCards, type DailyLine } from "../lib/game/dailyPick";
+import { lineKey, rotateCards, type DailyLine } from "../lib/game/dailyPick";
+import { markDailyAnswered } from "../lib/game/dailyAnswered";
 import { loadInstantCards, loadTodaysCards } from "../lib/game/dailyLoad";
 import { completeDaily } from "../lib/game/dailyClient";
+import { liveStreak } from "../lib/game/dailyStreak";
 import { getValidPromptIndices } from "../lib/game/miniGame";
 import { connectorsForQueue, type SlotOutcome } from "../lib/game/progressMap";
 import { PlayProgressMap } from "./PlayProgressMap";
 import { PosterArt } from "./PosterArt";
 import { LineSendControl } from "./LineSendControl";
 import { DailyMailPrompt } from "./DailyMailPrompt";
+import { ChoiceBubble, Icon, choiceState } from "./Icon";
 
 const CHOICE_LABELS = ["A", "B", "C", "D"];
 const CORRECT_HOLD_MS = 2000;
@@ -98,7 +101,7 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
           localDev: isLocalDevSession(),
           token: getSessionToken(),
           apiBase: import.meta.env.VITE_API_URL ?? null,
-          streak: state.streak,
+          streak: liveStreak(state),
           lastCompletedOn: state.lastCompletedOn,
           line: prompt?.text ?? "",
           showTitle: show?.title ?? "",
@@ -134,6 +137,8 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
   }, [cards, finished, question, step]);
 
   function markSlot(outcome: SlotOutcome) {
+    const played = cards?.[step];
+    if (kind === "daily" && played) markDailyAnswered(lineKey(played));
     setSlotOutcomes((current) => {
       const next = current.slice();
       while (next.length <= step) next.push(null);
@@ -229,8 +234,9 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
   return (
     <section className="panel play-panel">
       <div className="play-toolbar">
-        <button type="button" className="button ghost back-link" onClick={onQuit}>
-          ← Home
+        <button type="button" className="button ghost back-link has-icon" onClick={onQuit}>
+          <Icon name="back" />
+          Home
         </button>
       </div>
       <h2 className="daily-play-title">{kind === "instant" ? "Play 3" : "Daily"}</h2>
@@ -239,7 +245,7 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
         currentIndex={step}
         outcomes={slotOutcomes}
         connected={dailyConnectors(cards)}
-        label={`${kind === "instant" ? "Play 3" : "Daily"} · ${step + 1} of ${cards.length}`}
+        label={`Question ${step + 1} of ${cards.length}`}
         holdOutcome={
           feedback === "correct" ? "correct" : feedback === "skipped" ? "skip" : null
         }
@@ -298,8 +304,14 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
                   onClick={() => handleChoose(choice.lineIndex)}
                 >
                   <span className="choice-letter" aria-hidden="true">
-                    <span className="choice-radio" />
-                    {CHOICE_LABELS[index] ?? String(index + 1)}
+                    <ChoiceBubble
+                      letter={CHOICE_LABELS[index] ?? String(index + 1)}
+                      state={choiceState({
+                        picked: isPicked,
+                        correct: showCorrect,
+                        missed: isPicked && feedback === "wrong",
+                      })}
+                    />
                   </span>
                   <span className="choice-text">{choice.text}</span>
                   {feedback === "correct" && showCorrect && (
@@ -319,12 +331,14 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
             <button type="button" className="button ghost daily-skip-cancel" onClick={() => setSkipArmed(false)}>
               Cancel
             </button>
-            <button type="button" className="skip-button" disabled={feedback != null} onClick={handleSkip}>
+            <button type="button" className="skip-button has-icon" disabled={feedback != null} onClick={handleSkip}>
+              <Icon name="reveal" />
               Reveal answer
             </button>
           </>
         ) : (
-          <button type="button" className="skip-button" disabled={feedback != null} onClick={() => setSkipArmed(true)}>
+          <button type="button" className="skip-button has-icon" disabled={feedback != null} onClick={() => setSkipArmed(true)}>
+            <Icon name="reveal" />
             Show answer
           </button>
         )}

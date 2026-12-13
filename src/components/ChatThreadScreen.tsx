@@ -23,6 +23,7 @@ import { ChatQuoteActions } from "./ChatQuoteActions";
 import { ChatReactions } from "./ChatReactions";
 import type { InboxItem } from "../lib/inbox/api";
 import { INBOX_SOLVED_EVENT, isInboxItemSolved } from "../lib/inbox/solved";
+import { Icon } from "./Icon";
 
 const NEAR_BOTTOM_PX = 96;
 const THREAD_POLL_MS = 4000;
@@ -451,8 +452,9 @@ export function ChatThreadScreen({
   return (
     <section className="panel chats-thread-panel">
       <div className="chats-thread-top">
-        <button type="button" className="button ghost back-link" onClick={onBack}>
-          ← Chats
+        <button type="button" className="button ghost back-link has-icon" onClick={onBack}>
+          <Icon name="back" />
+          Chats
         </button>
         <div className="section-header chats-thread-heading">
           <div>

@@ -354,7 +354,9 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
     }
 
     if (request.method === "GET" && pathname === "/api/friends") {
-      const friends = await listFriends(env.DB, user.id);
+      const today = url.searchParams.get("today");
+      const viewerToday = today && isPlausibleCompletionDate(today) ? today : null;
+      const friends = await listFriends(env.DB, user.id, viewerToday);
       return jsonResponse({ friends }, 200, origin, allowed);
     }
 

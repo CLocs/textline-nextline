@@ -2,9 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import type { CatalogEntry } from "../types/content";
 import { getTitle } from "../lib/content/browser";
 import { getLine } from "../lib/content/lines";
-import { lineKey, todayIso, type DailyLine } from "../lib/game/dailyPick";
+import { DAILY_SIZE, lineKey, todayIso, type DailyLine } from "../lib/game/dailyPick";
 import { loadTodaysCards, loadTodaysQuote } from "../lib/game/dailyLoad";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
+import { liveStreak } from "../lib/game/dailyStreak";
+import { cueMood } from "../lib/game/cueMood";
+import { readDailyAnswered } from "../lib/game/dailyAnswered";
+import { Cue } from "./Cue";
+import { DailyDots } from "./DailyDots";
 import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
 import { getSessionToken, isLocalDevSession, isLoggedIn } from "../lib/auth/session";
 import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } from "../lib/game/playNow";
@@ -117,8 +122,22 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
   );
   const movies = useMemo(() => framedMovies(entries, framedTitleIds()), [entries]);
   const [pair, setPair] = useState<CatalogEntry[]>(() => moviesForVisit(movies));
-  const doneToday = streak.lastCompletedOn === todayIso();
+  const today = todayIso();
+  const doneToday = streak.lastCompletedOn === today;
+  /** The stored row keeps its count after a missed day; show what still stands today. */
+  const streakCount = liveStreak(streak, today);
+  const [now, setNow] = useState(() => new Date());
+  const mood = cueMood({
+    streak: streak.streak,
+    lastCompletedOn: streak.lastCompletedOn,
+    doneToday,
+    now,
+  });
   const showQuotes = !doneToday || quotesOpen;
+  const [answered] = useState(() => readDailyAnswered());
+  const answeredCount = doneToday
+    ? DAILY_SIZE
+    : Math.min(DAILY_SIZE, (cards ?? []).filter((card) => answered.has(lineKey(card))).length);
 
   useEffect(() => {
     let cancelled = false;
@@ -144,6 +163,12 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
   }, []);
 
   useEffect(() => {
+    // Cue worries at 22:00 and panics at 23:30: keep the clock fresh while Home is open.
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
     const global = cards?.find((card) => card.slot === "global");
     const title = global ? getTitle(global.titleId) : undefined;
     const prompt = title && global ? getLine(title, global.lineIndex) : undefined;
@@ -153,7 +178,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
         localDev: isLocalDevSession(),
         token: getSessionToken(),
         apiBase: import.meta.env.VITE_API_URL ?? null,
-        streak: streak.streak,
+        streak: liveStreak(streak),
         lastCompletedOn: streak.lastCompletedOn,
         line: prompt?.text ?? "",
         showTitle: title?.title ?? "",
@@ -169,11 +194,12 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
         </div>
         <section className="status-banner" aria-label="Your record">
           <StatusMarks
-            streak={streak.streak}
+            streak={streakCount}
             doneToday={doneToday}
             counts={counts}
             hero
-            onStartStreak={streak.streak <= 0 ? () => onPlay(0) : undefined}
+            mood={mood}
+            onStartStreak={streakCount <= 0 ? () => onPlay(0) : undefined}
           />
         </section>
         <FriendFaces
@@ -189,6 +215,12 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
       <section className="panel home-section home-daily">
         <div className="daily-fold-header">
           <h3 className="library-group-heading">Today&apos;s Daily Quotes</h3>
+          <span className="daily-progress">
+            <DailyDots done={answeredCount} />
+            <span className="daily-progress-text" aria-hidden="true">
+              {answeredCount} of {DAILY_SIZE}
+            </span>
+          </span>
           {doneToday ? (
             <button
               type="button"
@@ -228,7 +260,12 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
                       className="title-card-still"
                     />
                     <span className="title-card-copy">
-                      {isLineOfDay ? <span className="daily-today-label">Line of the day</span> : null}
+                      {isLineOfDay ? (
+                        <span className="daily-today-label daily-today-cue">
+                          <Cue mood="waiting" size={20} headOnly />
+                          Line of the day
+                        </span>
+                      ) : null}
                       <span className="title-card-name">
                         {prompt ? snippet(prompt.text) : `Question ${index + 1}`}
                       </span>

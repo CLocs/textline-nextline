@@ -54,8 +54,12 @@ import { DailyMailUnsub } from "../components/DailyMailUnsub";
 import { canViewCatalogOps } from "../lib/content/owner";
 import { takeKeepGoing } from "../lib/inbox/keepGoing";
 import bubblesLogo from "../assets/textline-nextline-logo-bubbles.png";
+import { Cue } from "../components/Cue";
+import { readLocalStreak } from "../lib/game/dailyClient";
+import { todayIso } from "../lib/game/dailyPick";
 import { dismissVisitQuote } from "../lib/game/visitQuote";
 import type { DailyLine } from "../lib/game/dailyPick";
+import { Icon } from "../components/Icon";
 
 type Screen = "library" | "setup" | "curate" | "play" | "complete" | "login" | "profile" | "ops" | "friend" | "friendsBoard" | "parallel" | "chats" | "chat" | "search" | "daily" | "instant" | "unsub";
 
@@ -784,6 +788,8 @@ export function App() {
   }
 
   const showCatalog = canViewCatalogOps(user?.email, import.meta.env.DEV);
+  /** Read on each render: App re-renders on every screen change, so Cue cheers once the daily is done. */
+  const headerCueMood = readLocalStreak().lastCompletedOn === todayIso() ? "done" : "waiting";
 
   // Signed-out users only see the sign-in gate (plus auth deep links).
   const showApp = Boolean(user);
@@ -801,6 +807,7 @@ export function App() {
               onClick={handleBackToLibrary}
             >
               <img src={bubblesLogo} alt="" />
+              <Cue mood={headerCueMood} size={40} className="brand-cue" />
             </button>
           </h1>
           <div className="brand-copy">
@@ -883,8 +890,9 @@ export function App() {
 
       {showApp && screen === "chats" && (
         <section className="panel">
-          <button type="button" className="button ghost back-link" onClick={handleBackToLibrary}>
-            ← Home
+          <button type="button" className="button ghost back-link has-icon" onClick={handleBackToLibrary}>
+            <Icon name="back" />
+            Home
           </button>
           <div className="section-header">
             <h2>Chats</h2>
