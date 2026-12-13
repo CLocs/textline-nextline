@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T05:27:55.983Z",
+  "updatedAt": "2026-12-13T07:27:31.594Z",
   "seed": "likes ∪ ratings>=4.5",
   "films": [
     {
@@ -979,9 +979,9 @@
       "playCount": 2,
       "highlightCount": 72,
       "tmdbId": null,
-      "srt": "missing",
-      "converted": false,
-      "imported": false
+      "srt": "manual",
+      "converted": true,
+      "imported": true
     },
     {
       "title": "Gangs of New York",
