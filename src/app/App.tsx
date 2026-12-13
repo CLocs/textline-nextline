@@ -59,6 +59,7 @@ import { readLocalStreak } from "../lib/game/dailyClient";
 import { todayIso } from "../lib/game/dailyPick";
 import { dismissVisitQuote } from "../lib/game/visitQuote";
 import type { DailyLine } from "../lib/game/dailyPick";
+import { Icon } from "../components/Icon";
 
 type Screen = "library" | "setup" | "curate" | "play" | "complete" | "login" | "profile" | "ops" | "friend" | "friendsBoard" | "parallel" | "chats" | "chat" | "search" | "daily" | "instant" | "unsub";
 
@@ -889,8 +890,9 @@ export function App() {
 
       {showApp && screen === "chats" && (
         <section className="panel">
-          <button type="button" className="button ghost back-link" onClick={handleBackToLibrary}>
-            ← Home
+          <button type="button" className="button ghost back-link has-icon" onClick={handleBackToLibrary}>
+            <Icon name="back" />
+            Home
           </button>
           <div className="section-header">
             <h2>Chats</h2>

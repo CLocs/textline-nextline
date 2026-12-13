@@ -15,6 +15,7 @@ import { PlayProgressMap } from "./PlayProgressMap";
 import { PosterArt } from "./PosterArt";
 import { LineSendControl } from "./LineSendControl";
 import { DailyMailPrompt } from "./DailyMailPrompt";
+import { ChoiceBubble, Icon, choiceState } from "./Icon";
 
 const CHOICE_LABELS = ["A", "B", "C", "D"];
 const CORRECT_HOLD_MS = 2000;
@@ -233,8 +234,9 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
   return (
     <section className="panel play-panel">
       <div className="play-toolbar">
-        <button type="button" className="button ghost back-link" onClick={onQuit}>
-          ← Home
+        <button type="button" className="button ghost back-link has-icon" onClick={onQuit}>
+          <Icon name="back" />
+          Home
         </button>
       </div>
       <h2 className="daily-play-title">{kind === "instant" ? "Play 3" : "Daily"}</h2>
@@ -302,8 +304,14 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
                   onClick={() => handleChoose(choice.lineIndex)}
                 >
                   <span className="choice-letter" aria-hidden="true">
-                    <span className="choice-radio" />
-                    {CHOICE_LABELS[index] ?? String(index + 1)}
+                    <ChoiceBubble
+                      letter={CHOICE_LABELS[index] ?? String(index + 1)}
+                      state={choiceState({
+                        picked: isPicked,
+                        correct: showCorrect,
+                        missed: isPicked && feedback === "wrong",
+                      })}
+                    />
                   </span>
                   <span className="choice-text">{choice.text}</span>
                   {feedback === "correct" && showCorrect && (
@@ -323,12 +331,14 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
             <button type="button" className="button ghost daily-skip-cancel" onClick={() => setSkipArmed(false)}>
               Cancel
             </button>
-            <button type="button" className="skip-button" disabled={feedback != null} onClick={handleSkip}>
+            <button type="button" className="skip-button has-icon" disabled={feedback != null} onClick={handleSkip}>
+              <Icon name="reveal" />
               Reveal answer
             </button>
           </>
         ) : (
-          <button type="button" className="skip-button" disabled={feedback != null} onClick={() => setSkipArmed(true)}>
+          <button type="button" className="skip-button has-icon" disabled={feedback != null} onClick={() => setSkipArmed(true)}>
+            <Icon name="reveal" />
             Show answer
           </button>
         )}

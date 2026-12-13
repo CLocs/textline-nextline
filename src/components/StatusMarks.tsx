@@ -2,6 +2,7 @@ import { DAY_MARKS, SHARP_MARKS, STREAK_MARKS, markTier, streakLabel } from "../
 import type { PlayCounts } from "../lib/stats/counts";
 import { cueMoodLine, type CueMood } from "../lib/game/cueMood";
 import { Cue } from "./Cue";
+import { StatMark, isStatMarkName } from "./Icon";
 import { StreakTicket } from "./StreakTicket";
 
 type Props = {
@@ -78,6 +79,7 @@ function StatTiles({ counts }: { counts: PlayCounts | null }) {
       <ul className="stat-tiles is-pending" aria-label="Counts not available">
         {PLACEHOLDER_STATS.map((stat) => (
           <li key={stat.key} className={`stat-tile stat-tile-${stat.key}`} aria-hidden="true">
+            {isStatMarkName(stat.key) ? <StatMark name={stat.key} className="stat-tile-mark" /> : null}
             <span className="stat-tile-num">–</span>
             <span className="stat-tile-label">{stat.many}</span>
           </li>
@@ -94,6 +96,7 @@ function StatTiles({ counts }: { counts: PlayCounts | null }) {
           aria-label={`${stat.value} ${stat.value === 1 ? stat.one : stat.many}`}
           {...tierProps(stat.tier)}
         >
+          {isStatMarkName(stat.key) ? <StatMark name={stat.key} className="stat-tile-mark" /> : null}
           <span className="stat-tile-num" aria-hidden="true">
             {stat.value}
           </span>
@@ -130,6 +133,7 @@ function StatChips({ streak, counts, brief }: { streak: number; counts: PlayCoun
           aria-label={`${stat.value} ${stat.value === 1 ? stat.one : stat.many}`}
           {...tierProps(stat.tier)}
         >
+          {isStatMarkName(stat.key) ? <StatMark name={stat.key} className="stat-chip-mark" /> : null}
           <span className="stat-chip-num" aria-hidden="true">
             {stat.value}
           </span>

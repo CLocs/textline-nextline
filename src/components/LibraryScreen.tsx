@@ -27,6 +27,7 @@ import { ChatsList } from "./ChatsList";
 import { PwaInstallHelper } from "./PwaInstallHelper";
 import { DailyHome } from "./DailyHome";
 import { useChatsUnreadBreakdown } from "../lib/chats/useChatsUnreadCount";
+import { Icon } from "./Icon";
 
 type Props = {
   entries: CatalogEntry[];
@@ -159,10 +160,11 @@ export function LibraryScreen({
         <div className="section-header">
           <button
             type="button"
-            className="button ghost back-link"
+            className="button ghost back-link has-icon"
             onClick={() => setView({ level: "show", show: view.show, from: view.from })}
           >
-            ← {view.show}
+            <Icon name="back" />
+            {view.show}
           </button>
           <h2>Season {view.season}</h2>
           <p className="muted">
@@ -195,10 +197,11 @@ export function LibraryScreen({
         <div className="section-header">
           <button
             type="button"
-            className="button ghost back-link"
+            className="button ghost back-link has-icon"
             onClick={() => setView({ level: view.from })}
           >
-            ← {backLabel}
+            <Icon name="back" />
+            {backLabel}
           </button>
           <h2>{view.show}</h2>
           <p className="muted">
@@ -236,10 +239,11 @@ export function LibraryScreen({
         <div className="section-header">
           <button
             type="button"
-            className="button ghost back-link"
+            className="button ghost back-link has-icon"
             onClick={() => setView({ level: "home" })}
           >
-            ← Home
+            <Icon name="back" />
+            Home
           </button>
           <h2>Library</h2>
           <p className="muted">Browse every movie and episode in the catalog.</p>
