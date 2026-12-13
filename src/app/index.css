@@ -627,6 +627,71 @@ button {
 
 .status-marks.is-hero .status-mark-list {
   align-self: stretch;
+  justify-content: center;
+}
+
+.status-marks.is-hero .status-mark {
+  font-size: 0.75rem;
+  padding: 0.18rem 0.55rem;
+}
+
+.streak-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 50%;
+  min-width: 18rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--green) 45%, white);
+  background: color-mix(in srgb, var(--green) 16%, white);
+  box-shadow: var(--shadow);
+}
+
+.streak-card[data-mood="worried"] {
+  border-color: color-mix(in srgb, #f2b544 60%, white);
+}
+
+.streak-card[data-mood="urgent"] {
+  border-color: color-mix(in srgb, var(--wine) 55%, white);
+}
+
+.streak-card[data-mood="asleep"] {
+  background: color-mix(in srgb, var(--stone) 8%, white);
+  border-color: var(--line);
+}
+
+.streak-card-cue {
+  flex: none;
+}
+
+.streak-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.streak-card-ticket {
+  display: block;
+}
+
+.streak-card-line {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: var(--ink-green);
+}
+
+.streak-card[data-mood="urgent"] .streak-card-line {
+  color: var(--wine);
+}
+
+.streak-card-start {
+  white-space: nowrap;
 }
 
 .profile-streak {
@@ -3082,6 +3147,12 @@ code {
 
   .brand-cue {
     width: 32px;
+  }
+
+  .streak-card {
+    width: 100%;
+    min-width: 0;
+    gap: 0.8rem;
   }
 
   .auth-bar-tools,

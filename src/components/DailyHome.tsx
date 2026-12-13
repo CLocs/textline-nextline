@@ -6,6 +6,7 @@ import { lineKey, todayIso, type DailyLine } from "../lib/game/dailyPick";
 import { loadTodaysCards, loadTodaysQuote } from "../lib/game/dailyLoad";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
 import { liveStreak } from "../lib/game/dailyStreak";
+import { cueMood } from "../lib/game/cueMood";
 import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
 import { getSessionToken, isLocalDevSession, isLoggedIn } from "../lib/auth/session";
 import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } from "../lib/game/playNow";
@@ -122,6 +123,13 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
   const doneToday = streak.lastCompletedOn === today;
   /** The stored row keeps its count after a missed day; show what still stands today. */
   const streakCount = liveStreak(streak, today);
+  const [now, setNow] = useState(() => new Date());
+  const mood = cueMood({
+    streak: streak.streak,
+    lastCompletedOn: streak.lastCompletedOn,
+    doneToday,
+    now,
+  });
   const showQuotes = !doneToday || quotesOpen;
 
   useEffect(() => {
@@ -145,6 +153,12 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  useEffect(() => {
+    // Cue worries at 22:00 and panics at 23:30: keep the clock fresh while Home is open.
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {
@@ -177,6 +191,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
             doneToday={doneToday}
             counts={counts}
             hero
+            mood={mood}
             onStartStreak={streakCount <= 0 ? () => onPlay(0) : undefined}
           />
         </section>
