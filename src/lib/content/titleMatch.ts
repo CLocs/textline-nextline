@@ -5,6 +5,8 @@ export function normalizeTitle(title: string): string {
     .replace(/&/g, " and ")
     .replace(/['’]/g, "")
     .replace(/[:\-–—_,.?!'"]/g, " ")
+    .replace(/\|/g, " ")
+    .replace(/\(\d{4}\)/g, " ")
     .replace(/\bthe\b/g, " ")
     .replace(/\b(full )?transcripts?\b/g, " ")
     .replace(/\bscripts?\b/g, " ")

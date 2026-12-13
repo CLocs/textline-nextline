@@ -388,6 +388,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   useLayoutEffect(() => {
     if (pinnedLine === null || followHoldRef.current) return;
     const pos = filteredIndices.indexOf(pinnedLine);
+    // A filter can hide the live line. Leave the query alone so typing still sticks.
     if (pos < 0) return;
     const el = listRef.current;
     if (!el) return;
@@ -400,13 +401,6 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
     el.scrollTop = next;
     setScrollTop(next);
   }, [pinnedLine, filteredIndices, offsets, followPaused]);
-
-  useEffect(() => {
-    if (syncPhase.kind !== "tracking" || pinnedLine === null) return;
-    if (filteredIndices.includes(pinnedLine)) return;
-    setQuery("");
-    setStarredOnly(false);
-  }, [syncPhase, pinnedLine, filteredIndices]);
 
   useEffect(() => {
     if (syncPhase.kind !== "tracking") return;
