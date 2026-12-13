@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T02:10:13.409Z",
+  "updatedAt": "2026-12-13T05:27:55.967Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -4212,6 +4212,16 @@
       "importedAt": "2026-11-26T04:22:48.811Z",
       "meta": {
         "year": 2008
+      }
+    },
+    {
+      "id": "sicario-2015",
+      "title": "Sicario (2015)",
+      "lineCount": 929,
+      "sourceFilename": "Sicario.2015.eng.srt",
+      "importedAt": "2026-12-13T05:27:55.963Z",
+      "meta": {
+        "year": 2015
       }
     },
     {
