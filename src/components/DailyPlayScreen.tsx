@@ -4,7 +4,8 @@ import { getLine } from "../lib/content/lines";
 import { isLocalDevSession, isLoggedIn, getSessionToken } from "../lib/auth/session";
 import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
 import { buildMcq, type McqQuestion } from "../lib/game/mcq";
-import { rotateCards, type DailyLine } from "../lib/game/dailyPick";
+import { lineKey, rotateCards, type DailyLine } from "../lib/game/dailyPick";
+import { markDailyAnswered } from "../lib/game/dailyAnswered";
 import { loadInstantCards, loadTodaysCards } from "../lib/game/dailyLoad";
 import { completeDaily } from "../lib/game/dailyClient";
 import { liveStreak } from "../lib/game/dailyStreak";
@@ -135,6 +136,8 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
   }, [cards, finished, question, step]);
 
   function markSlot(outcome: SlotOutcome) {
+    const played = cards?.[step];
+    if (kind === "daily" && played) markDailyAnswered(lineKey(played));
     setSlotOutcomes((current) => {
       const next = current.slice();
       while (next.length <= step) next.push(null);

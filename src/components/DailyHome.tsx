@@ -2,11 +2,14 @@ import { useEffect, useMemo, useState } from "react";
 import type { CatalogEntry } from "../types/content";
 import { getTitle } from "../lib/content/browser";
 import { getLine } from "../lib/content/lines";
-import { lineKey, todayIso, type DailyLine } from "../lib/game/dailyPick";
+import { DAILY_SIZE, lineKey, todayIso, type DailyLine } from "../lib/game/dailyPick";
 import { loadTodaysCards, loadTodaysQuote } from "../lib/game/dailyLoad";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
 import { liveStreak } from "../lib/game/dailyStreak";
 import { cueMood } from "../lib/game/cueMood";
+import { readDailyAnswered } from "../lib/game/dailyAnswered";
+import { Cue } from "./Cue";
+import { DailyDots } from "./DailyDots";
 import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
 import { getSessionToken, isLocalDevSession, isLoggedIn } from "../lib/auth/session";
 import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } from "../lib/game/playNow";
@@ -131,6 +134,10 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
     now,
   });
   const showQuotes = !doneToday || quotesOpen;
+  const [answered] = useState(() => readDailyAnswered());
+  const answeredCount = doneToday
+    ? DAILY_SIZE
+    : Math.min(DAILY_SIZE, (cards ?? []).filter((card) => answered.has(lineKey(card))).length);
 
   useEffect(() => {
     let cancelled = false;
@@ -208,6 +215,12 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
       <section className="panel home-section home-daily">
         <div className="daily-fold-header">
           <h3 className="library-group-heading">Today&apos;s Daily Quotes</h3>
+          <span className="daily-progress">
+            <DailyDots done={answeredCount} size={62} />
+            <span className="daily-progress-text" aria-hidden="true">
+              {answeredCount} of {DAILY_SIZE}
+            </span>
+          </span>
           {doneToday ? (
             <button
               type="button"
@@ -247,7 +260,12 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
                       className="title-card-still"
                     />
                     <span className="title-card-copy">
-                      {isLineOfDay ? <span className="daily-today-label">Line of the day</span> : null}
+                      {isLineOfDay ? (
+                        <span className="daily-today-label daily-today-cue">
+                          <Cue mood="waiting" size={20} headOnly />
+                          <span className="sr-only">Line of the day</span>
+                        </span>
+                      ) : null}
                       <span className="title-card-name">
                         {prompt ? snippet(prompt.text) : `Question ${index + 1}`}
                       </span>

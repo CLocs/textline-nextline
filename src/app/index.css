@@ -444,6 +444,30 @@ button {
   margin-bottom: 0;
 }
 
+.daily-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: auto;
+  flex: none;
+}
+
+.daily-dots {
+  display: block;
+}
+
+.daily-progress-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.daily-today-cue {
+  display: inline-flex;
+  line-height: 0;
+}
+
 .daily-folded-note,
 .daily-fold-header + .title-list,
 .daily-fold-header + .muted {
