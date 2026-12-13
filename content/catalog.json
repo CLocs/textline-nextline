@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T04:14:32.532Z",
+  "updatedAt": "2026-12-13T02:10:13.409Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -864,6 +864,16 @@
       "importedAt": "2026-12-11T04:14:32.529Z",
       "meta": {
         "year": 2021
+      }
+    },
+    {
+      "id": "dune-part-two-2024",
+      "title": "Dune: Part Two (2024)",
+      "lineCount": 1003,
+      "sourceFilename": "Dune.Part.Two.2024.eng.srt",
+      "importedAt": "2026-12-13T02:10:13.404Z",
+      "meta": {
+        "year": 2024
       }
     },
     {
