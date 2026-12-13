@@ -1,4 +1,4 @@
-import { visibleProgress, type SlotOutcome } from "../lib/game/progressMap";
+import { runPlace, visibleProgress, type SlotOutcome } from "../lib/game/progressMap";
 import { ProgressBubbles } from "./ProgressBubbles";
 
 /** Runs longer than this keep the plain dot line; shorter ones show quote bubbles. */
@@ -25,6 +25,8 @@ export function PlayProgressMap({
   const view = visibleProgress(total, currentIndex, outcomes, connected, holdOutcome);
   const now = Math.min(Math.max(currentIndex + 1, 1), total);
   const bubbles = total <= BUBBLE_LIMIT;
+  const run = currentIndex < total ? runPlace(connected, total, currentIndex) : null;
+  const valueText = `Question ${now} of ${total}${run ? `, line ${run.position} of a ${run.length}-line run` : ""}`;
 
   return (
     <div
@@ -34,6 +36,7 @@ export function PlayProgressMap({
       aria-valuemin={1}
       aria-valuemax={total}
       aria-valuenow={now}
+      aria-valuetext={valueText}
     >
       {view.preceding > 0 ? (
         <>
