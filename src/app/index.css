@@ -785,59 +785,55 @@ button {
   right: -0.3rem;
 }
 
+/* Home streak card: the Android tile on the web. Colors come from CUE_MOOD_COLORS via --mood-bg/--mood-ink. */
 .streak-card {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  width: 50%;
-  min-width: 18rem;
-  padding: 0.85rem 1.1rem;
-  border-radius: 16px;
-  border: 1px solid color-mix(in srgb, var(--green) 45%, white);
-  background: color-mix(in srgb, var(--green) 16%, white);
-  box-shadow: var(--shadow);
-}
-
-.streak-card[data-mood="worried"] {
-  border-color: color-mix(in srgb, #f2b544 60%, white);
-}
-
-.streak-card[data-mood="urgent"] {
-  border-color: color-mix(in srgb, var(--wine) 55%, white);
-}
-
-.streak-card[data-mood="asleep"] {
-  background: color-mix(in srgb, var(--stone) 8%, white);
-  border-color: var(--line);
-}
-
-.streak-card-cue {
-  flex: none;
-}
-
-.streak-card-body {
-  display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem;
-  min-width: 0;
+  align-items: center;
+  gap: 0.35rem;
+  width: 50%;
+  min-width: 16rem;
+  padding: 0.9rem 1.1rem 0.75rem;
+  border-radius: 22px;
+  background: var(--mood-bg, #1e3a4c);
+  color: var(--mood-ink, #fff);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.streak-card-count {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
 }
 
 .streak-card-ticket {
   display: block;
+  flex: none;
+  /* Light rim so the wine ticket reads on the coral and navy cards. */
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 85%));
+}
+
+.streak-card-num {
+  font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .streak-card-line {
   margin: 0;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.25;
-  color: var(--ink-green);
 }
 
-.streak-card[data-mood="urgent"] .streak-card-line {
-  color: var(--wine);
+.streak-card-cue {
+  display: block;
+  flex: none;
+  margin-top: 0.25rem;
 }
 
 .streak-card-start {
@@ -3331,7 +3327,6 @@ code {
   .streak-card {
     width: 100%;
     min-width: 0;
-    gap: 0.8rem;
   }
 
   .auth-bar-tools,

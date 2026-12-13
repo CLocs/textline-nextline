@@ -1,6 +1,7 @@
 import { DAY_MARKS, SHARP_MARKS, STREAK_MARKS, markTier, streakLabel } from "../lib/stats/badges";
 import type { PlayCounts } from "../lib/stats/counts";
-import { cueMoodLine, type CueMood } from "../lib/game/cueMood";
+import type { CSSProperties } from "react";
+import { CUE_MOOD_COLORS, cueMoodLine, type CueMood } from "../lib/game/cueMood";
 import { Cue } from "./Cue";
 import { StatMark, isStatMarkName } from "./Icon";
 import { StreakTicket } from "./StreakTicket";
@@ -146,6 +147,12 @@ function StatChips({ streak, counts, brief }: { streak: number; counts: PlayCoun
   );
 }
 
+/** The Android tile's color for Cue's mood, as CSS variables for the card. */
+function moodStyle(mood: CueMood): CSSProperties {
+  const colors = CUE_MOOD_COLORS[mood];
+  return { "--mood-bg": colors.bg, "--mood-ink": colors.ink } as CSSProperties;
+}
+
 export function StatusMarks({
   streak,
   doneToday = false,
@@ -163,20 +170,22 @@ export function StatusMarks({
   if (hero) {
     return (
       <div className={marksClass}>
-        <div className="streak-card" data-mood={mood}>
-          <Cue mood={mood} size={88} className="streak-card-cue" />
-          <div className="streak-card-body">
-            {startStreak ? (
-              <button type="button" className="button primary streak-card-start" onClick={onStartStreak}>
-                Start a streak
-              </button>
-            ) : (
-              <StreakTicket count={streak} size={104} className="streak-card-ticket" />
-            )}
-            <p className="streak-card-line">
-              {startStreak && mood === "asleep" ? "Cue's waiting for your first line" : cueMoodLine(mood)}
-            </p>
-          </div>
+        <div className="streak-card" data-mood={mood} style={moodStyle(mood)}>
+          <p className="streak-card-count">
+            <StreakTicket count={streak} size={50} bare className="streak-card-ticket" />
+            <span className="streak-card-num" aria-hidden="true">
+              {Math.max(0, streak)}
+            </span>
+          </p>
+          <p className="streak-card-line">
+            {startStreak && mood === "asleep" ? "Cue's waiting for your first line" : cueMoodLine(mood)}
+          </p>
+          {startStreak ? (
+            <button type="button" className="button primary streak-card-start" onClick={onStartStreak}>
+              Start a streak
+            </button>
+          ) : null}
+          <Cue mood={mood} size={120} className="streak-card-cue" />
         </div>
         <StatTiles counts={counts} />
       </div>

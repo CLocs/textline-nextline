@@ -28,18 +28,30 @@ export function cueMood(input: {
   return "waiting";
 }
 
-/** One line under Cue on Home. */
+/** Short status under the count. Same lines as the Android tile (CueMood.tileLine). */
 export function cueMoodLine(mood: CueMood): string {
   switch (mood) {
     case "done":
-      return "Done for today";
+      return "See you tomorrow!";
     case "worried":
-      return "2 hours left to keep it";
+      return "2 hours left!";
     case "urgent":
-      return "30 minutes left";
+      return "30 minutes!";
     case "asleep":
-      return "Start a new streak today";
+      return "Start a new streak";
     default:
-      return "Today's three are waiting";
+      return "Your line's waiting";
   }
 }
+
+/**
+ * Card colors per mood, the same values as the Android tile
+ * (res/drawable/widget_bg_*.xml and CueMood.textColor). Each pair is 4.5:1 or better.
+ */
+export const CUE_MOOD_COLORS: Record<CueMood, { bg: string; ink: string }> = {
+  waiting: { bg: "#1E3A4C", ink: "#FFFFFF" },
+  worried: { bg: "#F2B544", ink: "#2A3728" },
+  urgent: { bg: "#C4422E", ink: "#FFFFFF" },
+  done: { bg: "#8BC53E", ink: "#2A3728" },
+  asleep: { bg: "#5B6B73", ink: "#FFFFFF" },
+};
