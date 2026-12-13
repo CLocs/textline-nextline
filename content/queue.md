@@ -180,7 +180,7 @@ SRT: `[x]` downloaded into `inbox/srt/`, `[ ] missing`, `[x] short` if the file 
 | 2 | 1 | 0 | [Robot Chicken: Star Wars](https://boxd.it/VBs) | 2007 | 5 |  | [ ] missing |
 | 2 | 1 | 0 | [Ronny Chieng: Love to Hate It](https://boxd.it/Rx7k) | 2024 | 5 |  | [ ] missing |
 | 2 | 1 | 0 | [Run Ronnie Run](https://boxd.it/1N6o) | 2002 | 5 |  | [ ] missing |
-| 2 | 1 | 0 | [Sicario](https://boxd.it/8i7u) | 2015 | 5 |  | [ ] missing |
+| 2 | 1 | 0 | [Sicario](https://boxd.it/8i7u) | 2015 | 5 |  | [x] |
 | 2 | 1 | 0 | [Silent Movie](https://boxd.it/1UXO) | 1976 | 5 |  | [ ] missing |
 | 2 | 1 | 0 | [Sing Sing](https://boxd.it/HIBA) | 2023 | 5 |  | [ ] missing |
 | 2 | 1 | 0 | [Sinners](https://boxd.it/KQMM) | 2025 | 5 |  | [ ] missing |
