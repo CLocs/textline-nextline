@@ -169,7 +169,9 @@ export function StatusMarks({
             ) : (
               <StreakTicket count={streak} size={104} className="streak-card-ticket" />
             )}
-            <p className="streak-card-line">{cueMoodLine(mood)}</p>
+            <p className="streak-card-line">
+              {startStreak && mood === "asleep" ? "Cue's waiting for your first line" : cueMoodLine(mood)}
+            </p>
           </div>
         </div>
         <StatTiles counts={counts} />

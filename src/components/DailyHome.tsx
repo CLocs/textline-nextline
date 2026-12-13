@@ -263,7 +263,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
                       {isLineOfDay ? (
                         <span className="daily-today-label daily-today-cue">
                           <Cue mood="waiting" size={20} headOnly />
-                          <span className="sr-only">Line of the day</span>
+                          Line of the day
                         </span>
                       ) : null}
                       <span className="title-card-name">
