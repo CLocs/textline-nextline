@@ -5,6 +5,7 @@ import { fetchMyPendingEdits } from "../lib/content/lineEditsApi";
 import { LineSuggest } from "./LineSuggest";
 import { getLine } from "../lib/content/lines";
 import { leadInForPrompt } from "../lib/game/promptContext";
+import { curateLineMatchesQuery } from "../lib/ui/curateFilter";
 import { getValidPromptIndices, streakForSend } from "../lib/game/miniGame";
 import { getQuotesForTitle, hydrateQuotesForTitle, toggleQuote } from "../lib/quotes/sync";
 import {
@@ -246,7 +247,9 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   const listRef = useRef<HTMLDivElement>(null);
   const sizeMapRef = useRef(new Map<number, number>());
   const prevOffsetsRef = useRef<number[] | null>(null);
-  const layoutKey = `${entry.id}:${showPreviousLines ? 1 : 0}:${showStills ? 1 : 0}:${query.trim() ? 1 : 0}`;
+  const syncing = syncPhase.kind !== "idle";
+  const showLeadIn = showPreviousLines && !syncing;
+  const layoutKey = `${entry.id}:${showLeadIn ? 1 : 0}:${showStills ? 1 : 0}:${query.trim() ? 1 : 0}`;
   const layoutKeyRef = useRef(layoutKey);
   if (layoutKeyRef.current !== layoutKey) {
     layoutKeyRef.current = layoutKey;
@@ -258,18 +261,18 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
 
   const filteredIndices = useMemo(() => {
     if (!title) return [];
-    const normalizedQuery = query.trim().toLowerCase();
 
     return promptIndices.filter((lineIndex) => {
       if (starredOnly && !starSets.starred.has(lineIndex)) return false;
-      if (!normalizedQuery) return true;
       const line = getLine(title, lineIndex);
-      if (line?.text.toLowerCase().includes(normalizedQuery)) return true;
-      return leadInForPrompt(title, lineIndex).some((lead) =>
-        lead.text.toLowerCase().includes(normalizedQuery),
+      return curateLineMatchesQuery(
+        line?.text ?? "",
+        leadInForPrompt(title, lineIndex).map((lead) => lead.text),
+        query,
+        syncing,
       );
     });
-  }, [title, promptIndices, starredOnly, query, starSets]);
+  }, [title, promptIndices, starredOnly, query, starSets, syncing]);
 
   const handleRowHeight = useCallback((lineIndex: number, height: number) => {
     if (sizeMapRef.current.get(lineIndex) === height) return;
@@ -290,7 +293,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   }, [filteredIndices.length]);
 
   const offsets = useMemo(() => {
-    const base = showPreviousLines ? ROW_ESTIMATE_WITH_PREV : ROW_ESTIMATE;
+    const base = showLeadIn ? ROW_ESTIMATE_WITH_PREV : ROW_ESTIMATE;
     const stillExtra = ROW_ESTIMATE_WITH_STILL - ROW_ESTIMATE;
     const sizes = filteredIndices.map((lineIndex) => {
       const measured = sizeMapRef.current.get(lineIndex);
@@ -298,7 +301,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
       return showStills && sceneFrames.has(lineIndex) ? base + stillExtra : base;
     });
     return offsetsForSizes(sizes, VIRTUAL_LIST_GAP);
-  }, [filteredIndices, showPreviousLines, showStills, sceneFrames, sizeRev]);
+  }, [filteredIndices, showLeadIn, showStills, sceneFrames, sizeRev]);
 
   const totalSize = offsets[filteredIndices.length] ?? 0;
   const listSnapshotRef = useRef({ indices: filteredIndices, offsets });
@@ -861,7 +864,8 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
         <label className="curate-filter">
           <input
             type="checkbox"
-            checked={showPreviousLines}
+            checked={showLeadIn}
+            disabled={syncing}
             onChange={(event) => setShowPreviousLines(event.target.checked)}
           />
           Previous lines
@@ -1137,7 +1141,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                       />
                     ) : null}
                     <span className="curate-line-index">Line {lineIndex + 1}</span>
-                    {showPreviousLines &&
+                    {showLeadIn &&
                       leadInForPrompt(title, lineIndex).map((lead) => (
                         <p key={lead.lineIndex} className="curate-lead-in">
                           {lead.text}

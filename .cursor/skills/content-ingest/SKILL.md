@@ -9,9 +9,10 @@ description: >-
   ingest", "I added more movies to inbox/srt", convert/import subtitles,
   match Readwise, "wikiquote", "stars-push", "don't overwrite my stars",
   "protect curated stars", "check my stars then push", or asks to sync a
-  new movie's stills as part of ingest. A whole TV series (add show, Sunny,
-  Simpsons season dump) is the add-show skill. Episode stills stay on
-  stills-extract.
+  new movie's stills as part of ingest. A rescan of inbox/srt that should
+  stop at PR copy (or open the PR only when they say "go all the way") is
+  the inbox-rescan skill. A whole TV series (add show, Sunny, Simpsons
+  season dump) is the add-show skill. Episode stills stay on stills-extract.
 ---
 
 # Content ingest
@@ -113,4 +114,4 @@ flowchart TD
 
 Protected titles skip the **whole film** so Curate unstars stay gone. Later: tombstones on unstar, then merge `seed − tombstones`.
 
-**Next time:** `@` this file. Add “just stars” (step 8 only: protect + dry-run + wait), “wikiquote” (step 7 for one title), “sync” (step 5 for one movie), or “full ingest” (steps 1–9). Phrases like `content ingest` / `stars-push` still auto-match if you do not `@` it. A whole TV series (Sunny, Simpsons dump, “add show”) is [add-show](../add-show/SKILL.md).
+**Next time:** `@` this file. Add “just stars” (step 8 only: protect + dry-run + wait), “wikiquote” (step 7 for one title), “sync” (step 5 for one movie), or “full ingest” (steps 1–9). Phrases like `content ingest` / `stars-push` still auto-match if you do not `@` it. “Rescan the SRT inbox”, “start highlighting new movies”, and “go all the way” on that ingest are [inbox-rescan](../inbox-rescan/SKILL.md). A whole TV series (Sunny, Simpsons dump, “add show”) is [add-show](../add-show/SKILL.md).

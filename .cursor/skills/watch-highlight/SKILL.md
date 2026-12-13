@@ -20,7 +20,7 @@ description: >-
 
 **They are highlighting in Readwise.** That is the source for this watch. The vault step below brings the stars in. Do not ask them to star those same lines in Curate.
 
-A full library ingest (stills, Wikiquote, Readwise, stars-push) is [content-ingest](../content-ingest/SKILL.md). During a watch, stop after import.
+A full library ingest (stills, Wikiquote, Readwise, stars-push) is [content-ingest](../content-ingest/SKILL.md). Rescanning `inbox/srt` for several new movies, then a PR title and description, is [inbox-rescan](../inbox-rescan/SKILL.md). During a watch, stop after import.
 
 ## While they are watching
 
@@ -49,6 +49,8 @@ A full library ingest (stills, Wikiquote, Readwise, stars-push) is [content-inge
    Restart `npm run dev`. They sign in on that localhost tab. Each star is then a row in the production D1 (`textline-stars`). `http://localhost:8787` is a different database. With no `VITE_API_URL`, the star stays in that browser and is never uploaded. Do not re-import after they star. `title_id` + `lineIndex` is the D1 key. Search the title and open **Curate**. They tap the star. Love stays theirs.
 
    Pages (`npm run deploy`, [deploy](../deploy/SKILL.md)) when they ask, so the title shows on the live site. The star rows are already there.
+
+   When they also want the PR, follow [inbox-rescan](../inbox-rescan/SKILL.md): branch from `origin/main`, commit only this film, push, then put this checkout back so catalog, queue, the title json, and the import json are not left uncommitted on the other branch. Deploy from that clean tree, not from the dirty checkout.
 
    Catalog already has a Requests tab. Do not add an import tab. The SRT, the catalog write, and the deploy stay in this skill.
 
