@@ -50,6 +50,8 @@ A full library ingest (stills, Wikiquote, Readwise, stars-push) is [content-inge
 
    Pages (`npm run deploy`, [deploy](../deploy/SKILL.md)) when they ask, so the title shows on the live site. The star rows are already there.
 
+   When they also want the PR, follow [inbox-rescan](../inbox-rescan/SKILL.md): branch from `origin/main`, commit only this film, push, then put this checkout back so catalog, queue, the title json, and the import json are not left uncommitted on the other branch. Deploy from that clean tree, not from the dirty checkout.
+
    Catalog already has a Requests tab. Do not add an import tab. The SRT, the catalog write, and the deploy stay in this skill.
 
 4. **Open or create** `inbox/watch/<title-id>.json` (gitignored). One file per title. Append. Do not overwrite notes already there.
