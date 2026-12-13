@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
+import android.os.Bundle;
 
 public class StreakWidget extends AppWidgetProvider {
 
@@ -15,7 +16,7 @@ public class StreakWidget extends AppWidgetProvider {
             return;
         }
         for (int id : ids) {
-            manager.updateAppWidget(id, WidgetStore.views(context));
+            manager.updateAppWidget(id, WidgetStore.views(context, manager.getAppWidgetOptions(id)));
         }
     }
 
@@ -36,11 +37,17 @@ public class StreakWidget extends AppWidgetProvider {
             try {
                 WidgetStore.refreshStreak(context);
                 for (int id : appWidgetIds) {
-                    manager.updateAppWidget(id, WidgetStore.views(context));
+                    manager.updateAppWidget(id, WidgetStore.views(context, manager.getAppWidgetOptions(id)));
                 }
             } finally {
                 pending.finish();
             }
         }).start();
+    }
+
+    /** Below Android 12 the layout is picked from the size, so a resize needs a repaint. */
+    @Override
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int appWidgetId, Bundle newOptions) {
+        manager.updateAppWidget(appWidgetId, WidgetStore.views(context, newOptions));
     }
 }

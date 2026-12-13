@@ -65,6 +65,43 @@ final class CueMood {
         }
     }
 
+    /** Short status for the home tile, under the count. */
+    static String tileLine(String mood) {
+        switch (mood) {
+            case DONE:
+                return "See you tomorrow!";
+            case WORRIED:
+                return "2 hours left!";
+            case URGENT:
+                return "30 minutes!";
+            case ASLEEP:
+                return "Start a new streak";
+            default:
+                return "Your line's waiting";
+        }
+    }
+
+    /** Solid tile color for the mood. Each pairs with textColor at 4.5:1 or better. */
+    static int background(String mood) {
+        switch (mood) {
+            case DONE:
+                return R.drawable.widget_bg_done;
+            case WORRIED:
+                return R.drawable.widget_bg_worried;
+            case URGENT:
+                return R.drawable.widget_bg_urgent;
+            case ASLEEP:
+                return R.drawable.widget_bg_asleep;
+            default:
+                return R.drawable.widget_bg_waiting;
+        }
+    }
+
+    /** Dark ink on the light green and amber tiles, white on navy, deep coral and slate. */
+    static int textColor(String mood) {
+        return DONE.equals(mood) || WORRIED.equals(mood) ? 0xFF2A3728 : 0xFFFFFFFF;
+    }
+
     static String iso(Calendar calendar) {
         return String.format(
             Locale.US,

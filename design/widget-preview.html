@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Textline home tile preview</title>
+<!--
+  A browser mock of the Android home tile (android/app/src/main/res/layout/widget_streak*.xml).
+  1 CSS px = 1 dp. Colors, sizes and lines match WidgetStore.java and CueMood.java.
+  Open this file directly in a browser; the Cue art loads from ./mascot-v1.
+-->
+<style>
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: Roboto, "Segoe UI", system-ui, sans-serif;
+    background: #6d7f8a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23ffffff22'/%3E%3C/svg%3E");
+    color: #fff;
+  }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { margin: 0 0 20px; font-size: 13px; opacity: 0.85; }
+  h2 { font-size: 14px; margin: 24px 0 10px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin-top: 6px; font-size: 12px; opacity: 0.85; text-align: center; }
+
+  .tile {
+    position: relative;
+    box-sizing: border-box;
+    border-radius: 22px; /* Android 12+ system widget radius is about this. */
+    overflow: hidden;
+    display: flex;
+  }
+  .tile.small { width: 160px; height: 160px; flex-direction: column; align-items: center; padding: 8px 10px; }
+  .tile.wide { width: 330px; height: 160px; flex-direction: row; align-items: center; padding: 12px; }
+
+  .count-row { display: flex; align-items: center; height: 44px; flex: none; }
+  .wide .count-row { height: 40px; }
+  .ticket { width: 47px; height: 28px; flex: none; }
+  .wide .ticket { width: 40px; height: 24px; }
+  .count { margin-left: 4px; font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .wide .count { margin-left: 6px; font-size: 36px; }
+  .status { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .small .status { text-align: center; font-size: 14px; }
+  .cue { flex: 1 1 0; min-height: 0; width: 100%; margin-top: 4px; object-fit: contain; }
+  .wide .cue { flex: 0 0 38%; height: 100%; margin: 0; }
+  .wide .text { flex: 1; min-width: 0; margin-left: 12px; }
+  .line {
+    margin-top: 6px; font-size: 13px; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .title { font-size: 12px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<h1>Textline home tile</h1>
+<p class="note">Mock of the Android widget at real dp sizes (2×2 ≈ 160 dp, 4×2 ≈ 330 × 160 dp). Not the APK: the Java and XML have not been compiled yet.</p>
+
+<h2>2×2 (default)</h2>
+<div class="row" id="small"></div>
+
+<h2>4×2 and wider</h2>
+<div class="row" id="wide"></div>
+
+<template id="ticket">
+  <svg class="ticket" viewBox="0 0 120 72" aria-hidden="true">
+    <path d="M8 6 H112 A4 4 0 0 1 116 10 V26 A10 10 0 0 0 116 46 V62 A4 4 0 0 1 112 66 H8 A4 4 0 0 1 4 62 V46 A10 10 0 0 0 4 26 V10 A4 4 0 0 1 8 6 Z" fill="#912F56" stroke="#5E1B36" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M86 12 V60" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>
+  </svg>
+</template>
+
+<script>
+  // Same table as CueMood.java: background, ink, tile line, art.
+  const MOODS = {
+    waiting: { bg: "#1E3A4C", ink: "#FFFFFF", line: "Your line's waiting", art: "cue-waiting.svg" },
+    worried: { bg: "#F2B544", ink: "#2A3728", line: "2 hours left!", art: "cue-worried.svg" },
+    urgent: { bg: "#C4422E", ink: "#FFFFFF", line: "30 minutes!", art: "cue-urgent.svg" },
+    done: { bg: "#8BC53E", ink: "#2A3728", line: "See you tomorrow!", art: "cue-done.svg" },
+    asleep: { bg: "#5B6B73", ink: "#FFFFFF", line: "Start a new streak", art: "cue-sleepy.svg" },
+  };
+  const CASES = [
+    { mood: "waiting", count: 5, caption: "waiting · before 22:00" },
+    { mood: "worried", count: 5, caption: "worried · from 22:00" },
+    { mood: "urgent", count: 5, caption: "urgent · from 23:30" },
+    { mood: "done", count: 6, caption: "done today" },
+    { mood: "asleep", count: 0, caption: "asleep · missed a day" },
+    { mood: "waiting", count: 1234, caption: "4-digit count (autosize)" },
+    { mood: "waiting", count: null, caption: "signed out / no data" },
+  ];
+  const LINE = "Same time tomorrow? I'll bring the popcorn and you bring the next line.";
+  const TITLE = "A Sample Movie (2024)";
+
+  function tile(kind, { mood, count }) {
+    const m = MOODS[mood];
+    const el = document.createElement("div");
+    el.className = `tile ${kind}`;
+    el.style.background = m.bg;
+    el.style.color = m.ink;
+    const countRow = count == null ? "" : `
+      <div class="count-row">
+        ${document.getElementById("ticket").innerHTML}
+        <span class="count" style="${String(count).length >= 4 ? "font-size:26px" : ""}">${count}</span>
+      </div>`;
+    const status = `<div class="status">${count == null ? "Open Textline" : m.line}</div>`;
+    const cue = `<img class="cue" src="mascot-v1/${m.art}" alt="Cue, ${mood}">`;
+    if (kind === "small") {
+      el.innerHTML = countRow + status + cue;
+    } else {
+      const extra = count == null ? "" : `<div class="line">${LINE}</div><div class="title">${TITLE}</div>`;
+      el.innerHTML = `${cue}<div class="text">${countRow}${status}${extra}</div>`;
+    }
+    return el;
+  }
+
+  for (const kind of ["small", "wide"]) {
+    const row = document.getElementById(kind);
+    for (const c of CASES) {
+      const fig = document.createElement("figure");
+      fig.appendChild(tile(kind, c));
+      const cap = document.createElement("figcaption");
+      cap.textContent = c.caption;
+      fig.appendChild(cap);
+      row.appendChild(fig);
+    }
+  }
+</script>
+</body>
+</html>
