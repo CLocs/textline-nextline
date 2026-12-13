@@ -20,7 +20,7 @@ description: >-
 
 **They are highlighting in Readwise.** That is the source for this watch. The vault step below brings the stars in. Do not ask them to star those same lines in Curate.
 
-A full library ingest (stills, Wikiquote, Readwise, stars-push) is [content-ingest](../content-ingest/SKILL.md). During a watch, stop after import.
+A full library ingest (stills, Wikiquote, Readwise, stars-push) is [content-ingest](../content-ingest/SKILL.md). Rescanning `inbox/srt` for several new movies, then a PR title and description, is [inbox-rescan](../inbox-rescan/SKILL.md). During a watch, stop after import.
 
 ## While they are watching
 

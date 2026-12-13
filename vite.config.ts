@@ -1,9 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { inboxRescanPlugin } from "./src/lib/content/inboxRescanPlugin.ts";
 import { stillsPreviewPlugin, stillsStudioPlugin } from "./src/lib/content/stillsStudioPlugin.ts";
 
 export default defineConfig({
-  plugins: [react(), stillsStudioPlugin(), stillsPreviewPlugin()],
+  plugins: [react(), stillsStudioPlugin(), stillsPreviewPlugin(), inboxRescanPlugin()],
+  // Inbox rescan is local dev only. The live site has no subtitle folder.
   server: {
     watch: {
       // The studio rewrites this at the end of a batch. It is imported through
