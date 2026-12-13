@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Streak ticket shape from design/mascot-v1/streak-ticket.svg. The count and DAYS are TextViews on top. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="72dp"
+    android:viewportWidth="120"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#FF912F56"
+        android:pathData="M8,6 H112 A4,4 0 0,1 116,10 V26 A10,10 0 0,0 116,46 V62 A4,4 0 0,1 112,66 H8 A4,4 0 0,1 4,62 V46 A10,10 0 0,0 4,26 V10 A4,4 0 0,1 8,6 Z"
+        android:strokeColor="#FF5E1B36"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M86,12 V16 M86,20 V24 M86,28 V32 M86,36 V40 M86,44 V48 M86,52 V56"
+        android:strokeAlpha="0.7"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2" />
+</vector>

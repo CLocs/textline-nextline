@@ -17,10 +17,46 @@
         android:orientation="vertical"
         android:padding="12dp">
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/widget_cue"
+                android:layout_width="44dp"
+                android:layout_height="40dp"
+                android:contentDescription="Cue"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cue_waiting" />
+
+            <FrameLayout
+                android:id="@+id/widget_ticket"
+                android:layout_width="58dp"
+                android:layout_height="35dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/streak_ticket"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/widget_ticket_count"
+                    android:layout_width="42dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="@color/widget_on"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+        </LinearLayout>
+
         <TextView
             android:id="@+id/widget_kicker"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:text="Textline"
             android:textColor="@color/widget_on_soft"
             android:textSize="11sp" />

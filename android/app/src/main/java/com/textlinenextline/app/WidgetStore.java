@@ -12,7 +12,6 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
-import java.util.Locale;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -150,6 +149,8 @@ final class WidgetStore {
         WidgetFade.schedule(context);
 
         if (!READY.equals(state)) {
+            views.setImageViewResource(R.id.widget_cue, R.drawable.cue_waiting);
+            views.setViewVisibility(R.id.widget_ticket, View.GONE);
             views.setTextViewText(R.id.widget_message, SIGNED_OUT.equals(state) ? "Sign in" : "Open the app");
             views.setViewVisibility(R.id.widget_done, View.GONE);
             views.setViewVisibility(R.id.widget_line, View.GONE);
@@ -161,9 +162,18 @@ final class WidgetStore {
         String last = prefs.getString(LAST, "");
         String line = prefs.getString(LINE, "");
         String title = prefs.getString(TITLE, "");
-        views.setTextViewText(R.id.widget_message, streakLabel(streak));
-        boolean done = last != null && !last.isBlank() && last.equals(today());
-        views.setTextViewText(R.id.widget_done, done ? "Done today" : "Not yet");
+        Calendar now = Calendar.getInstance();
+        int live = CueMood.liveStreak(streak, last, now);
+        String mood = CueMood.mood(streak, last, now);
+        views.setImageViewResource(R.id.widget_cue, CueMood.drawable(mood));
+        if (live > 0) {
+            views.setTextViewText(R.id.widget_ticket_count, String.valueOf(live));
+            views.setViewVisibility(R.id.widget_ticket, View.VISIBLE);
+        } else {
+            views.setViewVisibility(R.id.widget_ticket, View.GONE);
+        }
+        views.setTextViewText(R.id.widget_message, streakLabel(live));
+        views.setTextViewText(R.id.widget_done, CueMood.line(mood));
         views.setViewVisibility(R.id.widget_done, View.VISIBLE);
         if (line == null || line.isBlank()) {
             views.setViewVisibility(R.id.widget_line, View.GONE);
@@ -185,17 +195,6 @@ final class WidgetStore {
         if (streak <= 0) return "Start a streak";
         if (streak == 1) return "1-day streak";
         return streak + "-day streak";
-    }
-
-    private static String today() {
-        Calendar calendar = Calendar.getInstance();
-        return String.format(
-            Locale.US,
-            "%04d-%02d-%02d",
-            calendar.get(Calendar.YEAR),
-            calendar.get(Calendar.MONTH) + 1,
-            calendar.get(Calendar.DAY_OF_MONTH)
-        );
     }
 
     private static String preferLine(String stored, String incoming) {

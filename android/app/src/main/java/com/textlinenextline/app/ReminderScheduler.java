@@ -11,6 +11,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import java.lang.ref.WeakReference;
@@ -161,18 +164,37 @@ final class ReminderScheduler {
             open,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
-        Notification notification = new Notification.Builder(context, CHANNEL)
+        Notification.Builder builder = new Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
             .setAutoCancel(true)
             .setCategory(Notification.CATEGORY_REMINDER)
-            .setContentIntent(content)
-            .build();
+            .setContentIntent(content);
+        Bitmap cue = cueBitmap(context, id == ELEVEN_THIRTY_ID ? R.drawable.cue_urgent : R.drawable.cue_worried);
+        if (cue != null) builder.setLargeIcon(cue);
+        Notification notification = builder.build();
         try {
             notes.notify(id, notification);
         } catch (SecurityException ignored) {
             // Notification permission was revoked after the alarm was set.
+        }
+    }
+
+    /** Cue as the large icon: worried at 22:00, urgent at 23:30. A failure leaves the plain notification. */
+    private static Bitmap cueBitmap(Context context, int resId) {
+        try {
+            Drawable drawable = context.getDrawable(resId);
+            if (drawable == null) return null;
+            int width = 192;
+            int height = 176;
+            Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            drawable.setBounds(0, 0, width, height);
+            drawable.draw(canvas);
+            return bitmap;
+        } catch (RuntimeException ignored) {
+            return null;
         }
     }
 
