@@ -968,6 +968,21 @@ button {
   background: color-mix(in srgb, var(--surface) 70%, white);
 }
 
+.play-progress.is-bubbles {
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.progress-bubbles {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 .play-progress-count {
   font-size: 0.8rem;
   color: var(--muted);

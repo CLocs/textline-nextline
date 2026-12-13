@@ -216,7 +216,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
         <div className="daily-fold-header">
           <h3 className="library-group-heading">Today&apos;s Daily Quotes</h3>
           <span className="daily-progress">
-            <DailyDots done={answeredCount} size={62} />
+            <DailyDots done={answeredCount} />
             <span className="daily-progress-text" aria-hidden="true">
               {answeredCount} of {DAILY_SIZE}
             </span>

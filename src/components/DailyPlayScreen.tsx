@@ -243,7 +243,7 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
         currentIndex={step}
         outcomes={slotOutcomes}
         connected={dailyConnectors(cards)}
-        label={`${kind === "instant" ? "Play 3" : "Daily"} · ${step + 1} of ${cards.length}`}
+        label={`Question ${step + 1} of ${cards.length}`}
         holdOutcome={
           feedback === "correct" ? "correct" : feedback === "skipped" ? "skip" : null
         }
