@@ -592,18 +592,7 @@ button {
 }
 
 .status-marks.is-compact {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.status-marks.is-compact .status-mark-list {
-  display: contents;
-}
-
-.status-marks.is-compact .status-mark {
-  font-size: 0.75rem;
-  padding: 0.1rem 0.45rem;
+  align-items: stretch;
 }
 
 .streak-badge {
@@ -654,9 +643,134 @@ button {
   justify-content: center;
 }
 
-.status-marks.is-hero .status-mark {
+/* Equal tiles for the record: number on top, label below. */
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 0.5rem;
+  align-self: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 4.1rem;
+  padding: 0.5rem 0.4rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.stat-tile-num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile-label {
   font-size: 0.75rem;
-  padding: 0.18rem 0.55rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stat-tile.is-blue .stat-tile-num {
+  color: color-mix(in srgb, var(--blue) 60%, var(--ink));
+}
+
+.stat-tile.is-wine .stat-tile-num {
+  color: var(--wine);
+}
+
+.stat-tile.is-blue[data-tier] {
+  border-top-color: var(--blue);
+}
+
+.stat-tile.is-wine[data-tier] {
+  border-top-color: var(--wine);
+}
+
+.stat-tiles.is-pending .stat-tile-num {
+  color: var(--line);
+}
+
+/* Friend cards: chips stacked at full card width, one height. */
+.stat-chips {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stat-chip {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem;
+  height: 1.55rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.55rem;
+  white-space: nowrap;
+}
+
+.stat-chip-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-chip-label {
+  font-weight: 600;
+}
+
+.stat-chip.is-wine {
+  border-color: var(--star-border);
+  background: var(--star-bg);
+  color: var(--star-ink);
+}
+
+/* Ticket stub: wine, with notches cut on both sides. */
+.stat-chip-streak {
+  border-color: #5e1b36;
+  background: var(--wine);
+  color: #fff;
+  border-radius: 4px;
+  gap: 0;
+}
+
+.stat-chip-streak::before,
+.stat-chip-streak::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.stat-chip-streak::before {
+  left: -0.3rem;
+}
+
+.stat-chip-streak::after {
+  right: -0.3rem;
 }
 
 .streak-card {
@@ -1970,7 +2084,7 @@ code {
 
 .friend-faces {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 0.65rem;
   list-style: none;
   margin: 0;
@@ -1991,12 +2105,20 @@ code {
 }
 
 .friend-status-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: calc(2 * 1.2em);
   font-weight: 700;
   font-size: 0.92rem;
   line-height: 1.2;
   max-width: 100%;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.friend-status .status-marks {
+  width: 100%;
+  margin-top: auto;
 }
 
 .home-friend-faces {
@@ -2014,7 +2136,7 @@ code {
 }
 
 .home-friend-faces > li {
-  flex: 0 0 8rem;
+  flex: 0 0 140px;
   scroll-snap-align: start;
 }
 

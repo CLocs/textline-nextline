@@ -19,6 +19,7 @@ import { ChatsList } from "./ChatsList";
 import { useChatsUnreadCount } from "../lib/chats/useChatsUnreadCount";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
 import { liveStreak } from "../lib/game/dailyStreak";
+import { cueMood } from "../lib/game/cueMood";
 import { todayIso } from "../lib/game/dailyPick";
 import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
 import { StatusMarks } from "./StatusMarks";
@@ -337,6 +338,11 @@ export function ProfileScreen({
               doneToday={streak.lastCompletedOn === todayIso()}
               counts={counts}
               hero
+              mood={cueMood({
+                streak: streak.streak,
+                lastCompletedOn: streak.lastCompletedOn,
+                doneToday: streak.lastCompletedOn === todayIso(),
+              })}
             />
           </section>
           <ProfileAvatar user={user} onUpdated={onUpdated} />
