@@ -265,7 +265,9 @@ button {
 }
 
 .brand-mark {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0;
   border: none;
   border-radius: 8px;
@@ -278,6 +280,12 @@ button {
   display: block;
   height: 5.5rem;
   width: auto;
+}
+
+.brand-cue {
+  flex: none;
+  width: 40px;
+  height: auto;
 }
 
 .brand-mark:hover {
@@ -3066,6 +3074,14 @@ code {
 
   .brand-mark img {
     height: 3.35rem;
+  }
+
+  .brand-mark {
+    gap: 0.35rem;
+  }
+
+  .brand-cue {
+    width: 32px;
   }
 
   .auth-bar-tools,
