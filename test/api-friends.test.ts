@@ -235,16 +235,32 @@ function jsonRequest(
 describe("current daily streak", () => {
   const now = new Date("2026-09-28T20:00:00.000Z");
 
-  it("keeps a streak finished today, yesterday, or tomorrow UTC", () => {
-    expect(currentDailyStreak({ lastCompletedOn: "2026-09-28", streak: 4 }, now)).toBe(4);
+  it("keeps a streak finished from 2 days back through tomorrow UTC", () => {
+    expect(currentDailyStreak({ lastCompletedOn: "2026-09-26", streak: 4 }, now)).toBe(4);
     expect(currentDailyStreak({ lastCompletedOn: "2026-09-27", streak: 4 }, now)).toBe(4);
+    expect(currentDailyStreak({ lastCompletedOn: "2026-09-28", streak: 4 }, now)).toBe(4);
     expect(currentDailyStreak({ lastCompletedOn: "2026-09-29", streak: 4 }, now)).toBe(4);
   });
 
   it("hides a lapsed or empty streak", () => {
-    expect(currentDailyStreak({ lastCompletedOn: "2026-09-26", streak: 9 }, now)).toBe(0);
+    expect(currentDailyStreak({ lastCompletedOn: "2026-09-25", streak: 9 }, now)).toBe(0);
+    expect(currentDailyStreak({ lastCompletedOn: "2026-09-30", streak: 9 }, now)).toBe(0);
+    expect(currentDailyStreak({ lastCompletedOn: "not-a-date", streak: 9 }, now)).toBe(0);
     expect(currentDailyStreak({ lastCompletedOn: null, streak: 3 }, now)).toBe(0);
     expect(currentDailyStreak({ lastCompletedOn: "2026-09-28", streak: 0 }, now)).toBe(0);
+  });
+
+  it("still counts local yesterday at 7:30 PM Eastern (00:30 UTC the next day)", () => {
+    // Dec 13, 7:30 PM EST is Dec 14 00:30 UTC. The last finish was local yesterday, Dec 12.
+    const evening = new Date("2026-12-14T00:30:00.000Z");
+    expect(currentDailyStreak({ lastCompletedOn: "2026-12-12", streak: 6 }, evening)).toBe(6);
+  });
+
+  it("still counts local yesterday at 9 PM Pacific (05:00 UTC the next day)", () => {
+    // Dec 13, 9 PM PST is Dec 14 05:00 UTC. The last finish was local yesterday, Dec 12.
+    const evening = new Date("2026-12-14T05:00:00.000Z");
+    expect(currentDailyStreak({ lastCompletedOn: "2026-12-12", streak: 3 }, evening)).toBe(3);
+    expect(currentDailyStreak({ lastCompletedOn: "2026-12-11", streak: 3 }, evening)).toBe(0);
   });
 });
 

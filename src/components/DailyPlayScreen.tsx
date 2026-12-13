@@ -7,6 +7,7 @@ import { buildMcq, type McqQuestion } from "../lib/game/mcq";
 import { rotateCards, type DailyLine } from "../lib/game/dailyPick";
 import { loadInstantCards, loadTodaysCards } from "../lib/game/dailyLoad";
 import { completeDaily } from "../lib/game/dailyClient";
+import { liveStreak } from "../lib/game/dailyStreak";
 import { getValidPromptIndices } from "../lib/game/miniGame";
 import { connectorsForQueue, type SlotOutcome } from "../lib/game/progressMap";
 import { PlayProgressMap } from "./PlayProgressMap";
@@ -98,7 +99,7 @@ export function DailyPlayScreen({ startIndex, onQuit, kind = "daily" }: Props) {
           localDev: isLocalDevSession(),
           token: getSessionToken(),
           apiBase: import.meta.env.VITE_API_URL ?? null,
-          streak: state.streak,
+          streak: liveStreak(state),
           lastCompletedOn: state.lastCompletedOn,
           line: prompt?.text ?? "",
           showTitle: show?.title ?? "",

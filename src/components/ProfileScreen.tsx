@@ -18,6 +18,7 @@ import { ProfileAvatar } from "./ProfileAvatar";
 import { ChatsList } from "./ChatsList";
 import { useChatsUnreadCount } from "../lib/chats/useChatsUnreadCount";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
+import { liveStreak } from "../lib/game/dailyStreak";
 import { todayIso } from "../lib/game/dailyPick";
 import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
 import { StatusMarks } from "./StatusMarks";
@@ -332,7 +333,7 @@ export function ProfileScreen({
         <>
           <section className="status-banner profile-status" aria-label="Your record">
             <StatusMarks
-              streak={streak.streak}
+              streak={liveStreak(streak)}
               doneToday={streak.lastCompletedOn === todayIso()}
               counts={counts}
               hero

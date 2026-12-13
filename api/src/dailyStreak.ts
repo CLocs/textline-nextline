@@ -10,19 +10,30 @@ export type DailyStreakRow = {
   streak: number;
 };
 
-export function isPlausibleCompletionDate(date: string, now = new Date()): boolean {
+function isValidIsoDate(date: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const [year, month, day] = date.split("-").map(Number);
   const parsed = new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, day ?? 1));
-  if (parsed.toISOString().slice(0, 10) !== date) return false;
+  return parsed.toISOString().slice(0, 10) === date;
+}
+
+export function isPlausibleCompletionDate(date: string, now = new Date()): boolean {
+  if (!isValidIsoDate(date)) return false;
   const utcToday = now.toISOString().slice(0, 10);
   return date === utcToday || date === addDays(utcToday, -1) || date === addDays(utcToday, 1);
 }
 
-/** Stored streak while the last completion is still in the server's live window. A gap stays 0 until the next finish. */
+/**
+ * Stored streak while the last completion is still in the server's live window. A gap stays 0 until the next finish.
+ * The window runs from 2 days before the UTC date through 1 day after: in the US evening the UTC date has
+ * already moved on, so a player's local yesterday is 2 UTC days back and still alive until their local midnight.
+ */
 export function currentDailyStreak(row: DailyStreakRow, now = new Date()): number {
   if (!Number.isInteger(row.streak) || row.streak <= 0 || !row.lastCompletedOn) return 0;
-  if (!isPlausibleCompletionDate(row.lastCompletedOn, now)) return 0;
+  const date = row.lastCompletedOn;
+  if (!isValidIsoDate(date)) return 0;
+  const utcToday = now.toISOString().slice(0, 10);
+  if (date < addDays(utcToday, -2) || date > addDays(utcToday, 1)) return 0;
   return row.streak;
 }
 

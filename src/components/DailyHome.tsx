@@ -5,6 +5,7 @@ import { getLine } from "../lib/content/lines";
 import { lineKey, todayIso, type DailyLine } from "../lib/game/dailyPick";
 import { loadTodaysCards, loadTodaysQuote } from "../lib/game/dailyLoad";
 import { loadStreak, readLocalStreak } from "../lib/game/dailyClient";
+import { liveStreak } from "../lib/game/dailyStreak";
 import { homeTilePayload, pushHomeTile } from "../lib/shell/homeTile";
 import { getSessionToken, isLocalDevSession, isLoggedIn } from "../lib/auth/session";
 import { framedMovies, framedTitleIds, rotatePlayedMovie, sampleFramedMovies } from "../lib/game/playNow";
@@ -117,7 +118,10 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
   );
   const movies = useMemo(() => framedMovies(entries, framedTitleIds()), [entries]);
   const [pair, setPair] = useState<CatalogEntry[]>(() => moviesForVisit(movies));
-  const doneToday = streak.lastCompletedOn === todayIso();
+  const today = todayIso();
+  const doneToday = streak.lastCompletedOn === today;
+  /** The stored row keeps its count after a missed day; show what still stands today. */
+  const streakCount = liveStreak(streak, today);
   const showQuotes = !doneToday || quotesOpen;
 
   useEffect(() => {
@@ -153,7 +157,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
         localDev: isLocalDevSession(),
         token: getSessionToken(),
         apiBase: import.meta.env.VITE_API_URL ?? null,
-        streak: streak.streak,
+        streak: liveStreak(streak),
         lastCompletedOn: streak.lastCompletedOn,
         line: prompt?.text ?? "",
         showTitle: title?.title ?? "",
@@ -169,11 +173,11 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
         </div>
         <section className="status-banner" aria-label="Your record">
           <StatusMarks
-            streak={streak.streak}
+            streak={streakCount}
             doneToday={doneToday}
             counts={counts}
             hero
-            onStartStreak={streak.streak <= 0 ? () => onPlay(0) : undefined}
+            onStartStreak={streakCount <= 0 ? () => onPlay(0) : undefined}
           />
         </section>
         <FriendFaces
