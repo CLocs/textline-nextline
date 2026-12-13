@@ -65,6 +65,7 @@ export function sampleFriends(): FriendListItem[] {
       userId: "sample-nico",
       displayName: "Nico Sample",
       streak: 30,
+      doneToday: true,
       avatarAt: null,
       minisPlayed: 40,
       dailiesPlayed: 48,

@@ -16,6 +16,8 @@ export type FriendListItem = {
   displayName: string;
   streak: number;
   avatarAt: string | null;
+  /** True when the friend finished the daily on the viewer's local date. The date itself is never sent. */
+  doneToday: boolean;
 } & PlayCounts;
 
 export type InvitePreview = {
@@ -231,7 +233,15 @@ export async function acceptInvite(
   return { ok: true };
 }
 
-export async function listFriends(db: D1Database, userId: string): Promise<FriendListItem[]> {
+/**
+ * `viewerToday` is the viewer's local date (already validated). Each friend gets only a doneToday
+ * flag against it; finish dates stay on the server.
+ */
+export async function listFriends(
+  db: D1Database,
+  userId: string,
+  viewerToday: string | null = null,
+): Promise<FriendListItem[]> {
   const result = await db
     .prepare(
       `SELECT u.id AS user_id, u.display_name, u.avatar_at AS avatar_at, s.streak AS streak, s.last_completed_on AS last_completed_on
@@ -258,6 +268,7 @@ export async function listFriends(db: D1Database, userId: string): Promise<Frien
       streak: typeof row.streak === "number" ? row.streak : 0,
       lastCompletedOn: row.last_completed_on ?? null,
     }),
+    doneToday: viewerToday != null && row.last_completed_on === viewerToday,
   }));
   const counts = await fetchPlayCountsForUsers(
     db,
