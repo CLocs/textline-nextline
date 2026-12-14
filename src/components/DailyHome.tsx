@@ -199,6 +199,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
             counts={counts}
             hero
             mood={mood}
+            subline={`${answeredCount} of ${DAILY_SIZE} today`}
             onStartStreak={streakCount <= 0 ? () => onPlay(0) : undefined}
           />
         </section>

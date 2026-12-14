@@ -20,6 +20,8 @@ type Props = {
   onStartStreak?: () => void;
   /** Cue's face on the streak card. */
   mood?: CueMood;
+  /** Small muted second line on the streak card, wide screens only (e.g. "2 of 3 today"). */
+  subline?: string;
 };
 
 type Stat = {
@@ -162,6 +164,7 @@ export function StatusMarks({
   hero = false,
   onStartStreak,
   mood = "waiting",
+  subline,
 }: Props) {
   const marksClass = ["status-marks", compact ? "is-compact" : "", hero ? "is-hero" : ""]
     .filter(Boolean)
@@ -170,22 +173,20 @@ export function StatusMarks({
   if (hero) {
     return (
       <div className={marksClass}>
-        <div className="streak-card" data-mood={mood} style={moodStyle(mood)}>
-          <p className="streak-card-count">
-            <StreakTicket count={streak} size={50} bare className="streak-card-ticket" />
-            <span className="streak-card-num" aria-hidden="true">
-              {Math.max(0, streak)}
-            </span>
-          </p>
-          <p className="streak-card-line">
-            {startStreak && mood === "asleep" ? "Cue's waiting for your first line" : cueMoodLine(mood)}
-          </p>
+        <div className={`streak-card${startStreak ? " has-start" : ""}`} data-mood={mood} style={moodStyle(mood)}>
+          <Cue mood={mood} size={72} className="streak-card-cue" />
+          <StreakTicket count={streak} size={100} className="streak-card-ticket" />
+          <div className="streak-card-text">
+            <p className="streak-card-line">
+              {startStreak && mood === "asleep" ? "Cue's waiting for your first line" : cueMoodLine(mood)}
+            </p>
+            {subline ? <p className="streak-card-sub">{subline}</p> : null}
+          </div>
           {startStreak ? (
             <button type="button" className="button primary streak-card-start" onClick={onStartStreak}>
               Start a streak
             </button>
           ) : null}
-          <Cue mood={mood} size={120} className="streak-card-cue" />
         </div>
         <StatTiles counts={counts} />
       </div>
