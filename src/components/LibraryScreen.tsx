@@ -40,9 +40,14 @@ type Props = {
   onPlayMovie: (entry: CatalogEntry) => void;
   onAnswerQuote: (line: DailyLine) => void;
   onAllFriends: () => void;
-  /** Increment from the header to jump Home → full library browse. */
-  browseNonce?: number;
+  /** A header nav click: jump to Home or the full library browse. A new object each click. */
+  navRequest?: LibraryNavRequest;
+  /** Reports which header section the current view belongs to, so the nav can mark it. */
+  onSectionChange?: (section: LibrarySection) => void;
 };
+
+export type LibrarySection = "home" | "browse";
+export type LibraryNavRequest = { level: LibrarySection; nonce: number };
 
 type View =
   | { level: "home" }
@@ -106,7 +111,8 @@ export function LibraryScreen({
   onPlayMovie,
   onAnswerQuote,
   onAllFriends,
-  browseNonce = 0,
+  navRequest,
+  onSectionChange,
 }: Props) {
   const [view, setView] = useState<View>({ level: "home" });
   const [counts, setCounts] = useState<Map<string, number>>(new Map());
@@ -119,8 +125,14 @@ export function LibraryScreen({
   const groups = groupCatalogEntries(entries);
 
   useEffect(() => {
-    if (browseNonce > 0) setView({ level: "browse" });
-  }, [browseNonce]);
+    if (navRequest) setView({ level: navRequest.level });
+  }, [navRequest]);
+
+  const section: LibrarySection =
+    view.level === "browse" || (view.level !== "home" && view.from === "browse") ? "browse" : "home";
+  useEffect(() => {
+    onSectionChange?.(section);
+  }, [section, onSectionChange]);
 
   useEffect(() => {
     let cancelled = false;

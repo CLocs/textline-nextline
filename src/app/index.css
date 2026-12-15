@@ -1938,6 +1938,14 @@ code {
   gap: 0.4rem;
 }
 
+/* The page on screen: a solid ink fill, so it reads as selected and not as a focus ring. */
+.button.ghost.auth-nav-button.is-current,
+.button.ghost.auth-nav-button.is-current:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-raised);
+}
+
 .auth-nav-button svg {
   display: block;
   width: 1.05rem;

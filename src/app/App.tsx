@@ -34,7 +34,7 @@ import {
   setHash,
   type ProfileTab,
 } from "../lib/routing/hash";
-import { LibraryScreen } from "../components/LibraryScreen";
+import { LibraryScreen, type LibraryNavRequest, type LibrarySection } from "../components/LibraryScreen";
 import { FriendsBoard } from "../components/FriendsBoard";
 import { DailyPlayScreen } from "../components/DailyPlayScreen";
 import { SetupScreen } from "../components/SetupScreen";
@@ -43,7 +43,7 @@ import { CompleteScreen } from "../components/CompleteScreen";
 import { CurateScreen } from "../components/CurateScreen";
 import { ParallelPackScreen } from "../components/ParallelPackScreen";
 import { LoginScreen } from "../components/LoginScreen";
-import { AuthBar } from "../components/AuthBar";
+import { AuthBar, type HeaderNav } from "../components/AuthBar";
 import { ProfileScreen } from "../components/ProfileScreen";
 import { CatalogOpsScreen } from "../components/CatalogOpsScreen";
 import { FriendAcceptScreen } from "../components/FriendAcceptScreen";
@@ -115,7 +115,8 @@ export function App() {
   const [chatGroupName, setChatGroupName] = useState<string | undefined>();
   const [chatMode, setChatMode] = useState<"dm" | "group">("dm");
   const [curateFocusLineIndex, setCurateFocusLineIndex] = useState<number | null>(null);
-  const [libraryBrowseNonce, setLibraryBrowseNonce] = useState(0);
+  const [libraryNav, setLibraryNav] = useState<LibraryNavRequest | undefined>(undefined);
+  const [librarySection, setLibrarySection] = useState<LibrarySection>("home");
   const [dailyStart, setDailyStart] = useState(0);
 
   const loginReturnRef = useRef(loginReturn);
@@ -671,7 +672,7 @@ export function App() {
       clearHash();
       return;
     }
-    setLibraryBrowseNonce(0);
+    setLibraryNav((prev) => ({ level: "home", nonce: (prev?.nonce ?? 0) + 1 }));
     setScreen("library");
     setPendingEntry(null);
     setActiveEntry(null);
@@ -782,10 +783,14 @@ export function App() {
   }
 
   function handleBrowseLibrary() {
-    setLibraryBrowseNonce((value) => value + 1);
+    setLibraryNav((prev) => ({ level: "browse", nonce: (prev?.nonce ?? 0) + 1 }));
     setScreen("library");
     clearHash();
   }
+
+  /** Which header nav button names the page on screen, if any. */
+  const activeNav: HeaderNav | undefined =
+    screen === "library" ? librarySection : screen === "search" ? "search" : screen === "ops" ? "catalog" : undefined;
 
   const showCatalog = canViewCatalogOps(user?.email, import.meta.env.DEV);
   /** Read on each render: App re-renders on every screen change, so Cue cheers once the daily is done. */
@@ -823,6 +828,7 @@ export function App() {
             onSearch={handleOpenSearch}
             onBrowseLibrary={handleBrowseLibrary}
             onCatalog={showCatalog ? handleOpenCatalog : undefined}
+            active={activeNav}
           />
         )}
       </header>
@@ -858,7 +864,8 @@ export function App() {
       {showApp && screen === "library" && (
         <LibraryScreen
           entries={entries}
-          browseNonce={libraryBrowseNonce}
+          navRequest={libraryNav}
+          onSectionChange={setLibrarySection}
           onSelect={handlePickEpisode}
           onOpenDm={handleOpenDm}
           onOpenGroup={handleOpenGroupChat}

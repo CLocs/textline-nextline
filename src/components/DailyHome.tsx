@@ -189,9 +189,7 @@ export function DailyHome({ entries, onPlay, onPlayInstant, onPlayMovie, onAnswe
   return (
     <>
       <div className="home-top">
-        <div className="section-header">
-          <h2>Home</h2>
-        </div>
+        <h2 className="sr-only">Home</h2>
         <section className="status-banner" aria-label="Your record">
           <StatusMarks
             streak={streakCount}
