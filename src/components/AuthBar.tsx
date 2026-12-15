@@ -12,7 +12,19 @@ type Props = {
   onSearch?: () => void;
   onBrowseLibrary?: () => void;
   onCatalog?: () => void;
+  /** The nav button for the page on screen; it is drawn filled and marked aria-current. */
+  active?: HeaderNav;
 };
+
+export type HeaderNav = "home" | "search" | "browse" | "catalog";
+
+function navButtonProps(nav: HeaderNav, active: HeaderNav | undefined) {
+  const current = nav === active;
+  return {
+    className: `button ghost auth-nav-button${current ? " is-current" : ""}`,
+    "aria-current": current ? ("page" as const) : undefined,
+  };
+}
 
 function useAccountAvatar(user: AuthUser): string | null {
   const live = isAuthApiEnabled() && !isLocalDevSession();
@@ -50,6 +62,7 @@ export function AuthBar({
   onSearch,
   onBrowseLibrary,
   onCatalog,
+  active,
 }: Props) {
   const unread = useChatsUnreadCount();
   const chatsLabel = `Chats, ${unread} unread`;
@@ -89,13 +102,13 @@ export function AuthBar({
       {hasTools ? (
         <nav className="auth-bar-tools" aria-label="Library">
           {onHome ? (
-            <button type="button" className="button ghost auth-nav-button" aria-label="Home" onClick={onHome}>
+            <button type="button" {...navButtonProps("home", active)} aria-label="Home" onClick={onHome}>
               <Icon name="home" />
               <span className="nav-label">Home</span>
             </button>
           ) : null}
           {onSearch ? (
-            <button type="button" className="button ghost auth-nav-button" aria-label="Search" onClick={onSearch}>
+            <button type="button" {...navButtonProps("search", active)} aria-label="Search" onClick={onSearch}>
               <Icon name="search" />
               <span className="nav-label">Search</span>
             </button>
@@ -103,7 +116,7 @@ export function AuthBar({
           {onBrowseLibrary ? (
             <button
               type="button"
-              className="button ghost auth-nav-button"
+              {...navButtonProps("browse", active)}
               aria-label="Browse full library"
               onClick={onBrowseLibrary}
             >
@@ -112,7 +125,7 @@ export function AuthBar({
             </button>
           ) : null}
           {onCatalog ? (
-            <button type="button" className="button ghost auth-nav-button" aria-label="Catalog" onClick={onCatalog}>
+            <button type="button" {...navButtonProps("catalog", active)} aria-label="Catalog" onClick={onCatalog}>
               <Icon name="catalog" />
               <span className="nav-label">Catalog</span>
             </button>
