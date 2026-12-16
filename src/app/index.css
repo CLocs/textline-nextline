@@ -785,27 +785,36 @@ button {
   right: -0.3rem;
 }
 
-/* Home streak card: the Android tile on the web. Colors come from CUE_MOOD_COLORS via --mood-bg/--mood-ink. */
-.streak-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  width: 50%;
-  min-width: 16rem;
-  padding: 0.9rem 1.1rem 0.75rem;
-  border-radius: 22px;
-  background: var(--mood-bg, #1e3a4c);
-  color: var(--mood-ink, #fff);
-  box-shadow: var(--shadow);
-  text-align: center;
+/* Home streak card: the Android tile as a banner, one stat tile tall. Colors come from CUE_MOOD_COLORS via --mood-bg/--mood-ink. */
+.status-marks.is-hero {
+  --stat-tile-h: 6.125rem;
 }
 
-.streak-card-count {
+.status-marks.is-hero .stat-tiles,
+.status-marks.is-hero .streak-card {
+  width: 100%;
+}
+
+.status-marks.is-hero .stat-tile {
+  min-height: var(--stat-tile-h);
+}
+
+.streak-card {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  height: var(--stat-tile-h, 6.125rem);
+  padding: 0 1rem 0 0.6rem;
+  border-radius: 12px;
+  background: var(--mood-bg, #1e3a4c);
+  color: var(--mood-ink, #fff);
+  overflow: hidden;
+}
+
+.streak-card-cue {
+  display: block;
+  flex: none;
 }
 
 .streak-card-ticket {
@@ -815,28 +824,27 @@ button {
   filter: drop-shadow(0 0 1px rgb(255 255 255 / 85%));
 }
 
-.streak-card-num {
-  font-family: Roboto, "Segoe UI", system-ui, sans-serif;
-  font-size: 2.6rem;
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+.streak-card-text {
+  flex: 1;
+  min-width: 0;
 }
 
 .streak-card-line {
   margin: 0;
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.25;
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.2;
 }
 
-.streak-card-cue {
-  display: block;
-  flex: none;
-  margin-top: 0.25rem;
+.streak-card-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.8;
 }
 
 .streak-card-start {
+  flex: none;
   white-space: nowrap;
 }
 
@@ -3333,8 +3341,38 @@ code {
   }
 
   .streak-card {
-    width: 100%;
+    gap: 0.5rem;
+    padding: 0 0.6rem 0 0.4rem;
+  }
+
+  .streak-card-cue {
+    width: 56px;
+    height: 56px;
+  }
+
+  .streak-card-ticket {
+    width: 76px;
+    height: auto;
+  }
+
+  .streak-card-line {
+    font-size: 1.02rem;
+  }
+
+  .streak-card-sub {
+    display: none;
+  }
+
+  /* No room for the line beside the button: the button says it. */
+  .streak-card.has-start .streak-card-text {
+    display: none;
+  }
+
+  .streak-card-start {
+    flex: 1;
     min-width: 0;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.9rem;
   }
 
   .auth-bar-tools,

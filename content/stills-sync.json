@@ -127,6 +127,36 @@
     "durationSec": 9922.09,
     "note": "720p 23.976 ~2:45:22. Skipped remux. User confirmed scale 1. All 44 D1 stars extracted and pushed to R2."
   },
+  "dune-2021": {
+    "offsetMs": 0,
+    "timeScale": 1,
+    "encode": "mp4-h264-25fps",
+    "source": "H:\\videos\\movies\\Dune (2021).mp4",
+    "fps": 25,
+    "durationSec": 8936.16,
+    "seek": "start",
+    "lineOffsets": {},
+    "handful": [102, 187, 941],
+    "methodId": "zero",
+    "triedMethods": ["zero"],
+    "note": "25 fps, but the SRT matches the file. Caladan with Leto (102), the Gom Jabbar (187), and Chani at the end (941). Not a 0.96 PAL slip.",
+    "syncedAt": "2026-12-15T23:50:00.000Z"
+  },
+  "dune-part-two-2024": {
+    "offsetMs": 0,
+    "timeScale": 1,
+    "encode": "mp4-h264-23976",
+    "source": "H:\\videos\\movies\\Dune Part Two (2024).mp4",
+    "fps": 23.976,
+    "durationSec": 9947.02,
+    "seek": "start",
+    "lineOffsets": {},
+    "handful": [36, 477, 1062],
+    "methodId": "zero",
+    "triedMethods": ["zero"],
+    "note": "23.976 and the runtime matches the SRT. Filthy water (36) is Stilgar in that desert fight, the Feyd line (477) is the Reverend Mother, and The Holy War begins (1062) is Irulan at the end rather than the credits.",
+    "syncedAt": "2026-12-15T23:50:00.000Z"
+  },
   "batman-begins-2005": {
     "offsetMs": 0,
     "encode": "mp4-h264-23976",
