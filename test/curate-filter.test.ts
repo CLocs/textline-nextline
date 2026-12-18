@@ -6,7 +6,7 @@ describe("curateLineMatchesQuery", () => {
     expect(curateLineMatchesQuery("Get down!", ["FBI! Don't move!"], "fbi", false)).toBe(true);
   });
 
-  it("ignores previous lines while Sync is on", () => {
+  it("ignores previous lines when they are hidden", () => {
     expect(curateLineMatchesQuery("Get down!", ["FBI! Don't move!"], "fbi", true)).toBe(false);
     expect(curateLineMatchesQuery("FBI! Don't move!", ["Get down!"], "fbi", true)).toBe(true);
   });
