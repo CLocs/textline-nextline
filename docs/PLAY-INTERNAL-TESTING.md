@@ -111,7 +111,7 @@ These go in Play Console under Policy, then App content. Answer honestly. Film d
 | Shares user location | No |
 | Digital purchases | No |
 | News, health, financial, or government app | No |
-| Exact alarms, if asked | Used for the 10:00 PM and 11:30 PM streak reminders, which the user turns on |
+| Exact alarms, if asked | Used for the noon, 10:00 PM, and 11:30 PM streak reminders, which the user turns on |
 
 ### Data safety (not needed yet)
 

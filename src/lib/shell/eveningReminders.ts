@@ -1,12 +1,15 @@
 import { todayIso } from "../game/dailyPick.js";
 
-/** Stable ids so a later sync can cancel the same two alarms. */
+/** Stable ids so a later sync can cancel the same alarms. */
+export const NOON_REMINDER_ID = 10012;
 export const TEN_PM_REMINDER_ID = 10022;
 export const ELEVEN_THIRTY_REMINDER_ID = 10023;
 
 const OPEN_BODY = "Today's three quotes are still open.";
+const WAITING_BODY = "Today's three quotes are waiting.";
 
 const SLOTS = [
+  { id: NOON_REMINDER_ID, hour: 12, minute: 0, title: "Today's three quotes", body: WAITING_BODY },
   { id: TEN_PM_REMINDER_ID, hour: 22, minute: 0, title: "2 hours left", body: OPEN_BODY },
   { id: ELEVEN_THIRTY_REMINDER_ID, hour: 23, minute: 30, title: "30 minutes left", body: OPEN_BODY },
 ] as const;
@@ -24,14 +27,25 @@ export type ReminderSync = {
   notifications: EveningReminder[];
 };
 
-function atLocal(now: Date, hour: number, minute: number): Date {
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute, 0, 0);
+function atLocal(now: Date, hour: number, minute: number, dayOffset = 0): Date {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayOffset, hour, minute, 0, 0);
+}
+
+function slotsOn(now: Date, dayOffset: number): EveningReminder[] {
+  return SLOTS.map((slot) => ({
+    id: slot.id,
+    title: slot.title,
+    body: slot.body,
+    at: atLocal(now, slot.hour, slot.minute, dayOffset),
+  })).filter((item) => item.at.getTime() > now.getTime());
 }
 
 /**
- * Whether to schedule, the two local times, and cancel when today is done.
- * An empty `notifications` list means cancel only. Times that have already
- * passed today are left out. The Android shell schedules this list as-is.
+ * Whether to schedule, the local times, and what to do when today is done.
+ * Signed out cancels. An open day schedules today's remaining times.
+ * A finished day, or an open day whose times have all passed, schedules tomorrow
+ * so a streak finished in one sitting can still notify the next noon.
+ * The Android shell schedules this list as-is.
  * The shell's page read mirrors these same rules until the loaded site calls the bridge.
  */
 export function reminderSync(input: {
@@ -40,14 +54,10 @@ export function reminderSync(input: {
   lastCompletedOn: string | null;
 }): ReminderSync {
   const cancelIds = SLOTS.map((slot) => slot.id);
+  if (!input.signedIn) return { cancelIds, notifications: [] };
   const done = (input.lastCompletedOn ?? "").trim() === todayIso(input.now);
-  if (!input.signedIn || done) return { cancelIds, notifications: [] };
-  const notifications = SLOTS.map((slot) => ({
-    id: slot.id,
-    title: slot.title,
-    body: slot.body,
-    at: atLocal(input.now, slot.hour, slot.minute),
-  })).filter((item) => item.at.getTime() > input.now.getTime());
+  const today = done ? [] : slotsOn(input.now, 0);
+  const notifications = today.length > 0 ? today : slotsOn(input.now, 1);
   return { cancelIds, notifications };
 }
 

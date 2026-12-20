@@ -70,7 +70,7 @@ type NativeWindow = Window & {
   Capacitor?: { isNativePlatform?: () => boolean };
 };
 
-/** No-op in the browser and the PWA. The Android shell writes the tile and reschedules the evening reminders. */
+/** No-op in the browser and the PWA. The Android shell writes the tile and reschedules the daily reminders. */
 export async function pushHomeTile(tile: HomeTile): Promise<void> {
   if (typeof window === "undefined") return;
   const native = (window as NativeWindow).Capacitor;

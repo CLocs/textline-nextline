@@ -28,11 +28,12 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Schedules and cancels the two evening reminders. The decision of whether to
+ * Schedules and cancels the daily reminders. The decision of whether to
  * schedule lives in eveningReminders.ts. This class also mirrors that decision
  * for the shell's page read, before the loaded site calls the bridge.
  */
 final class ReminderScheduler {
+    static final int NOON_ID = 10012;
     static final int TEN_PM_ID = 10022;
     static final int ELEVEN_THIRTY_ID = 10023;
     static final String ACTION = "com.textlinenextline.app.REMINDER";
@@ -42,6 +43,7 @@ final class ReminderScheduler {
     private static final String ASKED = "asked";
     private static final String CHANNEL = "streak";
     private static final String BODY = "Today's three quotes are still open.";
+    private static final String WAITING_BODY = "Today's three quotes are waiting.";
     private static final int REQUEST_CODE = 44122;
     private static final long JS_SYNC_WINDOW_MS = 15_000;
 
@@ -81,14 +83,17 @@ final class ReminderScheduler {
     }
 
     /**
-     * Same rules as reminderSync in eveningReminders.ts: signed out or done today
-     * cancels; otherwise 10:00 PM and 11:30 PM local, skipping times already past.
+     * Same rules as reminderSync in eveningReminders.ts: signed out cancels;
+     * an open day schedules today's remaining noon, 10:00 PM, and 11:30 PM;
+     * a finished day, or an open day whose times have all passed, schedules tomorrow.
      */
     static List<Reminder> plan(boolean signedIn, String lastCompletedOn, Calendar now) {
         List<Reminder> list = new ArrayList<>();
-        if (!signedIn || doneToday(lastCompletedOn, now)) return list;
-        addIfFuture(list, now, TEN_PM_ID, 22, 0, "2 hours left");
-        addIfFuture(list, now, ELEVEN_THIRTY_ID, 23, 30, "30 minutes left");
+        if (!signedIn) return list;
+        if (!doneToday(lastCompletedOn, now)) {
+            addDay(list, now, 0);
+        }
+        if (list.isEmpty()) addDay(list, now, 1);
         return list;
     }
 
@@ -171,7 +176,7 @@ final class ReminderScheduler {
             .setAutoCancel(true)
             .setCategory(Notification.CATEGORY_REMINDER)
             .setContentIntent(content);
-        Bitmap cue = cueBitmap(context, id == ELEVEN_THIRTY_ID ? R.drawable.cue_urgent : R.drawable.cue_worried);
+        Bitmap cue = cueBitmap(context, cueIcon(id));
         if (cue != null) builder.setLargeIcon(cue);
         Notification notification = builder.build();
         try {
@@ -181,7 +186,13 @@ final class ReminderScheduler {
         }
     }
 
-    /** Cue as the large icon: worried at 22:00, urgent at 23:30. A failure leaves the plain notification. */
+    /** Cue as the large icon: waiting at noon, worried at 22:00, urgent at 23:30. A failure leaves the plain notification. */
+    private static int cueIcon(int id) {
+        if (id == NOON_ID) return R.drawable.cue_waiting;
+        if (id == ELEVEN_THIRTY_ID) return R.drawable.cue_urgent;
+        return R.drawable.cue_worried;
+    }
+
     private static Bitmap cueBitmap(Context context, int resId) {
         try {
             Drawable drawable = context.getDrawable(resId);
@@ -258,7 +269,7 @@ final class ReminderScheduler {
             "Streak",
             NotificationManager.IMPORTANCE_HIGH
         );
-        channel.setDescription("Evening reminders before the day ends.");
+        channel.setDescription("Reminders while today's three quotes are still open.");
         notes.createNotificationChannel(channel);
     }
 
@@ -286,21 +297,30 @@ final class ReminderScheduler {
         );
     }
 
+    private static void addDay(List<Reminder> list, Calendar now, int dayOffset) {
+        addIfFuture(list, now, dayOffset, NOON_ID, 12, 0, "Today's three quotes", WAITING_BODY);
+        addIfFuture(list, now, dayOffset, TEN_PM_ID, 22, 0, "2 hours left", BODY);
+        addIfFuture(list, now, dayOffset, ELEVEN_THIRTY_ID, 23, 30, "30 minutes left", BODY);
+    }
+
     private static void addIfFuture(
         List<Reminder> list,
         Calendar now,
+        int dayOffset,
         int id,
         int hour,
         int minute,
-        String title
+        String title,
+        String body
     ) {
         Calendar at = (Calendar) now.clone();
+        at.add(Calendar.DATE, dayOffset);
         at.set(Calendar.HOUR_OF_DAY, hour);
         at.set(Calendar.MINUTE, minute);
         at.set(Calendar.SECOND, 0);
         at.set(Calendar.MILLISECOND, 0);
         if (at.getTimeInMillis() <= now.getTimeInMillis()) return;
-        list.add(new Reminder(id, title, BODY, at.getTimeInMillis()));
+        list.add(new Reminder(id, title, body, at.getTimeInMillis()));
     }
 
     private static String lastCompleted(String streakJson) {
@@ -317,6 +337,7 @@ final class ReminderScheduler {
 
     private static List<Integer> defaultCancelIds() {
         List<Integer> ids = new ArrayList<>();
+        ids.add(NOON_ID);
         ids.add(TEN_PM_ID);
         ids.add(ELEVEN_THIRTY_ID);
         return ids;
