@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T07:27:31.578Z",
+  "updatedAt": "2026-12-18T01:31:01.699Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -6418,6 +6418,16 @@
       "importedAt": "2026-09-20T22:13:34.528Z",
       "meta": {
         "year": 2005
+      }
+    },
+    {
+      "id": "wildwood-2026",
+      "title": "Wildwood (2026)",
+      "lineCount": 1467,
+      "sourceFilename": "Wildwood.2026.eng.srt",
+      "importedAt": "2026-12-18T01:31:01.694Z",
+      "meta": {
+        "year": 2026
       }
     },
     {
