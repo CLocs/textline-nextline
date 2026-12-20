@@ -98,6 +98,9 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   const [starredCount, setStarredCount] = useState(() => getStarsForTitle(entry.id).length);
   const [starredOnly, setStarredOnly] = useState(false);
   const [showPreviousLines, setShowPreviousLines] = useState(true);
+  const showPreviousLinesRef = useRef(true);
+  const linesBeforeSyncRef = useRef<boolean | null>(null);
+  showPreviousLinesRef.current = showPreviousLines;
   const [showStills, setShowStills] = useState(false);
   const [query, setQuery] = useState("");
   const [revision, setRevision] = useState(0);
@@ -163,6 +166,10 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
     setPackMsg(null);
     packSelectAnchorRef.current = null;
     setSyncPhase({ kind: "idle" });
+    if (linesBeforeSyncRef.current !== null) {
+      setShowPreviousLines(linesBeforeSyncRef.current);
+      linesBeforeSyncRef.current = null;
+    }
     setSyncMessage(null);
     setSyncHint(null);
     setHeardPreview("");
@@ -248,8 +255,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   const sizeMapRef = useRef(new Map<number, number>());
   const prevOffsetsRef = useRef<number[] | null>(null);
   const syncing = syncPhase.kind !== "idle";
-  const showLeadIn = showPreviousLines && !syncing;
-  const layoutKey = `${entry.id}:${showLeadIn ? 1 : 0}:${showStills ? 1 : 0}:${query.trim() ? 1 : 0}`;
+  const layoutKey = `${entry.id}:${showPreviousLines ? 1 : 0}:${showStills ? 1 : 0}:${query.trim() ? 1 : 0}`;
   const layoutKeyRef = useRef(layoutKey);
   if (layoutKeyRef.current !== layoutKey) {
     layoutKeyRef.current = layoutKey;
@@ -269,10 +275,10 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
         line?.text ?? "",
         leadInForPrompt(title, lineIndex).map((lead) => lead.text),
         query,
-        syncing,
+        syncing && !showPreviousLines,
       );
     });
-  }, [title, promptIndices, starredOnly, query, starSets, syncing]);
+  }, [title, promptIndices, starredOnly, query, starSets, syncing, showPreviousLines]);
 
   const handleRowHeight = useCallback((lineIndex: number, height: number) => {
     if (sizeMapRef.current.get(lineIndex) === height) return;
@@ -293,7 +299,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   }, [filteredIndices.length]);
 
   const offsets = useMemo(() => {
-    const base = showLeadIn ? ROW_ESTIMATE_WITH_PREV : ROW_ESTIMATE;
+    const base = showPreviousLines ? ROW_ESTIMATE_WITH_PREV : ROW_ESTIMATE;
     const stillExtra = ROW_ESTIMATE_WITH_STILL - ROW_ESTIMATE;
     const sizes = filteredIndices.map((lineIndex) => {
       const measured = sizeMapRef.current.get(lineIndex);
@@ -301,7 +307,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
       return showStills && sceneFrames.has(lineIndex) ? base + stillExtra : base;
     });
     return offsetsForSizes(sizes, VIRTUAL_LIST_GAP);
-  }, [filteredIndices, showLeadIn, showStills, sceneFrames, sizeRev]);
+  }, [filteredIndices, showPreviousLines, showStills, sceneFrames, sizeRev]);
 
   const totalSize = offsets[filteredIndices.length] ?? 0;
   const listSnapshotRef = useRef({ indices: filteredIndices, offsets });
@@ -532,11 +538,24 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
       onError: (message) => {
         stopListening();
         setSyncHint(null);
+        restorePreviousLines();
         setSyncPhase({ kind: "idle" });
         syncPhaseRef.current = { kind: "idle" };
         setSyncMessage(message);
       },
     });
+  }
+
+  function defaultPreviousLinesOff() {
+    if (syncPhaseRef.current.kind !== "idle" || linesBeforeSyncRef.current !== null) return;
+    linesBeforeSyncRef.current = showPreviousLinesRef.current;
+    setShowPreviousLines(false);
+  }
+
+  function restorePreviousLines() {
+    if (linesBeforeSyncRef.current === null) return;
+    setShowPreviousLines(linesBeforeSyncRef.current);
+    linesBeforeSyncRef.current = null;
   }
 
   function beginListening() {
@@ -559,6 +578,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
       setSyncMessage("This browser has no speech recognition. Open this page in Chrome.");
       return;
     }
+    defaultPreviousLinesOff();
     const listening = { kind: "listening" as const };
     syncPhaseRef.current = listening;
     setSyncPhase(listening);
@@ -583,6 +603,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   function startHere(lineIndex: number) {
     const line = title ? getLine(title, lineIndex) : undefined;
     if (!line) return;
+    defaultPreviousLinesOff();
     window.clearTimeout(hintTimerRef.current);
     setSyncHint(null);
     setSyncMessage(null);
@@ -864,8 +885,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
         <label className="curate-filter">
           <input
             type="checkbox"
-            checked={showLeadIn}
-            disabled={syncing}
+            checked={showPreviousLines}
             onChange={(event) => setShowPreviousLines(event.target.checked)}
           />
           Previous lines
@@ -889,6 +909,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
             if (syncPhase.kind === "listening" || syncPhase.kind === "tracking") {
               stopListening();
               const next = syncPhase.kind === "tracking" ? { kind: "held" as const } : { kind: "idle" as const };
+              if (next.kind === "idle") restorePreviousLines();
               syncPhaseRef.current = next;
               setSyncPhase(next);
               setSyncHint(null);
@@ -1141,7 +1162,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                       />
                     ) : null}
                     <span className="curate-line-index">Line {lineIndex + 1}</span>
-                    {showLeadIn &&
+                    {showPreviousLines &&
                       leadInForPrompt(title, lineIndex).map((lead) => (
                         <p key={lead.lineIndex} className="curate-lead-in">
                           {lead.text}
