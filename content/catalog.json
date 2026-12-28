@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T01:31:01.699Z",
+  "updatedAt": "2026-12-28T03:58:47.247Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -70,6 +70,16 @@
       "importedAt": "2026-09-13T03:48:37.724Z",
       "meta": {
         "year": 2005
+      }
+    },
+    {
+      "id": "behind-the-candelabra-2013",
+      "title": "Behind the Candelabra (2013)",
+      "lineCount": 1486,
+      "sourceFilename": "Behind.the.Candelabra.2013.eng.srt",
+      "importedAt": "2026-12-28T03:58:47.242Z",
+      "meta": {
+        "year": 2013
       }
     },
     {
