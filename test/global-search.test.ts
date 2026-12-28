@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CatalogEntry, Title } from "../src/types/content.js";
 import {
+  buildSearchIndex,
   popularKey,
   searchCatalog,
   tokenizeQuery,
@@ -92,6 +93,55 @@ describe("searchCatalog", () => {
       "homer:2",
       "oceans:0",
     ]);
+  });
+
+  describe("query words split between the title and the line", () => {
+    const lineKeys = (query: string, extra: Partial<Parameters<typeof searchCatalog>[0]> = {}) => {
+      const options = { query, mode: "popular" as const, entries, resolveTitle, ...extra };
+      const live = searchCatalog(options);
+      const indexed = searchCatalog({ ...options, index: buildSearchIndex(entries, resolveTitle) });
+      expect(indexed).toEqual(live);
+      return live.lines.map((hit) => `${hit.titleId}:${hit.lineIndex}`);
+    };
+
+    it("finds a line by a word from it plus a word from its title", () => {
+      expect(lineKeys("watch ocean")).toEqual(["oceans:0"]);
+      expect(lineKeys("simpsons watch")).toEqual(["homer:2"]);
+    });
+
+    it("accepts the title with or without its apostrophe, and numbers as digits", () => {
+      expect(lineKeys("watch oceans 13")).toEqual(["oceans:0"]);
+      expect(lineKeys("watch ocean's thirteen")).toEqual(["oceans:0"]);
+    });
+
+    it("does not list a title's lines when the query is only the title", () => {
+      expect(lineKeys("oceans 13")).toEqual([]);
+    });
+
+    it("does not treat a common word as naming a title", () => {
+      expect(lineKeys("the boring")).toEqual([]);
+    });
+
+    it("puts lines holding every word ahead of split matches", () => {
+      const popularCounts = new Map([[popularKey("homer", 0), 9]]);
+      const withHomer: Record<string, Title> = {
+        ...titles,
+        oceans: title("oceans", "Ocean's Thirteen (2007)", ["Homer is not going."]),
+      };
+      expect(
+        searchCatalog({
+          query: "homer going",
+          mode: "popular",
+          entries,
+          resolveTitle: (id) => withHomer[id],
+          popularCounts,
+        }).lines.map((hit) => `${hit.titleId}:${hit.lineIndex}`),
+      ).toEqual(["oceans:0", "homer:0"]);
+    });
+
+    it("still limits mine mode to starred lines", () => {
+      expect(lineKeys("watch ocean", { mode: "mine", isStarred: () => false })).toEqual([]);
+    });
   });
 
   it("filters to starred lines in mine mode", () => {

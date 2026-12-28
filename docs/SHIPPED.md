@@ -471,7 +471,7 @@ Chat send, profile shelf, search filter, and seed backfill stay parked — [ROAD
 
 **In:**
 
-1. **`#/search` + Search in the Home header** — query matches **line text** and **title labels** (movie name / show · episode) across the eager catalog.
+1. **`#/search` + Search in the Home header** — query matches **line text** and **title labels** (movie name / show · episode) across the eager catalog. The words can be split between the two: `hope ocean` finds “Let's just hope for the best…” in Oceans Thirteen. Lines holding every word come first.
 2. **Popular | Starred by me** — default Popular ranks by crowd counts from `GET /api/stars/popular-global`; Mine filters to personal stars (local + synced).
 3. **Results** — Titles section, then Lines (title + snip). Empty query browses popular / your stars.
 4. **Open** — tap a title → Setup for that title; tap a line → Curate scrolled to that index.

@@ -65,6 +65,63 @@ function matchesTokens(hay: string, tokens: string[]): boolean {
   return tokens.every((token) => hay.includes(token));
 }
 
+/** Too common to say which movie is meant: "the" alone should not pull in every "The ..." title. */
+const WEAK_TITLE_WORDS = new Set(
+  (
+    "a an and are as at be but by do for from get go good got have he her him his how i i'm in is it " +
+    "it's just know like me my no not of off on one or our out she so that that's the their them they " +
+    "this to us was we what when who will with you you're your"
+  ).split(" "),
+);
+
+const NUMBER_WORDS = (
+  "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen " +
+  "sixteen seventeen eighteen nineteen twenty"
+).split(" ");
+
+/** Same word however it is typed: "ocean's" is "oceans", "13" is "thirteen". */
+function titleWord(word: string): string {
+  const bare = word.replace(/'/g, "");
+  return /^\d{1,2}$/.test(bare) ? (NUMBER_WORDS[Number(bare)] ?? bare) : bare;
+}
+
+function titleWords(titleHay: string): string[] {
+  return titleHay.split(" ").map(titleWord);
+}
+
+/** Whole word, or the start of one from three letters up ("ocean" finds "Oceans"). */
+function namesTitle(token: string, words: string[]): boolean {
+  const wanted = titleWord(token);
+  if (!wanted) return false;
+  const prefixOk = wanted.length >= 3 && !/^\d+$/.test(wanted);
+  return words.some((word) => word === wanted || (prefixOk && word.startsWith(wanted)));
+}
+
+type TitleMatch = {
+  /** Every query word is in the title. */
+  whole: boolean;
+  /**
+   * Words the line still has to contain once the title has used up its own.
+   * Null when the title names none of the query, or all of it.
+   */
+  rest: string[] | null;
+};
+
+function matchTitle(titleHay: string, tokens: string[]): TitleMatch {
+  const words = titleWords(titleHay);
+  const rest = tokens.filter((token) => !namesTitle(token, words));
+  const whole = rest.length === 0 || matchesTokens(titleHay, tokens);
+  const named = tokens.some((token) => !WEAK_TITLE_WORDS.has(token) && !rest.includes(token));
+  return { whole, rest: named && rest.length > 0 ? rest : null };
+}
+
+/** "text": the line has every word. "mixed": the title supplies some of them. */
+function matchLine(lineHay: string, tokens: string[], title: TitleMatch | undefined) {
+  if (matchesTokens(lineHay, tokens)) return "text";
+  if (title?.rest && matchesTokens(lineHay, title.rest)) return "mixed";
+  return null;
+}
+
 export type GlobalSearchOptions = {
   query: string;
   mode: "popular" | "mine";
@@ -237,6 +294,8 @@ function searchWithIndex(input: {
 }): GlobalSearchResult {
   const titleHits: SearchTitleHit[] = [];
   const lineHits: SearchLineHit[] = [];
+  const mixedHits: SearchLineHit[] = [];
+  const titleMatches = new Map<string, TitleMatch>();
   let starredTitleIds: Set<string> | null = null;
   if (input.mode === "mine") {
     starredTitleIds = new Set<string>();
@@ -253,7 +312,9 @@ function searchWithIndex(input: {
   }
 
   for (const row of input.index.titles) {
-    if (!matchesTokens(row.hay, input.tokens)) continue;
+    const match = matchTitle(row.hay, input.tokens);
+    titleMatches.set(row.titleId, match);
+    if (!match.whole) continue;
     if (starredTitleIds && !starredTitleIds.has(row.titleId)) continue;
     titleHits.push({ titleId: row.titleId, label: row.label });
   }
@@ -261,8 +322,9 @@ function searchWithIndex(input: {
   for (const row of input.index.lines) {
     const starred = input.isStarred(row.titleId, row.lineIndex);
     if (input.mode === "mine" && !starred) continue;
-    if (!matchesTokens(row.hay, input.tokens)) continue;
-    lineHits.push({
+    const match = matchLine(row.hay, input.tokens, titleMatches.get(row.titleId));
+    if (!match) continue;
+    (match === "text" ? lineHits : mixedHits).push({
       titleId: row.titleId,
       label: row.label,
       lineIndex: row.lineIndex,
@@ -273,11 +335,12 @@ function searchWithIndex(input: {
   }
 
   sortLineHits(lineHits, input.mode);
+  sortLineHits(mixedHits, input.mode);
   titleHits.sort((a, b) => a.label.localeCompare(b.label));
 
   return {
     titles: titleHits.slice(0, input.titleCap),
-    lines: lineHits.slice(0, input.lineCap),
+    lines: [...lineHits, ...mixedHits].slice(0, input.lineCap),
   };
 }
 
@@ -293,12 +356,13 @@ function searchLive(input: {
 }): GlobalSearchResult {
   const titleHits: SearchTitleHit[] = [];
   const lineHits: SearchLineHit[] = [];
+  const mixedHits: SearchLineHit[] = [];
 
   for (const entry of input.entries) {
     const label = catalogLabel(entry);
-    const titleMatches = matchesTokens(normalize(label), input.tokens);
+    const titleMatch = matchTitle(normalize(label), input.tokens);
 
-    if (titleMatches) {
+    if (titleMatch.whole) {
       if (input.mode === "mine") {
         const title = input.resolveTitle(entry.id);
         const hasStar =
@@ -317,9 +381,10 @@ function searchLive(input: {
       if (!isPlayableLine(line)) continue;
       const starred = input.isStarred(entry.id, line.index);
       if (input.mode === "mine" && !starred) continue;
-      if (!matchesTokens(normalize(line.text), input.tokens)) continue;
+      const match = matchLine(normalize(line.text), input.tokens, titleMatch);
+      if (!match) continue;
 
-      lineHits.push({
+      (match === "text" ? lineHits : mixedHits).push({
         titleId: entry.id,
         label,
         lineIndex: line.index,
@@ -331,11 +396,12 @@ function searchLive(input: {
   }
 
   sortLineHits(lineHits, input.mode);
+  sortLineHits(mixedHits, input.mode);
   titleHits.sort((a, b) => a.label.localeCompare(b.label));
 
   return {
     titles: titleHits.slice(0, input.titleCap),
-    lines: lineHits.slice(0, input.lineCap),
+    lines: [...lineHits, ...mixedHits].slice(0, input.lineCap),
   };
 }
 

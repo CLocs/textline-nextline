@@ -130,7 +130,7 @@ export function SearchScreen({ entries, onBack, onOpenTitle, onOpenLine }: Props
 
       <div className="section-header">
         <h2>Search</h2>
-        <p className="muted">Find a title or line across the catalog.</p>
+        <p className="muted">Find a title or line, or mix the two: “hope ocean”.</p>
       </div>
 
       <div className="search-toolbar">
