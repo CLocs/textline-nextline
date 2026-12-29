@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T03:23:05.469Z",
-  "seed": "likes \u222a ratings>=4.5",
+  "updatedAt": "2026-12-29T03:23:29.140Z",
+  "seed": "likes ∪ ratings>=4.5",
   "films": [
     {
       "title": "Duck Soup",
@@ -788,7 +788,7 @@
       "imported": true
     },
     {
-      "title": "Star Wars: Episode I \u2013 The Phantom Menace",
+      "title": "Star Wars: Episode I – The Phantom Menace",
       "year": 1999,
       "letterboxdUri": "https://boxd.it/27Vc",
       "liked": false,
@@ -1278,7 +1278,7 @@
       "imported": false
     },
     {
-      "title": "Star Wars: Episode III \u2013\u00a0Revenge of the Sith",
+      "title": "Star Wars: Episode III – Revenge of the Sith",
       "year": 2005,
       "letterboxdUri": "https://boxd.it/27US",
       "liked": false,
@@ -3112,7 +3112,7 @@
       "imported": false
     },
     {
-      "title": "Mission: Impossible \u2013 Dead Reckoning",
+      "title": "Mission: Impossible – Dead Reckoning",
       "year": 2023,
       "letterboxdUri": "https://boxd.it/l7zS",
       "liked": false,
@@ -3490,7 +3490,7 @@
       "imported": false
     },
     {
-      "title": "Chainsaw Man \u2013 The Movie: Reze Arc",
+      "title": "Chainsaw Man – The Movie: Reze Arc",
       "year": 2025,
       "letterboxdUri": "https://boxd.it/Kgyu",
       "liked": false,
@@ -3616,7 +3616,7 @@
       "imported": false
     },
     {
-      "title": "Mission: Impossible \u2013 The Final Reckoning",
+      "title": "Mission: Impossible – The Final Reckoning",
       "year": 2025,
       "letterboxdUri": "https://boxd.it/l7A2",
       "liked": false,
