@@ -537,7 +537,8 @@ Players can ask for a movie we don’t have. Letterboxd connect can do that late
 
 **Goal:** Keep what was said about one line. Plan: [W2G.md](W2G.md). Procedure: [line-notes](../.cursor/skills/line-notes/SKILL.md).
 
-- [x] **Typed note** — on a starred or quoted line, shown in Curate, stored in this browser. There is no notes table.
+- [x] **Typed note** — on a starred or quoted line, shown in Curate. First stored in this browser only.
+- [x] **Notes in the cloud** — saved to the account in D1 `line_notes`. Notes a browser already had upload the first time it opens the site signed in. How: [W2G.md](W2G.md#where-a-typed-note-is-saved).
 
 Still later, one at a time: HeyPocket, the Sync mic note, speakers, and a pointer at another line. See [ROADMAP.md](ROADMAP.md#211-line-notes).
 

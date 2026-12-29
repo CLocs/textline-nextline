@@ -2603,8 +2603,27 @@ code {
   fill: color-mix(in srgb, var(--muted) 45%, var(--surface));
 }
 
+.line-notes-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.line-notes-status p {
+  margin: 0;
+}
+
+.curate-note-unsaved {
+  margin: 0.15rem 0 0;
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
 .curate-note-text {
   margin: 0;
+  white-space: pre-line;
   color: var(--muted);
   font-size: 0.92rem;
 }

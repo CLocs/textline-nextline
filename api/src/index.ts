@@ -71,6 +71,13 @@ import {
   revokeLineEdit,
   submitLineEdit,
 } from "./lineEdits.js";
+import {
+  deleteLineNote,
+  fetchMyLineNotes,
+  parseLineNoteBody,
+  parseLineNoteKey,
+  putLineNote,
+} from "./lineNotes.js";
 import { listTitleRequests, rememberFilms, requestFilm, searchTmdbMovies } from "./titleRequests.js";
 import {
   fetchDailyStreak,
@@ -1062,6 +1069,42 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
         await deleteQuote(env.DB, sessionUser.id, parsed.titleId, parsed.lineIndex);
       }
       return jsonResponse({ ok: true }, 200, origin, allowed);
+    }
+
+    return errorResponse("Not found", 404, origin, allowed);
+  }
+
+  // --- Line notes (private to the author) ---
+  if (pathname.startsWith("/api/notes")) {
+    const user = await requireUser(request, env, origin, allowed);
+    if (user instanceof Response) return user;
+
+    if (request.method === "GET" && pathname === "/api/notes/mine") {
+      const notes = await fetchMyLineNotes(env.DB, user.id);
+      return jsonResponse({ notes }, 200, origin, allowed);
+    }
+
+    if ((request.method === "PUT" || request.method === "DELETE") && pathname === "/api/notes") {
+      const body = await readJson(request);
+      let result;
+      if (request.method === "PUT") {
+        const note = parseLineNoteBody(body);
+        if (!note) return errorResponse("Invalid note", 400, origin, allowed);
+        result = await putLineNote(env.DB, user.id, note);
+      } else {
+        const key = parseLineNoteKey(body);
+        if (!key) return errorResponse("Invalid note", 400, origin, allowed);
+        result = await deleteLineNote(env.DB, user.id, key);
+      }
+      if (!result.ok) {
+        return jsonResponse(
+          { error: "This note changed on another device", note: result.note },
+          409,
+          origin,
+          allowed,
+        );
+      }
+      return jsonResponse({ ok: true, updatedAt: result.updatedAt }, 200, origin, allowed);
     }
 
     return errorResponse("Not found", 404, origin, allowed);

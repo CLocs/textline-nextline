@@ -20,6 +20,7 @@ import {
   type ShareMeta,
 } from "../lib/auth/api";
 import { submitRun } from "../lib/runs/api";
+import { syncLineNotes, watchLineNoteSync } from "../lib/watch/lineNotesSync";
 import { clearSession, getStoredUser, isLocalDevSession, type AuthUser } from "../lib/auth/session";
 import { pushHomeTile, signedOutTile } from "../lib/shell/homeTile";
 import {
@@ -276,6 +277,13 @@ export function App() {
     if (!user) return;
     void loadApprovedLineEdits();
   }, [user]);
+
+  // Notes typed before cloud saving go up here, the first time this browser opens signed in.
+  useEffect(() => {
+    if (user?.id) void syncLineNotes();
+  }, [user?.id]);
+
+  useEffect(() => watchLineNoteSync(), []);
 
   useEffect(() => {
     let cancelled = false;
