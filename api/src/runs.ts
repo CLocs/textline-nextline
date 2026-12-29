@@ -27,6 +27,8 @@ export type RunBody = {
   endReason: EndReason;
   shareId: string | null;
   questionQueue: number[] | null;
+  /** When it was played. A game kept on the device arrives later than that. */
+  completedAt?: string;
 };
 
 export type StoredRun = {
@@ -78,6 +80,16 @@ export function decodeQuestionQueue(raw: string | null | undefined): number[] | 
   }
 }
 
+const LATE_RUN_MS = 90 * 24 * 60 * 60 * 1000;
+
+/** The device's finish time, if believable. Otherwise the server's clock is used. */
+function parseCompletedAt(raw: unknown, now = Date.now()): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const at = Date.parse(raw);
+  if (!Number.isFinite(at) || at > now || at < now - LATE_RUN_MS) return undefined;
+  return new Date(at).toISOString();
+}
+
 export function parseRunBody(body: unknown): RunBody | null {
   if (!body || typeof body !== "object") return null;
   const record = body as Record<string, unknown>;
@@ -126,6 +138,7 @@ export function parseRunBody(body: unknown): RunBody | null {
     endReason: endReason as EndReason,
     shareId,
     questionQueue,
+    completedAt: parseCompletedAt(record.completedAt),
   };
 }
 
@@ -163,7 +176,7 @@ export async function insertRun(
       body.endReason,
       body.shareId,
       body.questionQueue ? JSON.stringify(body.questionQueue) : null,
-      new Date().toISOString(),
+      body.completedAt ?? new Date().toISOString(),
     )
     .run();
 }

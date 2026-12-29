@@ -23,6 +23,16 @@ export function isPlausibleCompletionDate(date: string, now = new Date()): boole
   return date === utcToday || date === addDays(utcToday, -1) || date === addDays(utcToday, 1);
 }
 
+/** How long a finish can wait on a device that could not reach the server. */
+export const LATE_FINISH_DAYS = 30;
+
+/** Today's finish, or one from the last month that was kept on a device until it could be sent. */
+export function isAcceptedCompletionDate(date: string, now = new Date()): boolean {
+  if (!isValidIsoDate(date)) return false;
+  const utcToday = now.toISOString().slice(0, 10);
+  return date >= addDays(utcToday, -LATE_FINISH_DAYS) && date <= addDays(utcToday, 1);
+}
+
 /**
  * Stored streak while the last completion is still in the server's live window. A gap stays 0 until the next finish.
  * The window runs from 2 days before the UTC date through 1 day after: in the US evening the UTC date has
@@ -54,13 +64,43 @@ export async function fetchDailyStreak(db: D1Database, userId: string): Promise<
   return { lastCompletedOn: row.last_completed_on, streak: row.streak };
 }
 
+/**
+ * A finish that arrives after a later one. It never moves the last day back. If it fills the gap
+ * just before the current run, the run grows to take in the days on the other side of it.
+ */
+export function joinLateFinish(
+  current: DailyStreakRow,
+  completedOn: string,
+  playedOn: ReadonlySet<string>,
+): DailyStreakRow {
+  if (!current.lastCompletedOn) return current;
+  let streak = Math.max(current.streak, 1);
+  for (;;) {
+    const before = addDays(current.lastCompletedOn, -streak);
+    if (before !== completedOn && !playedOn.has(before)) break;
+    streak += 1;
+  }
+  return { lastCompletedOn: current.lastCompletedOn, streak };
+}
+
+async function fetchPlayedDates(db: D1Database, userId: string): Promise<Set<string>> {
+  const result = await db
+    .prepare(`SELECT completed_on FROM daily_plays WHERE user_id = ?`)
+    .bind(userId)
+    .all<{ completed_on: string }>();
+  return new Set((result.results ?? []).map((row) => row.completed_on));
+}
+
 export async function recordDailyStreak(
   db: D1Database,
   userId: string,
   completedOn: string,
 ): Promise<DailyStreakRow> {
   const current = await fetchDailyStreak(db, userId);
-  const next = nextDailyStreak(current, completedOn);
+  const late = current.lastCompletedOn !== null && completedOn < current.lastCompletedOn;
+  const next = late
+    ? joinLateFinish(current, completedOn, await fetchPlayedDates(db, userId))
+    : nextDailyStreak(current, completedOn);
   await db
     .prepare(
       `INSERT INTO daily_streaks (user_id, last_completed_on, streak, updated_at)
