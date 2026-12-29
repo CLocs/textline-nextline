@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { curateLineMatchesQuery } from "../src/lib/ui/curateFilter.js";
 
 describe("curateLineMatchesQuery", () => {
-  it("matches a previous line when Sync is off", () => {
-    expect(curateLineMatchesQuery("Get down!", ["FBI! Don't move!"], "fbi", false)).toBe(true);
+  it("matches the line's own words, ignoring case and outer spaces", () => {
+    expect(curateLineMatchesQuery("There's boats down there tied up on the bank.", " Boats ")).toBe(true);
+    expect(curateLineMatchesQuery("They're empty.", "boats")).toBe(false);
   });
 
-  it("ignores previous lines when they are hidden", () => {
-    expect(curateLineMatchesQuery("Get down!", ["FBI! Don't move!"], "fbi", true)).toBe(false);
-    expect(curateLineMatchesQuery("FBI! Don't move!", ["Get down!"], "fbi", true)).toBe(true);
+  it("keeps every line when the filter is blank", () => {
+    expect(curateLineMatchesQuery("They're empty.", "  ")).toBe(true);
   });
 });

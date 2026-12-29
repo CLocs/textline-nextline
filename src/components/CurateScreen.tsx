@@ -143,7 +143,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   const skipSpokenRef = useRef<{ heard: string; lineIndex: number } | null>(null);
   /** They scrolled the list. Sync keeps selecting, and does not move the list until Current line. */
   const followHoldRef = useRef(false);
-  /** One-shot scroll after Sync and Jump clears the filter. */
+  /** One-shot scroll after Jump to line clears the filter. */
   const jumpLineRef = useRef<number | null>(null);
   const [followPaused, setFollowPaused] = useState(false);
   const ignoreScrollUntilRef = useRef(0);
@@ -275,14 +275,9 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
     return promptIndices.filter((lineIndex) => {
       if (starredOnly && !starSets.starred.has(lineIndex)) return false;
       const line = getLine(title, lineIndex);
-      return curateLineMatchesQuery(
-        line?.text ?? "",
-        leadInForPrompt(title, lineIndex).map((lead) => lead.text),
-        query,
-        syncing && !showPreviousLines,
-      );
+      return curateLineMatchesQuery(line?.text ?? "", query);
     });
-  }, [title, promptIndices, starredOnly, query, starSets, syncing, showPreviousLines]);
+  }, [title, promptIndices, starredOnly, query, starSets]);
 
   const handleRowHeight = useCallback((lineIndex: number, height: number) => {
     if (sizeMapRef.current.get(lineIndex) === height) return;
@@ -1183,7 +1178,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                           className="button ghost"
                           onClick={() => jumpToLine(lineIndex)}
                         >
-                          Sync and Jump to line
+                          Jump to line
                         </button>
                       ) : null}
                       <button type="button" className="button ghost" onClick={() => startHere(lineIndex)}>

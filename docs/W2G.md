@@ -43,7 +43,7 @@ flowchart TD
 
 ## Sync
 
-A filter hit is only the matching lines. **Sync and Jump to line**, on that hit, clears the filter and leaves the full transcript on that cue, with the lines before and after it. It does not start the clock.
+A filter hit is only the lines whose own words match. Previous lines are never searched, even when they are shown. **Jump to line**, on that hit, clears the filter and leaves the full transcript on that cue, with the lines before and after it. It does not start the clock.
 
 **Start here**, on a line, starts the clock when the mic cannot find the first line. Now is the start of that cue. The list moves forward on the transcript times, and the mic stays on. A later match near the clock can pull the highlight back. A filter that was on clears, so the next lines are the next cues.
 
