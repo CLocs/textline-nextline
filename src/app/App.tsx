@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { CatalogEntry, Title } from "../types/content";
 import type { GameSetup } from "../components/SetupScreen";
 import { getTitle, listCatalogEntries } from "../lib/content/browser";
+import { catalogLabel } from "../lib/content/libraryGroups";
 import { loadApprovedLineEdits } from "../lib/content/lineEditsApi";
 import { lineEditGeneration, subscribeLineEdits } from "../lib/content/lineEditStore";
 import { getFirstPlayableLine } from "../lib/content/playable";
@@ -23,6 +24,7 @@ import { submitRun } from "../lib/runs/api";
 import { uploadOldStars } from "../lib/stars/oldStars";
 import { flushOutbox, watchOutbox } from "../lib/sync/outbox";
 import { syncLineNotes, watchLineNoteSync } from "../lib/watch/lineNotesSync";
+import type { NoteLink } from "../lib/watch/noteLinks";
 import { clearSession, getStoredUser, isLocalDevSession, type AuthUser } from "../lib/auth/session";
 import { pushHomeTile, signedOutTile } from "../lib/shell/homeTile";
 import {
@@ -118,6 +120,10 @@ export function App() {
   const [chatGroupName, setChatGroupName] = useState<string | undefined>();
   const [chatMode, setChatMode] = useState<"dm" | "group">("dm");
   const [curateFocusLineIndex, setCurateFocusLineIndex] = useState<number | null>(null);
+  /** Lines whose note links were followed to get here, newest last. */
+  const [noteTrail, setNoteTrail] = useState<Array<{ entry: CatalogEntry; lineIndex: number }>>([]);
+  /** Remounts Curate per jump, so its filters never hide the line and a repeat jump still moves. */
+  const [curateVisit, setCurateVisit] = useState(0);
   const [libraryNav, setLibraryNav] = useState<LibraryNavRequest | undefined>(undefined);
   const [librarySection, setLibrarySection] = useState<LibrarySection>("home");
   const [dailyStart, setDailyStart] = useState(0);
@@ -586,6 +592,36 @@ export function App() {
     clearHash();
   }
 
+  function jumpToCurateLine(entry: CatalogEntry, lineIndex: number) {
+    handleOpenSearchLine(entry, lineIndex);
+    setCurateVisit((visit) => visit + 1);
+    // The way back sits above the screen.
+    window.scrollTo(0, 0);
+  }
+
+  function handleOpenNoteLink(link: NoteLink, fromLineIndex: number) {
+    const target = listCatalogEntries(true).find((entry) => entry.id === link.titleId);
+    if (!target || !pendingEntry) return;
+    setNoteTrail((trail) => [...trail, { entry: pendingEntry, lineIndex: fromLineIndex }]);
+    if (link.kind === "line") jumpToCurateLine(target, link.lineIndex);
+    else {
+      handleOpenSearchTitle(target);
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function handleBackToNote() {
+    const from = noteTrail.at(-1);
+    if (!from) return;
+    setNoteTrail(noteTrail.slice(0, -1));
+    jumpToCurateLine(from.entry, from.lineIndex);
+  }
+
+  // Leaving for any other screen ends the trail.
+  useEffect(() => {
+    if (screen !== "curate" && screen !== "setup") setNoteTrail([]);
+  }, [screen]);
+
   function handleChoice(lineIndex: number) {
     if (!title || !run || run.phase !== "playing") return;
 
@@ -992,6 +1028,12 @@ export function App() {
         <CatalogOpsScreen user={user} entries={entries} onBack={handleBackToLibrary} />
       )}
 
+      {showApp && (screen === "setup" || screen === "curate") && noteTrail.length > 0 ? (
+        <button type="button" className="button ghost note-trail-back" onClick={handleBackToNote}>
+          ← Back to your note on {catalogLabel(noteTrail.at(-1)!.entry)}
+        </button>
+      ) : null}
+
       {showApp && screen === "setup" && pendingEntry && (
         <SetupScreen
           entry={pendingEntry}
@@ -1009,6 +1051,7 @@ export function App() {
 
       {showApp && screen === "curate" && pendingEntry && (
         <CurateScreen
+          key={curateVisit}
           entry={pendingEntry}
           focusLineIndex={curateFocusLineIndex}
           onBack={() => {
@@ -1020,6 +1063,7 @@ export function App() {
             setScreen("parallel");
             setHash(`parallel/${packId}`);
           }}
+          onOpenNoteLink={handleOpenNoteLink}
         />
       )}
 

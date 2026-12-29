@@ -2628,6 +2628,77 @@ code {
   font-size: 0.92rem;
 }
 
+.note-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.note-link-from {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.note-link-picker {
+  margin: 0.3rem 0 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.note-link-picker p {
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.88rem;
+}
+
+.note-link-picker ul {
+  max-height: 14rem;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem;
+}
+
+.note-link-picker li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem 0.45rem;
+  border-radius: 7px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.note-link-picker li.is-active,
+.note-link-picker li:hover {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
+/* On a phone the words sit in a narrow column. A row with a note gives it the full width. */
+@media (max-width: 640px) {
+  .curate-item:has(.curate-note) {
+    grid-template-columns: 1fr auto;
+  }
+
+  .curate-item:has(.curate-note) .curate-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.note-trail-back {
+  align-self: flex-start;
+  margin-bottom: 0.6rem;
+}
+
 .curate-note textarea {
   width: 100%;
   padding: 0.45rem 0.6rem;

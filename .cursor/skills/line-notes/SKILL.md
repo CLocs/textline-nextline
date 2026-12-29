@@ -64,7 +64,7 @@ A stretch they want shortened stays `raw`. Write `text` only after they accept t
 
 ## Later sprinkles
 
-Do not build these in this pass. Speakers stay provisional labels until they rename one. A note may later name another title's line. That pointer is not an analogy pack.
+Do not build these in this pass. Speakers stay provisional labels until they rename one. A typed note can already link a title or a line; the saved form is in [W2G.md](../../../docs/W2G.md#links-in-a-note). A link is not an analogy pack.
 
 ## Spikes
 
