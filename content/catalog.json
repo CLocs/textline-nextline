@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T03:23:29.140Z",
+  "updatedAt": "2026-12-29T04:08:35.883Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -6428,6 +6428,16 @@
         "show": "The Simpsons",
         "season": 7,
         "episode": 25
+      }
+    },
+    {
+      "id": "the-weight-2026",
+      "title": "The Weight (2026)",
+      "lineCount": 851,
+      "sourceFilename": "The.Weight.2026.eng.srt",
+      "importedAt": "2026-12-29T04:08:35.879Z",
+      "meta": {
+        "year": 2026
       }
     },
     {

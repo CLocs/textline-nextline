@@ -1,6 +1,7 @@
 import { getSessionToken, isLoggedIn } from "../auth/session.js";
 import { syncEveningReminders } from "../shell/eveningReminders.js";
 import { getOrCreatePlayerId } from "../stars/playerId.js";
+import { flushOutbox, sendViaOutbox } from "../sync/outbox.js";
 import { todayIso } from "./dailyPick.js";
 import { EMPTY_STREAK, nextStreak, preferStreak, type StreakState } from "./dailyStreak.js";
 
@@ -50,6 +51,8 @@ function writeLocalStreak(state: StreakState): void {
 }
 
 export async function loadStreak(): Promise<StreakState> {
+  // A finish that never reached the cloud goes first, or the answer would be missing that day.
+  await flushOutbox();
   const local = readLocalStreak();
   const response = await apiFetch("/api/daily/streak");
   if (!response?.ok) return local;
@@ -75,12 +78,9 @@ export async function completeDaily(
   const local = nextStreak(readLocalStreak(), completedOn);
   writeLocalStreak(local);
   let result = local;
-  const response = await apiFetch("/api/daily/streak", {
-    method: "POST",
-    body: JSON.stringify({ date: completedOn, ...score }),
-  });
-  if (response?.ok) {
-    const remote = parseStreak(await response.json());
+  const saved = await sendViaOutbox("daily", "/api/daily/streak", { date: completedOn, ...score });
+  if (saved) {
+    const remote = parseStreak(saved.data);
     if (remote) {
       result = preferStreak(local, remote);
       writeLocalStreak(result);

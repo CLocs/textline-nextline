@@ -8,6 +8,8 @@ Roadmap: [2.14](ROADMAP.md#214-streak-presence). The home-screen tile is a diffe
 
 Home shows the streak as one mark in the record banner, next to the other counts. Finishing the three daily quotes marks the day done. The day is the phone’s local calendar day.
 
+A finish the cloud could not take stays on the device and is sent again when the site next opens, when the connection returns, or before the next finish. The server takes finishes up to 30 days late, and a late one joins the days on either side of it.
+
 The Android shell schedules two local notifications on the phone’s clock when today is not done, and cancels them when the three quotes are finished. A site left in a browser tab will not reliably fire at 10 PM. The character is not built. The reminders have not been checked on a phone.
 
 ## Order

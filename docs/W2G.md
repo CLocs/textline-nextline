@@ -53,11 +53,11 @@ In Curate. Tap Sync. The mic stays on. The first matching line is a rough start:
 
 A line note is the room on one quote: a joke, a life story, another movie. Quote parallels stay analogy packs, a curated tie between lines. Friends are a later link for a person. The words can be stored before anyone is linked.
 
-There is no notes table. Curate shows a typed note on any line and stores it in this browser. The note shows the person in this watch. For now that is you. Adding other people to the session, once, comes later. A watch session file can still hold a note. The app does not read that file.
+Curate shows a typed note on any line and saves it to your account. Only you see it. The note shows the person in this watch. For now that is you. Adding other people to the session, once, comes later. A watch session file can still hold a note. The app does not read that file.
 
 | Path | What you do | Now |
 | --- | --- | --- |
-| Type it | Write the note on the line | In Curate, this browser only. Your icon sits beside it |
+| Type it | Write the note on the line | In Curate, saved to your account. Your icon sits beside it |
 | Readwise | Highlight online. Vault-import after it reaches Obsidian | The star path works. The note stays on `stars-seed.json` |
 | HeyPocket after the watch | Drop the transcript. Confirm the mapping | Procedure only. The Odyssey recording with Matty Ice waits on the transcript |
 | The Sync mic | Keep the mic stretch as the note on the line it locked | Needs Sync. Still confirmed by you |
@@ -78,7 +78,17 @@ An utterance that matches a catalog line is a lock, not a note. The words betwee
 
 Speaker labels start as `Speaker 1`. Rename in place. Link a label to a friend when you decide they are the same person.
 
-A later note may name another title's line. That pointer is not an analogy pack. How it would be typed is Links in notes, in [ROADMAP.md](ROADMAP.md#later).
+### Where a typed note is saved
+
+D1 `line_notes` holds one note per person per line, behind `GET /api/notes/mine`, and `PUT` and `DELETE` on `/api/notes`. Each browser also keeps a copy, so a note typed offline is not lost.
+
+A browser syncs when the site opens signed in, when Curate opens, after each save, and when the connection returns. Notes from before cloud saving go up the same way, once per browser. `localhost`, `www`, and each phone or PC all count as separate browsers. A note nobody owns goes to the first account that signs in there.
+
+A write names the version it started from. If another device changed the note since, nothing is overwritten: both wordings are kept, one under the other. A delete does not erase words written elsewhere since.
+
+**Profile → Account** says how many notes are saved, or how many are still only on this device, with **Upload now**. The local-dev sign-in never uploads.
+
+A later note may name another title's line. That pointer is not an analogy pack.
 
 ## Still later
 

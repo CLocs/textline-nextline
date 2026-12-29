@@ -22,6 +22,7 @@ import { liveStreak } from "../lib/game/dailyStreak";
 import { cueMood } from "../lib/game/cueMood";
 import { todayIso } from "../lib/game/dailyPick";
 import { fetchPlayCounts, type PlayCounts } from "../lib/stats/counts";
+import { syncLineNotes, useLineNoteSync } from "../lib/watch/lineNotesSync";
 import { StatusMarks } from "./StatusMarks";
 import { Icon } from "./Icon";
 
@@ -154,6 +155,35 @@ function HistoryMatchRow({
           {shareNote && <p className="share-message">{shareNote}</p>}
         </div>
       )}
+    </div>
+  );
+}
+
+function LineNotesStatus() {
+  const { phase, total, pending } = useLineNoteSync();
+  if (phase === "off" && total === 0) return null;
+  const count = (n: number) => `${n} line note${n === 1 ? "" : "s"}`;
+  const change = `${pending} line note change${pending === 1 ? "" : "s"}`;
+  return (
+    <div className="line-notes-status" role="status">
+      <p className="muted">
+        {phase === "off"
+          ? `${count(total)} on this device. Sign in to save them to your account.`
+          : phase === "syncing"
+            ? "Saving line notes to your account…"
+            : phase === "saved"
+              ? total === 0
+                ? "No line notes yet."
+                : `${count(total)} saved to your account.`
+              : pending > 0
+                ? `${change} only on this device so far.`
+                : "Could not check your line notes."}
+      </p>
+      {phase === "failed" ? (
+        <button type="button" className="button ghost" onClick={() => void syncLineNotes()}>
+          {pending > 0 ? "Upload now" : "Try again"}
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -384,6 +414,7 @@ export function ProfileScreen({
               {dailyMailError}
             </p>
           ) : null}
+          <LineNotesStatus />
           <button type="button" className="button ghost profile-logout" onClick={onLogout}>
             Log out
           </button>
