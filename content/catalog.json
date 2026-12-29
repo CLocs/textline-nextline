@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T03:01:06.947Z",
+  "updatedAt": "2026-12-29T03:23:29.140Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -924,6 +924,16 @@
       "importedAt": "2026-09-13T03:32:08.017Z",
       "meta": {
         "year": 1995
+      }
+    },
+    {
+      "id": "furiosa-a-mad-max-saga-2024",
+      "title": "Furiosa: A Mad Max Saga (2024)",
+      "lineCount": 964,
+      "sourceFilename": "Furiosa.A.Mad.Max.Saga.2024.eng.srt",
+      "importedAt": "2026-12-29T03:20:16.926Z",
+      "meta": {
+        "year": 2024
       }
     },
     {
@@ -1880,6 +1890,16 @@
       "importedAt": "2026-09-13T03:32:08.022Z",
       "meta": {
         "year": 2009
+      }
+    },
+    {
+      "id": "interstellar-2014",
+      "title": "Interstellar (2014)",
+      "lineCount": 1737,
+      "sourceFilename": "Interstellar.2014.eng.srt",
+      "importedAt": "2026-12-29T03:20:17.247Z",
+      "meta": {
+        "year": 2014
       }
     },
     {
@@ -4272,6 +4292,16 @@
       "importedAt": "2026-09-13T03:32:08.056Z",
       "meta": {
         "year": 2000
+      }
+    },
+    {
+      "id": "soul-patrol-2026",
+      "title": "Soul Patrol (2026)",
+      "lineCount": 1031,
+      "sourceFilename": "Soul.Patrol.2026.eng.srt",
+      "importedAt": "2026-12-29T03:20:16.602Z",
+      "meta": {
+        "year": 2026
       }
     },
     {

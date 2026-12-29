@@ -13,7 +13,7 @@ SRT: `[x]` downloaded into `inbox/srt/`, `[ ] missing`, `[x] short` if the file 
 | 1 | 3 | 197 | [The Lord of the Rings: The Return of the King](https://boxd.it/2b5u) | 2003 | 5 | yes | [x] |
 | 1 | 3 | 154 | [Ocean's Eleven](https://boxd.it/2aZm) | 2001 | 5 | yes | [x] |
 | 1 | 3 | 93 | [Payback](https://boxd.it/27pq) | 1999 | 5 | yes | [x] |
-| 1 | 3 | 90 | [Furiosa: A Mad Max Saga](https://boxd.it/tABk) | 2024 | 5 | yes | [ ] missing |
+| 1 | 3 | 90 | [Furiosa: A Mad Max Saga](https://boxd.it/tABk) | 2024 | 5 | yes | [x] |
 | 1 | 3 | 81 | [The Matrix](https://boxd.it/2a1m) | 1999 | 5 | yes | [x] |
 | 1 | 3 | 25 | [Saving Private Ryan](https://boxd.it/29ro) | 1998 | 5 | yes | [ ] missing |
 | 1 | 3 | 0 | [Dunkirk](https://boxd.it/d0Y6) | 2017 | 5 | yes | [ ] missing |
