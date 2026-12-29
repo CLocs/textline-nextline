@@ -98,13 +98,24 @@ export async function verifyMagicLink(
   return { user: data.user };
 }
 
-export async function fetchMe(): Promise<AuthUser | null> {
+/**
+ * Who this browser is signed in as. Only a 401 means the session is over. A dropped connection,
+ * a refresh that cuts the request off, or a server error is "unknown", and must not sign anyone out.
+ */
+export async function checkSession(): Promise<AuthUser | "signed-out" | "unknown"> {
   const response = await authFetch("/api/auth/me");
-  if (!response?.ok) return null;
-  const data = (await response.json()) as { user: AuthUser };
+  if (response?.status === 401) return "signed-out";
+  if (!response?.ok) return "unknown";
+  const data = (await response.json().catch(() => null)) as { user?: AuthUser } | null;
+  if (!data?.user) return "unknown";
   const session = getSessionToken();
   if (session) setSession(session, data.user);
   return data.user;
+}
+
+export async function fetchMe(): Promise<AuthUser | null> {
+  const me = await checkSession();
+  return typeof me === "string" ? null : me;
 }
 
 export async function uploadMyAvatar(jpeg: Blob): Promise<{ avatarAt: string } | { error: string }> {
