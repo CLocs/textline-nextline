@@ -69,7 +69,7 @@ Steam, premium GIFs, and automatic SRT/video fill already stop on this same righ
 
 The note half of **w2g**. Same plan: [W2G.md](W2G.md). Procedure: [line-notes](../.cursor/skills/line-notes/SKILL.md).
 
-**Shipped.** A typed note on a starred or quoted line, shown in Curate, stored in this browser. HeyPocket, the Sync mic, speakers, and a pointer at another line follow, one at a time.
+**Shipped.** A typed note on a starred or quoted line, shown in Curate, saved to the account (D1 `line_notes`). HeyPocket, the Sync mic, speakers, and a pointer at another line follow, one at a time.
 
 ## 2.12 Home widget
 

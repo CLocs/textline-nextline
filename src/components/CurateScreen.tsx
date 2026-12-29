@@ -40,7 +40,8 @@ import {
   movieMsSinceLock,
   type TimedLine,
 } from "../lib/watch/followClock";
-import { getLineNotesForTitle, saveLineNote, type LineNote } from "../lib/watch/lineNotes";
+import { getLineNotesForTitle, saveLineNote, type StoredLineNote } from "../lib/watch/lineNotes";
+import { syncLineNotes, useLineNoteGeneration, useLineNoteSync } from "../lib/watch/lineNotesSync";
 import { createHeardLog } from "../lib/watch/heardLog";
 import { openSpeechListener, speechRecognitionSupported, type SpeechListener } from "../lib/watch/speechListener";
 import { matchHeardWindow, matchSpokenLine, type SpokenLine } from "../lib/watch/spokenMatch";
@@ -127,6 +128,8 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   /** One open note. The row that owns the textarea. */
   const [editingLine, setEditingLine] = useState<number | null>(null);
   const notePerson = useSessionFace();
+  const noteSync = useLineNoteSync();
+  const noteGeneration = useLineNoteGeneration();
   const listenRef = useRef<SpeechListener | null>(null);
   const hintTimerRef = useRef(0);
   const heardPreviewRef = useRef("");
@@ -155,6 +158,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
     }
 
     void load();
+    void syncLineNotes();
     return () => {
       cancelled = true;
     };
@@ -245,10 +249,10 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
   }, [entry.id, revision]);
 
   const notesByLine = useMemo(() => {
-    const notes = new Map<number, LineNote>();
+    const notes = new Map<number, StoredLineNote>();
     for (const note of getLineNotesForTitle(entry.id)) notes.set(note.lineIndex, note);
     return notes;
-  }, [entry.id, revision]);
+  }, [entry.id, noteGeneration]);
 
   const selectedSet = useMemo(() => new Set(selected), [selected]);
   const listRef = useRef<HTMLDivElement>(null);
@@ -1071,9 +1075,12 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                       setEditingLine(lineIndex);
                     }}
                     onClose={() => closeNote(lineIndex)}
-                    onSave={(words) => {
-                      saveLineNote(entry.id, lineIndex, words);
-                      setRevision((value) => value + 1);
+                    unsaved={
+                      noteSync.phase !== "syncing" && Boolean(notesByLine.get(lineIndex)?.dirty)
+                    }
+                    onSave={(words, seenText) => {
+                      saveLineNote(entry.id, lineIndex, words, seenText);
+                      void syncLineNotes();
                     }}
                     suggest={
                       <LineSuggest
@@ -1258,6 +1265,7 @@ function LineNoteField({
   text,
   person,
   editing,
+  unsaved,
   onEdit,
   onClose,
   onSave,
@@ -1269,19 +1277,25 @@ function LineNoteField({
   text: string;
   person: SessionFace;
   editing: boolean;
+  /** The account does not have this wording yet. */
+  unsaved: boolean;
   onEdit: () => void;
   onClose: () => void;
-  onSave: (words: string) => void;
+  onSave: (words: string, seenText: string) => void;
   marks: ReactNode;
   icons: ReactNode;
   suggest?: ReactNode;
   children: ReactNode;
 }) {
   const [draft, setDraft] = useState(text);
+  /** The note as it read when they opened it. */
+  const seenTextRef = useRef(text);
   const areaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    if (!editing) setDraft(text);
+    if (editing) return;
+    setDraft(text);
+    seenTextRef.current = text;
   }, [editing, text]);
 
   useLayoutEffect(() => {
@@ -1290,7 +1304,7 @@ function LineNoteField({
   }, [editing]);
 
   function commit() {
-    onSave(draft);
+    onSave(draft, seenTextRef.current);
     onClose();
   }
 
@@ -1376,7 +1390,12 @@ function LineNoteField({
         ) : text ? (
           <div className="curate-note">
             <PersonMark label={person.label} src={person.src} />
-            <p className="curate-note-text">{text}</p>
+            <div className="curate-note-body">
+              <p className="curate-note-text">{text}</p>
+              {unsaved ? (
+                <p className="curate-note-unsaved">Only on this device so far</p>
+              ) : null}
+            </div>
           </div>
         ) : null}
       </div>

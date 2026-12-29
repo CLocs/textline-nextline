@@ -201,7 +201,7 @@ describe("line notes", () => {
     });
 
     saveLineNote("the-odyssey-1997", 12, "  Matty said this was the lotus  ");
-    expect(getLineNotesForTitle("the-odyssey-1997")).toEqual([
+    expect(getLineNotesForTitle("the-odyssey-1997")).toMatchObject([
       {
         titleId: "the-odyssey-1997",
         lineIndex: 12,

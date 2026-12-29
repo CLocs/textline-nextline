@@ -10,20 +10,20 @@ description: >-
 
 # Line notes
 
-The note half of **w2g**. A line note is the room talking over one quote: a joke, a life story, another movie. Quote parallels stay analogy packs. Friends are a later link for a person, not a requirement to store the words. Curate already shows a typed note on a starred or quoted line and stores it in this browser. There is no notes table. Do not add one in this skill. Do not insert Pocket notes until a mapping is shown and they confirm it.
+The note half of **w2g**. A line note is the room talking over one quote: a joke, a life story, another movie. Quote parallels stay analogy packs. Friends are a later link for a person, not a requirement to store the words. Curate already shows a typed note on a starred or quoted line and saves it to their account (D1 `line_notes`). Do not write to that table from this skill. Do not insert Pocket notes until a mapping is shown and they confirm it.
 
 Plan: [W2G.md](../../../docs/W2G.md). Highlighting and Sync stay [watch-highlight](../watch-highlight/SKILL.md).
 
 ## Paths
 
-1. **Type it.** In Curate, on any line. This browser only. The note shows your icon. Other people join the watch session later, once, rather than on each line. If they type the note in chat instead, manual note below.
+1. **Type it.** In Curate, on any line. It saves to their account. The note shows your icon. Other people join the watch session later, once, rather than on each line. If they type the note in chat instead, manual note below.
 2. **Readwise.** They highlight outside the app. The note stays on `stars-seed.json` after `content:vault-title`. It is not copied into the session file.
 3. **HeyPocket after the watch.** Pocket import below. The Odyssey recording with Matty Ice is the trial.
 4. **The Sync mic.** A stretch from a Sync lock can be kept as the note on the line it matched. Sync is in Curate. Keeping that stretch as the note is not this slice. Store the words only after they accept them.
 
 ## Where a note lives
 
-Until a table exists, append to `inbox/watch/<title-id>.json` (gitignored):
+A note typed in Curate lives in D1 `line_notes`. A note taken in chat or from Pocket is not uploaded yet: append it to `inbox/watch/<title-id>.json` (gitignored):
 
 ```json
 {

@@ -166,6 +166,9 @@ CORS allows `localhost:5173`, production `textline-nextline.pages.dev`, and prev
 | `GET` | `/api/parallels/:id` | Pack + ranked catalog connections (public read; `viewerVoted` when authed) |
 | `POST` | `/api/parallels/:id/connections` | Propose parallel (auth). Body `{ kind: "rewrite", context, text }` or catalog `{ titleId, lineIndices, note? }` |
 | `POST` | `/api/parallels/connections/:id/vote` | Upvote once per user (auth) |
+| `GET` | `/api/notes/mine` | All of this account’s line notes (auth). Private to the author |
+| `PUT` | `/api/notes` | Body `{ titleId, lineIndex, raw, text, speakers?, baseUpdatedAt }` (auth). `409` with the current `note` when it changed since `baseUpdatedAt` |
+| `DELETE` | `/api/notes` | Body `{ titleId, lineIndex, baseUpdatedAt }` (auth). Same `409` |
 | `GET` | `/api/daily/mail` | `{ optedIn }` for the signed-in user. Missing row is off |
 | `PUT` | `/api/daily/mail` | Body `{ optedIn: boolean }` (auth). Turns the morning mail on or off |
 | `POST` | `/api/daily/mail/unsubscribe` | Body `{ token }` — no auth. Turns that account’s mail off |
@@ -175,7 +178,7 @@ The Worker cron `0 5 * * *` (05:00 UTC, midnight New York in winter and 1am in s
 
 Star routes: prefer `Authorization: Bearer <session>` (user id as `player_id`); fall back to `X-Player-Id` for anonymous. Share, run, stats, friends, groups, inbox, parallels, and ops routes require auth (invite preview and pack GET are public).
 
-After pulling parallels: `npm run db:migrate:parallels:remote`. After parallel inbox: `npm run db:migrate:parallel-inbox:remote`. After loved: `npm run db:migrate:loved:remote`. After chats (`read_at` / `group_id` via ensure-share-columns + `011` indexes): `npm run db:migrate:chats:remote` (or full `npm run deploy:api`).
+After line notes: `npm run db:migrate:line-notes:remote`. After pulling parallels: `npm run db:migrate:parallels:remote`. After parallel inbox: `npm run db:migrate:parallel-inbox:remote`. After loved: `npm run db:migrate:loved:remote`. After chats (`read_at` / `group_id` via ensure-share-columns + `011` indexes): `npm run db:migrate:chats:remote` (or full `npm run deploy:api`).
 
 Each star row is `(title_id, line_index, player_id)`. The static Pages app does **not** store stars; it calls this Worker. `content/stars-seed.json` is only a local match list until you push it:
 
