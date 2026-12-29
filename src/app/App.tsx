@@ -13,7 +13,7 @@ import { hydrateQuotesForTitle } from "../lib/quotes/sync";
 import { getLovedLineIndices, getMineLineIndices, hydrateStarsForTitle, loadPopularStars } from "../lib/stars/sync";
 import {
   createMiniShare,
-  fetchMe,
+  checkSession,
   fetchShareMeta,
   fetchShareQueue,
   logout,
@@ -312,9 +312,9 @@ export function App() {
     async function syncUser() {
       if (!getStoredUser()) return;
       if (isLocalDevSession()) return;
-      const me = await fetchMe();
-      if (cancelled) return;
-      if (me) setUser(me);
+      const me = await checkSession();
+      if (cancelled || me === "unknown") return;
+      if (me !== "signed-out") setUser(me);
       else {
         clearSession();
         void pushHomeTile(signedOutTile());
