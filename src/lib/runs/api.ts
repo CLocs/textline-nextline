@@ -1,4 +1,5 @@
 import { getSessionToken } from "../auth/session.js";
+import { sendViaOutbox } from "../sync/outbox.js";
 
 export type RunLength = "full" | "mini";
 export type RunMode = "fun" | "teach" | "medium" | "hard";
@@ -63,12 +64,10 @@ async function runsFetch(path: string, init: RequestInit = {}): Promise<Response
   }
 }
 
+/** False means the cloud does not have it yet. The game is kept here and sent again later. */
 export async function submitRun(body: SubmitRunBody): Promise<boolean> {
-  const response = await runsFetch("/api/runs", {
-    method: "POST",
-    body: JSON.stringify(body),
-  });
-  return response?.ok ?? false;
+  const completedAt = new Date().toISOString();
+  return (await sendViaOutbox("run", "/api/runs", { ...body, completedAt })) !== null;
 }
 
 export async function fetchMyRuns(): Promise<StoredRun[]> {

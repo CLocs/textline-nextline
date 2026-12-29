@@ -81,6 +81,7 @@ import {
 import { listTitleRequests, rememberFilms, requestFilm, searchTmdbMovies } from "./titleRequests.js";
 import {
   fetchDailyStreak,
+  isAcceptedCompletionDate,
   isPlausibleCompletionDate,
   recordDailyStreak,
 } from "./dailyStreak.js";
@@ -972,7 +973,7 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       body && typeof body === "object" && "date" in body && typeof body.date === "string"
         ? body.date
         : "";
-    if (!isPlausibleCompletionDate(date)) {
+    if (!isAcceptedCompletionDate(date)) {
       return errorResponse("Invalid date", 400, origin, allowed);
     }
     const parsed = parseDailyScore(body);

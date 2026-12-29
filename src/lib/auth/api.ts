@@ -5,6 +5,7 @@ import {
   setSession,
   type AuthUser,
 } from "./session.js";
+import { sendViaOutbox } from "../sync/outbox.js";
 import { pushHomeTile, signedOutTile } from "../shell/homeTile.js";
 
 function apiBaseUrl(): string | null {
@@ -322,11 +323,8 @@ export async function submitSharedRun(
   shareId: string,
   scores: { correctCount: number; wrongCount: number; skipCount: number },
 ): Promise<boolean> {
-  const response = await authFetch(`/api/shares/${encodeURIComponent(shareId)}/runs`, {
-    method: "POST",
-    body: JSON.stringify(scores),
-  });
-  return response?.ok ?? false;
+  const path = `/api/shares/${encodeURIComponent(shareId)}/runs`;
+  return (await sendViaOutbox("sharedRun", path, scores)) !== null;
 }
 
 export async function fetchSharedRuns(

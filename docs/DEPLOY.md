@@ -134,7 +134,7 @@ CORS allows `localhost:5173`, production `textline-nextline.pages.dev`, and prev
 | `GET` | `/api/shares/:id/queue` | Prompt line indices (auth). `{ titleId, lineIndices, frozen }` — `frozen: true` is an exact replay |
 | `POST` | `/api/shares/:id/runs` | Submit scores (auth) |
 | `GET` | `/api/shares/:id/runs` | Share leaderboard (auth) |
-| `POST` | `/api/runs` | Persist a completed run (auth). Body includes client `id` (UUID) and optional `questionQueue` |
+| `POST` | `/api/runs` | Persist a completed run (auth). Body includes client `id` (UUID), optional `questionQueue`, and optional `completedAt` for a game that waited on the device |
 | `GET` | `/api/runs/mine` | Match history for the signed-in user |
 | `POST` | `/api/runs/:id/share` | Freeze that mini-game’s prompt list; returns `{ shareId, url }` |
 | `PATCH` | `/api/runs/:id/rating` | Body `{ thumb: "up" \| "down" }` |
