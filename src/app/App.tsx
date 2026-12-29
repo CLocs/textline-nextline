@@ -30,13 +30,17 @@ import { pushHomeTile, signedOutTile } from "../lib/shell/homeTile";
 import {
   clearHash,
   consumeLoginReturn,
+  curateHash,
   isSafeLoginReturn,
   loginReturnFromRoute,
   parseHash,
   peekLoginReturn,
   profileHash,
+  pushHash,
   rememberLoginReturn,
+  replaceHash,
   setHash,
+  titleHash,
   type ProfileTab,
 } from "../lib/routing/hash";
 import { LibraryScreen, type LibraryNavRequest, type LibrarySection } from "../components/LibraryScreen";
@@ -167,6 +171,10 @@ export function App() {
       void beginSharedPlayRef.current(shareId);
       return;
     }
+    if (returnTo?.startsWith("title/") || returnTo?.startsWith("curate/")) {
+      setHash(returnTo);
+      return;
+    }
     if (returnTo?.startsWith("parallel/")) {
       setHash(returnTo);
       return;
@@ -276,7 +284,8 @@ export function App() {
     setSkipReveal(null);
     setPendingRun(null);
     setScreen("play");
-    clearHash();
+    // Keep the link in the address bar, so a refresh reopens this game.
+    pushHash(`play/${shareId}`);
   }
 
   beginSharedPlayRef.current = beginSharedPlay;
@@ -322,8 +331,46 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    function applyRoute() {
+    function applyRoute(event?: HashChangeEvent) {
       const route = parseHash();
+      if (route.kind === "home") {
+        // Only a browser Back or Forward gets here. In-app ways Home clear the hash silently.
+        if (event) handleBackToLibrary();
+        return;
+      }
+      if (route.kind === "title" || route.kind === "curate") {
+        const path = loginReturnFromRoute(route)!;
+        if (!user && !getStoredUser()) {
+          setLoginMessage("Sign in to open this title.");
+          captureLoginReturn(path);
+          setScreen("login");
+          setHash(`login?return=${encodeURIComponent(path)}`);
+          return;
+        }
+        const entry = listCatalogEntries(true).find((item) => item.id === route.titleId);
+        if (!entry) {
+          handleBackToLibrary();
+          setRouteError("That title is not in the library.");
+          return;
+        }
+        setRouteError(null);
+        setShareMessage(null);
+        setPendingEntry(entry);
+        if (route.kind === "title") {
+          setCurateFocusLineIndex(null);
+          setScreen("setup");
+          return;
+        }
+        // The browser's Back can return to the noted line too, which ends that step of the trail.
+        setNoteTrail((trail) => {
+          const from = trail.at(-1);
+          return from?.entry.id === entry.id && from.lineIndex === route.lineIndex ? trail.slice(0, -1) : trail;
+        });
+        setCurateFocusLineIndex(route.lineIndex ?? null);
+        setCurateVisit((visit) => visit + 1);
+        setScreen("curate");
+        return;
+      }
       if (route.kind === "unsub") {
         setUnsubToken(route.token);
         setScreen("unsub");
@@ -490,9 +537,10 @@ export function App() {
     applyRoute();
     window.addEventListener("hashchange", applyRoute);
     return () => window.removeEventListener("hashchange", applyRoute);
-    // intentionally depend on user so share links retry after login
+    // Depend on who is signed in, so links retry after login. A refreshed profile for the same
+    // person must not reapply the link: it would restart a game or drop them back to its page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, entries]);
+  }, [user?.id, entries]);
 
   function beginGame(entry: CatalogEntry, setup: GameSetup) {
     visitAnswerRef.current = false;
@@ -533,6 +581,8 @@ export function App() {
     setSkipReveal(null);
     setPendingRun(null);
     setScreen("play");
+    // This game has no link of its own. A refresh lands on the title it came from.
+    replaceHash(titleHash(entry.id));
   }
 
   function handleAnswerQuote(line: DailyLine) {
@@ -573,23 +623,18 @@ export function App() {
     setPendingEntry(entry);
     setCurateFocusLineIndex(null);
     setShareMessage(null);
+    setRouteError(null);
     setScreen("setup");
-  }
-
-  function handleOpenSearchTitle(entry: CatalogEntry) {
-    setPendingEntry(entry);
-    setCurateFocusLineIndex(null);
-    setShareMessage(null);
-    setScreen("setup");
-    clearHash();
+    pushHash(titleHash(entry.id));
   }
 
   function handleOpenSearchLine(entry: CatalogEntry, lineIndex: number) {
     setPendingEntry(entry);
     setShareMessage(null);
+    setRouteError(null);
     setCurateFocusLineIndex(lineIndex);
     setScreen("curate");
-    clearHash();
+    pushHash(curateHash(entry.id, lineIndex));
   }
 
   function jumpToCurateLine(entry: CatalogEntry, lineIndex: number) {
@@ -603,9 +648,11 @@ export function App() {
     const target = listCatalogEntries(true).find((entry) => entry.id === link.titleId);
     if (!target || !pendingEntry) return;
     setNoteTrail((trail) => [...trail, { entry: pendingEntry, lineIndex: fromLineIndex }]);
+    // So the browser's Back returns to this note, not to the top of the list.
+    replaceHash(curateHash(pendingEntry.id, fromLineIndex));
     if (link.kind === "line") jumpToCurateLine(target, link.lineIndex);
     else {
-      handleOpenSearchTitle(target);
+      handlePickEpisode(target);
       window.scrollTo(0, 0);
     }
   }
@@ -963,7 +1010,7 @@ export function App() {
         <SearchScreen
           entries={entries}
           onBack={handleBackToLibrary}
-          onOpenTitle={handleOpenSearchTitle}
+          onOpenTitle={handlePickEpisode}
           onOpenLine={handleOpenSearchLine}
         />
       )}
@@ -1041,6 +1088,7 @@ export function App() {
           onCurate={() => {
             setCurateFocusLineIndex(null);
             setScreen("curate");
+            pushHash(curateHash(pendingEntry.id));
           }}
           onShareMiniGame={() => void handleShareMiniGame()}
           shareBusy={shareBusy}
@@ -1057,6 +1105,7 @@ export function App() {
           onBack={() => {
             setCurateFocusLineIndex(null);
             setScreen("setup");
+            pushHash(titleHash(pendingEntry.id));
           }}
           onOpenParallel={(packId) => {
             setParallelPackId(packId);

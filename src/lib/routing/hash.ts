@@ -5,6 +5,8 @@ export type HashRoute =
   | { kind: "login"; returnTo?: string }
   | { kind: "auth"; token: string; returnTo?: string }
   | { kind: "play"; shareId: string }
+  | { kind: "title"; titleId: string }
+  | { kind: "curate"; titleId: string; lineIndex?: number }
   | { kind: "parallel"; packId: string }
   | { kind: "friend"; token: string }
   | { kind: "chats" }
@@ -36,6 +38,8 @@ export function isSafeLoginReturn(value: string | null | undefined): value is st
     return true;
   }
   if (/^play\/[A-Za-z0-9_-]{1,64}$/.test(value)) return true;
+  if (/^title\/[A-Za-z0-9_-]{1,160}$/.test(value)) return true;
+  if (/^curate\/[A-Za-z0-9_-]{1,160}(\/[1-9]\d{0,5})?$/.test(value)) return true;
   if (/^daily\/[0-2]$/.test(value)) return true;
   if (value === "instant") return true;
   if (/^parallel\/[A-Za-z0-9_-]{1,64}$/.test(value)) return true;
@@ -72,6 +76,8 @@ export function loginReturnFromRoute(route: HashRoute): string | undefined {
     return isSafeLoginReturn(route.returnTo) ? route.returnTo : undefined;
   }
   if (route.kind === "play") return `play/${route.shareId}`;
+  if (route.kind === "title") return titleHash(route.titleId);
+  if (route.kind === "curate") return curateHash(route.titleId, route.lineIndex);
   if (route.kind === "parallel") return `parallel/${route.packId}`;
   if (route.kind === "friend") return `friend/${route.token}`;
   if (route.kind === "chats") return "chats";
@@ -126,6 +132,19 @@ export function parseHash(hash = typeof window !== "undefined" ? window.location
   const playMatch = path.match(/^play\/([^/]+)$/);
   if (playMatch?.[1]) {
     return { kind: "play", shareId: decodeURIComponent(playMatch[1]) };
+  }
+
+  const titleMatch = path.match(/^title\/([^/]+)$/);
+  if (titleMatch?.[1]) {
+    return { kind: "title", titleId: decodeURIComponent(titleMatch[1]) };
+  }
+
+  const curateMatch = path.match(/^curate\/([^/]+)(?:\/([1-9]\d{0,5}))?$/);
+  if (curateMatch?.[1]) {
+    const titleId = decodeURIComponent(curateMatch[1]);
+    return curateMatch[2]
+      ? { kind: "curate", titleId, lineIndex: Number(curateMatch[2]) - 1 }
+      : { kind: "curate", titleId };
   }
 
   const parallelMatch = path.match(/^parallel\/([^/]+)$/);
@@ -189,6 +208,28 @@ export function profileHash(tab: ProfileTab): string {
   if (tab === "account") return "profile";
   if (tab === "inbox") return "profile/chats";
   return `profile/${tab}`;
+}
+
+/** A title's own page, where a game is set up. */
+export function titleHash(titleId: string): string {
+  return `title/${titleId}`;
+}
+
+/** Curate for one title, on one line when given. The link counts lines from 1, as Curate shows them. */
+export function curateHash(titleId: string, lineIndex?: number | null): string {
+  return typeof lineIndex === "number" ? `curate/${titleId}/${lineIndex + 1}` : `curate/${titleId}`;
+}
+
+/** Name the page already on screen. Adds a Back step, and fires no `hashchange`. */
+export function pushHash(route: string): void {
+  if (typeof window === "undefined" || window.location.hash === `#/${route}`) return;
+  window.history.pushState(null, "", `#/${route}`);
+}
+
+/** Like `pushHash`, but takes the place of the current Back step. */
+export function replaceHash(route: string): void {
+  if (typeof window === "undefined") return;
+  window.history.replaceState(null, "", `#/${route}`);
 }
 
 export function setHash(route: string): void {

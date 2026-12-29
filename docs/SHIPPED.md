@@ -475,6 +475,7 @@ Chat send, profile shelf, search filter, and seed backfill stay parked — [ROAD
 2. **Popular | Starred by me** — default Popular ranks by crowd counts from `GET /api/stars/popular-global`; Mine filters to personal stars (local + synced).
 3. **Results** — Titles section, then Lines (title + snip). Empty query browses popular / your stars.
 4. **Open** — tap a title → Setup for that title; tap a line → Curate scrolled to that index.
+5. **Links** — each title has its own address, so a refresh, a bookmark or the browser's Back keeps your place: `#/title/:titleId` for Setup, `#/curate/:titleId` for Curate, and `#/curate/:titleId/:line` for one line, numbered as Curate shows it. A shared mini-game keeps `#/play/:shareId` while you play, and a refresh starts it again from the first line. A mini-game you started yourself has no address of its own, so a refresh lands on its title.
 
 **Not this (v1):** semantic / NLP search; OpenSubtitles / live SRT fetch; searching people; Worker FTS (revisit if the catalog outgrows the client bundle).
 
