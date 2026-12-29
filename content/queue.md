@@ -276,7 +276,7 @@ SRT: `[x]` downloaded into `inbox/srt/`, `[ ] missing`, `[x] short` if the file 
 | 4 | 1 | 0 | [Serenity](https://boxd.it/g9sk) | 2019 | 4.5 |  | [ ] missing |
 | 4 | 1 | 0 | [Shin Ultraman](https://boxd.it/nwas) | 2022 | 4.5 |  | [ ] missing |
 | 4 | 1 | 0 | [Taylor Swift: The Eras Tour](https://boxd.it/HTIi) | 2023 | 4.5 |  | [ ] missing |
-| 4 | 1 | 0 | [The Avengers](https://boxd.it/1xFW) | 2012 | 4.5 |  | [ ] missing |
+| 4 | 1 | 0 | [The Avengers](https://boxd.it/1xFW) | 2012 | 4.5 |  | [x] |
 | 4 | 1 | 0 | [The Core](https://boxd.it/1YVs) | 2003 | 4.5 |  | [ ] missing |
 | 4 | 1 | 0 | [The Girl with the Dragon Tattoo](https://boxd.it/2Pa) | 2011 | 4.5 |  | [ ] missing |
 | 4 | 1 | 0 | [The Ice Road](https://boxd.it/o0C2) | 2021 | 4.5 |  | [ ] missing |
