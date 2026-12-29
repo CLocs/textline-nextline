@@ -78,7 +78,7 @@ An utterance that matches a catalog line is a lock, not a note. The words betwee
 
 Speaker labels start as `Speaker 1`. Rename in place. Link a label to a friend when you decide they are the same person.
 
-A later note may name another title's line. That pointer is not an analogy pack.
+A later note may name another title's line. That pointer is not an analogy pack. How it would be typed is Links in notes, in [ROADMAP.md](ROADMAP.md#later).
 
 ## Still later
 

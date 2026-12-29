@@ -69,7 +69,7 @@ Steam, premium GIFs, and automatic SRT/video fill already stop on this same righ
 
 The note half of **w2g**. Same plan: [W2G.md](W2G.md). Procedure: [line-notes](../.cursor/skills/line-notes/SKILL.md).
 
-**Shipped.** A typed note on a starred or quoted line, shown in Curate, stored in this browser. HeyPocket, the Sync mic, speakers, and a pointer at another line follow, one at a time.
+**Shipped.** A typed note on a starred or quoted line, shown in Curate, stored in this browser. HeyPocket, the Sync mic, speakers, and a pointer at another line follow, one at a time. The pointer’s design is **Links in notes**, in [Later](#later).
 
 ## 2.12 Home widget
 
@@ -142,6 +142,14 @@ Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
 **Quote parallels Medium.** Situation blurb + moderated URL; bidirectional links; up/down votes; Home Parallels rail; short pack chat; diff view of a rewrite. Light packs already shipped.
 
 **Standalone quote ties.** Send a quote in Chats with nothing to guess; quote shelf on the profile; quote marks seeding parallel packs; Quotes filter in global search; cover stills preferring a quote-marked frame. Quote mark on Curate/Play + daily/Home card already shipped.
+
+**Links in notes.** *(Idea, Dec 2026.)* While typing a [line note](#211-line-notes), `[[` searches titles and `((` searches lines. A pick saves a link to that title, or to that `titleId` + `lineIndex`. This is the design for the pointer at another title’s line in [W2G.md](W2G.md#notes), and it can reuse the matching behind global search. It is not an analogy pack; that stays **Quote parallels**. Links can work while notes live in one browser. Friends seeing them, or a title listing the quotes that mention it, needs notes saved to accounts first.
+
+**Movie notes.** *(Idea, Dec 2026. Open: is this scope creep?)* One short note per person per title, a small take on a movie review, using the same `[[` and `((` links. Those links are how you get from a movie or quote you like to another one. Needs notes on accounts to be seen by anyone else. Leaning no, not decided: star ratings, because Letterboxd already does them and “star” means a quiz line here; and a review feed, because it pulls the app away from the next line.
+
+**Top movies.** *(Idea, Dec 2026.)* See the movies a person likes most, worked out from what they already do: starred and loved lines, quotes, notes, mini-games played, and thumbs. No rating to fill in. Shares its signals with **Liked titles on the daily** in [Next](#next), but ranks titles for one person. It does not change crowd line order; that is **Weighted popular**. Open: how much each signal counts, and who can see the list.
+
+Leaning order for these three, not decided: save notes to accounts, links in notes, movie notes, then top movies.
 
 **Watch-list connections.** Player-facing Letterboxd (and maybe Trakt) → “you might like” + requests. Owner ZIP ingest already exists. Light title search/request shipped first.
 
