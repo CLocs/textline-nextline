@@ -2,7 +2,7 @@
 
 Watch together done right. Highlight a line in Textline, keep the list on the picture, and keep what the room said on that line.
 
-2.10 (highlight and Sync) and 2.11 (a typed note in this browser) are shipped. HeyPocket, speakers, the Sync mic note, and a pointer at another line are still later. The roadmap indexes both. The steps an agent runs are [watch-highlight](../.cursor/skills/watch-highlight/SKILL.md) and [line-notes](../.cursor/skills/line-notes/SKILL.md).
+2.10 (highlight and Sync) and 2.11 (a typed note in this browser) are shipped. So are links from a note to a title or line. HeyPocket, speakers, and the Sync mic note are still later. The roadmap indexes both. The steps an agent runs are [watch-highlight](../.cursor/skills/watch-highlight/SKILL.md) and [line-notes](../.cursor/skills/line-notes/SKILL.md).
 
 Opened on a live watch of The Odyssey (1997).
 
@@ -88,7 +88,18 @@ A write names the version it started from. If another device changed the note si
 
 **Profile → Account** says how many notes are saved, or how many are still only on this device, with **Upload now**. The local-dev sign-in never uploads.
 
-A later note may name another title's line. That pointer is not an analogy pack.
+### Links in a note
+
+While typing, `[[` searches titles and `((` searches lines, with the matching behind global search. Your starred lines come first, and `((` with nothing after it lists only those. Arrows and Enter pick, Escape closes the list. Pressing a link in a saved note opens that title, or Curate on that line, with a button back to the note.
+
+A link is saved inside the note's text, so it syncs with the note and needs no column of its own:
+
+```
+[[Barbie (2023)|barbie-2023]]
+((Hello, Barbie.|barbie-2023:12))
+```
+
+The number is the 0-based `lineIndex`. The words are a copy from when the link was made. If the title leaves the catalog, they stay as plain words. The editor hides the part after `|`; changing a link's words by hand turns it into plain words. Code: `src/lib/watch/noteLinks.ts`. A link is not an analogy pack.
 
 ## Still later
 

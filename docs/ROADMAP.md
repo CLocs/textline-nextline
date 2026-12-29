@@ -24,7 +24,7 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 | 2.8 Teach, MCQ similarity, parallels Light, image export, daily email, Play now | Shipped |
 | 2.9 Standalone quotes, global search, play UX, PWA-lite, title requests | Shipped |
 | 2.10 w2g Watch | Shipped |
-| 2.11 w2g Line notes | Shipped (HeyPocket, speakers, the Sync mic note, and a pointer at another line later) |
+| 2.11 w2g Line notes | Shipped (HeyPocket, speakers, and the Sync mic note later) |
 | Send streaks from Curate | Shipped |
 | **2.12 Home widget** | Android tile in the shell: streak, Done today or Not yet, and the day’s line. Not checked on a phone. No store listing |
 | **2.13 Line corrections** | Not started. Signed-in suggestions, owner accept or revoke, overlay on the imported file. [LINE-EDITS.md](LINE-EDITS.md) |
@@ -69,7 +69,7 @@ Steam, premium GIFs, and automatic SRT/video fill already stop on this same righ
 
 The note half of **w2g**. Same plan: [W2G.md](W2G.md). Procedure: [line-notes](../.cursor/skills/line-notes/SKILL.md).
 
-**Shipped.** A typed note on a starred or quoted line, shown in Curate, saved to the account (D1 `line_notes`). HeyPocket, the Sync mic, speakers, and a pointer at another line follow, one at a time.
+**Shipped.** A typed note on a starred or quoted line, shown in Curate, saved to the account (D1 `line_notes`). `[[` links a title and `((` links a line. HeyPocket, the Sync mic, and speakers follow, one at a time.
 
 ## 2.12 Home widget
 

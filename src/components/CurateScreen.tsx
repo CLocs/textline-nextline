@@ -41,6 +41,8 @@ import {
   type TimedLine,
 } from "../lib/watch/followClock";
 import { getLineNotesForTitle, saveLineNote, type StoredLineNote } from "../lib/watch/lineNotes";
+import { closeNoteDraft, openNoteDraft, type NoteLink } from "../lib/watch/noteLinks";
+import { NoteLinkTextarea, NoteText } from "./NoteLinks";
 import { syncLineNotes, useLineNoteGeneration, useLineNoteSync } from "../lib/watch/lineNotesSync";
 import { createHeardLog } from "../lib/watch/heardLog";
 import { openSpeechListener, speechRecognitionSupported, type SpeechListener } from "../lib/watch/speechListener";
@@ -82,9 +84,11 @@ type Props = {
   onOpenParallel: (packId: string) => void;
   /** Scroll / highlight this line when opening from global search. */
   focusLineIndex?: number | null;
+  /** A link in the note on `fromLineIndex` was pressed. */
+  onOpenNoteLink: (link: NoteLink, fromLineIndex: number) => void;
 };
 
-export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: Props) {
+export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, focusLineIndex }: Props) {
   const title = getTitle(entry.id);
   const [pendingFixes, setPendingFixes] = useState<Set<number>>(() => new Set());
   useEffect(() => {
@@ -1082,6 +1086,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, focusLineIndex }: 
                       saveLineNote(entry.id, lineIndex, words, seenText);
                       void syncLineNotes();
                     }}
+                    onOpenLink={(link) => onOpenNoteLink(link, lineIndex)}
                     suggest={
                       <LineSuggest
                         titleId={entry.id}
@@ -1269,6 +1274,7 @@ function LineNoteField({
   onEdit,
   onClose,
   onSave,
+  onOpenLink,
   marks,
   icons,
   suggest,
@@ -1282,19 +1288,20 @@ function LineNoteField({
   onEdit: () => void;
   onClose: () => void;
   onSave: (words: string, seenText: string) => void;
+  onOpenLink: (link: NoteLink) => void;
   marks: ReactNode;
   icons: ReactNode;
   suggest?: ReactNode;
   children: ReactNode;
 }) {
-  const [draft, setDraft] = useState(text);
+  const [draft, setDraft] = useState(() => openNoteDraft(text));
   /** The note as it read when they opened it. */
   const seenTextRef = useRef(text);
   const areaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (editing) return;
-    setDraft(text);
+    setDraft(openNoteDraft(text));
     seenTextRef.current = text;
   }, [editing, text]);
 
@@ -1304,12 +1311,12 @@ function LineNoteField({
   }, [editing]);
 
   function commit() {
-    onSave(draft, seenTextRef.current);
+    onSave(closeNoteDraft(draft.draft, draft.links), seenTextRef.current);
     onClose();
   }
 
   function cancel() {
-    setDraft(text);
+    setDraft(openNoteDraft(text));
     onClose();
   }
 
@@ -1344,39 +1351,33 @@ function LineNoteField({
           >
             <PersonMark label={person.label} src={person.src} />
             <div className="curate-note-body">
-              <label>
-                <span className="sr-only">Note on this line</span>
-                <textarea
-                  ref={areaRef}
-                  rows={2}
-                  value={draft}
-                  data-curate-note="true"
-                  onChange={(event) => setDraft(event.target.value)}
-                  onKeyDown={(event) => {
-                    const action = curateHotkeyAction({
-                      key: event.key,
-                      ctrlKey: event.ctrlKey,
-                      metaKey: event.metaKey,
-                      altKey: event.altKey,
-                      repeat: event.repeat,
-                      typing: true,
-                      noteFocused: true,
-                      noteOpen: true,
-                    });
-                    if (action === "save-note") {
-                      event.preventDefault();
-                      event.stopPropagation();
-                      commit();
-                    } else if (action === "cancel-note") {
-                      event.preventDefault();
-                      event.stopPropagation();
-                      cancel();
-                    }
-                  }}
-                  placeholder="What the room said"
-                  autoFocus
-                />
-              </label>
+              <NoteLinkTextarea
+                areaRef={areaRef}
+                draft={draft.draft}
+                links={draft.links}
+                onChange={(words, links) => setDraft({ draft: words, links })}
+                onKeyDown={(event) => {
+                  const action = curateHotkeyAction({
+                    key: event.key,
+                    ctrlKey: event.ctrlKey,
+                    metaKey: event.metaKey,
+                    altKey: event.altKey,
+                    repeat: event.repeat,
+                    typing: true,
+                    noteFocused: true,
+                    noteOpen: true,
+                  });
+                  if (action === "save-note") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    commit();
+                  } else if (action === "cancel-note") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    cancel();
+                  }
+                }}
+              />
               <div className="curate-note-actions">
                 <button type="submit" className="button primary">
                   Save note
@@ -1391,7 +1392,7 @@ function LineNoteField({
           <div className="curate-note">
             <PersonMark label={person.label} src={person.src} />
             <div className="curate-note-body">
-              <p className="curate-note-text">{text}</p>
+              <NoteText text={text} onOpenLink={onOpenLink} />
               {unsaved ? (
                 <p className="curate-note-unsaved">Only on this device so far</p>
               ) : null}
