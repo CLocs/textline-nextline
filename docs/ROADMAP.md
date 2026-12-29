@@ -63,7 +63,7 @@ Steam, premium GIFs, and automatic SRT/video fill already stop on this same righ
 
 **Shipped.** Sync, in Curate. Tap Sync, the first heard line starts the clock, and a finished line hands off to the next cue. Every few seconds the words just heard are matched again, behind the clock and ahead of it, so a drift gets pulled back. Stop holds the list. Tap Sync again after a pause, a seek, or a bad lock.
 
-**In Curate.** **Sync and Jump to line** clears a filter and shows that cue. **Start here** starts the clock on that cue, then advances on the transcript while the mic keeps listening. [W2G.md](W2G.md).
+**In Curate.** **Jump to line** clears a filter and shows that cue. **Start here** starts the clock on that cue, then advances on the transcript while the mic keeps listening. [W2G.md](W2G.md).
 
 ## 2.11 Line notes
 
