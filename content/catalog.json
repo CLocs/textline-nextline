@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T03:58:47.247Z",
+  "updatedAt": "2026-12-29T03:01:06.947Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -10,6 +10,26 @@
       "importedAt": "2026-11-09T04:31:45.960Z",
       "meta": {
         "year": 2007
+      }
+    },
+    {
+      "id": "avengers-age-of-ultron-2015",
+      "title": "Avengers: Age of Ultron (2015)",
+      "lineCount": 1715,
+      "sourceFilename": "Avengers.Age.of.Ultron.2015.eng.srt",
+      "importedAt": "2026-12-29T03:01:06.614Z",
+      "meta": {
+        "year": 2015
+      }
+    },
+    {
+      "id": "avengers-infinity-war-2018",
+      "title": "Avengers: Infinity War (2018)",
+      "lineCount": 1877,
+      "sourceFilename": "Avengers.Infinity.War.2018.eng.srt",
+      "importedAt": "2026-12-29T03:01:06.943Z",
+      "meta": {
+        "year": 2018
       }
     },
     {
@@ -5080,6 +5100,16 @@
       "importedAt": "2026-09-16T02:46:38.943Z",
       "meta": {
         "year": 2005
+      }
+    },
+    {
+      "id": "the-avengers-2012",
+      "title": "The Avengers (2012)",
+      "lineCount": 1601,
+      "sourceFilename": "The.Avengers.2012.eng.srt",
+      "importedAt": "2026-12-29T03:01:06.245Z",
+      "meta": {
+        "year": 2012
       }
     },
     {
