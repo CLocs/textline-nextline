@@ -25,7 +25,7 @@ A dimension is one release-shaped sub-version. [Directions](../../docs/ROADMAP.m
 
    The roadmap states the outcome and the order. The steps an agent runs stay in `.cursor/skills/`. A direction a person will reopen gets a page in `docs/`, linked from that section. The Cursor plan file under `~/.cursor/plans/` is session-local. It is not the source of truth.
 
-4. Add a Status row, and place the feature in its direction’s tree, under what it builds on. If a Later bullet is the same idea, point it at the new section and delete the duplicate sentences.
+4. Add a Status row, and place the feature in its direction’s tree, under what it builds on. A big one also gets a box and a `click` line on the [Map](../../docs/ROADMAP.md#map). Its links must be full `https://github.com/…` addresses, because GitHub breaks relative ones inside a diagram. If a Later bullet is the same idea, point it at the new section and delete the duplicate sentences.
 
 5. A question, or a product that is not built, is a spike. A repeatable procedure is a skill. Do not write a skill that pretends the spike exists.
 
