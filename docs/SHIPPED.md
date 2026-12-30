@@ -384,11 +384,11 @@ Medium (situation blurbs, Home rail, pack chat) is deferred — [ROADMAP.md](ROA
 
 **Why:** Habit loop without opening the app cold. Each card shows the choices, so a familiar answer is a reason to tap through and play.
 
-**Pick.** The line of the day is the same for everyone. The other two follow the player’s own stars as far as those go. Do not reuse a textline within **7 days**.
+**Pick.** The line of the day is the same for everyone. The other two are the player’s own loved lines, then their stars, as far as those go. Do not reuse a textline within **7 days**.
 
 1. Keep only lines that have a scene frame.
 2. Slot 1: **line of the day**. One date-seeded **loved** line that has a frame and was not the line of the day this week. Same line for everyone. If no loved line is left, fill it from top starred the same way as slots 2–3.
-3. Slots 2–3: two date-seeded **starred** lines. Use the player’s own framed stars first. Fill any gap from **top starred** (highest global star counts) that were not sent this week and are not slot 1.
+3. Slots 2–3: two date-seeded lines of the player’s own. Framed **loved** lines first, then their other framed stars. Fill any gap from the crowd’s loved lines, then **top starred** (highest global star counts). None were sent this week, and none is slot 1. Played or liked *titles* do not count, only lines.
 4. If the framed pool is used up for the week, send fewer than 3 rather than repeating.
 5. Each card’s choices are a normal MCQ for that prompt (correct next line + distractors). The email does **not** mark which choice is right.
 
@@ -400,13 +400,11 @@ Medium (situation blurbs, Home rail, pack chat) is deferred — [ROADMAP.md](ROA
 
 **Mail.** Resend, the same sender as magic links. No SendGrid. Cron on the Worker at 05:00 UTC (midnight in New York in winter, 1am in summer), so the mail is waiting for the day. Profile → Account → **Email me today’s three** opts in. Every mail has an unsubscribe link (`#/unsub?token=`) that works without signing in. Nobody is mailed until they opt in.
 
-**In the app.** Home opens on today’s three cards, in their own section above Play now. Tap a card to start there, then the next, then wrap. Finishing the three records a day streak; the badge at the top of Home is how many days in a row. The frame list is `content/stills-lines.json`. The 7-day skip is computed from the date, so it stays the same for everyone without a send log. The mail uses that same pick. A per-user send row only stops a second mail the same day.
+**In the app.** Home opens on today’s three cards, in their own section above Play now. Tap a card to start there, then the next, then wrap. Finishing the three records a day streak; the badge at the top of Home is how many days in a row. The frame list is `content/stills-lines.json`. The 7-day skip is computed from the date, so it stays the same for everyone without a send log. The mail uses that same pick. The player’s stars come from the account, so every device and the mail agree. Home keeps the day’s three once drawn, so a line loved today counts from tomorrow. A per-user send row only stops a second mail the same day.
 
 **Catalog.** `npm run build` writes `public/daily-mail-catalog.json` (framed prompts, next line, distractors). The cron fetches it from the site. The file is not committed.
 
 Not the same as **Daily challenge** (one public quiz for everyone). Export image stays available from the review card via [Share quote as image](#share-quote-as-image).
-
-A later pass should prefer stars from movies the player likes — [ROADMAP.md](ROADMAP.md#later).
 
 ---
 
@@ -430,7 +428,7 @@ A show picker stays off. A show still needs an episode.
 
 Marks light up at 3 / 7 / 30 on the streak, 10 / 30 / 100 on days finished, and 1 / 5 / 10 on mini-As. The number on the mark stays the live count. Friend cards keep those marks on one row.
 
-**Favorite quote.** After a finished mini, the complete screen lists that game’s lines. Pick one. The card is the still, the line, and the next line, with star, love, send, and export. Leaving without a pick saves nothing. Liked titles on the daily stay later — [ROADMAP.md](ROADMAP.md#next). Play 3 stays a random draw.
+**Favorite quote.** After a finished mini, the complete screen lists that game’s lines. Pick one. The card is the still, the line, and the next line, with star, love, send, and export. Leaving without a pick saves nothing. Loving a line there puts it in your daily pool. Play 3 stays a random draw.
 
 ---
 
@@ -447,7 +445,7 @@ Shipped. A quote mark that is not a quiz, global search, clearer play, Add to Ho
 | Mark | Means | Feeds |
 |------|-------|-------|
 | **Star** | this line sets up the next one | mini-game pool, crowd popular, 1-line shares |
-| **♥ Love** (cap 5) | this setup is golden | queue bias, line of the day |
+| **♥ Love** (cap 5) | this setup is golden | queue bias, line of the day, first pick for your own daily cards |
 | **Quote** | this line stands on its own | the daily mail and Home — **never** the quiz pool |
 
 - A quote mark does not reach `buildMiniGameQueue`, `/api/stars/popular`, or a frozen share unless the line is **also** starred. The marks are independent: a line can be both.

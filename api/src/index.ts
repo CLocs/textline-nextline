@@ -39,6 +39,7 @@ import {
 import {
   deleteStar,
   fetchMyStars,
+  fetchAllMyStars,
   fetchLovedStarsGlobal,
   fetchPopularStars,
   fetchPopularStarsGlobal,
@@ -1139,6 +1140,15 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
       origin,
       allowed,
     );
+  }
+
+  // Signed-in only: an expired session must fail here, not read as "no stars".
+  if (request.method === "GET" && pathname === "/api/stars/all-mine") {
+    const sessionUser = await getSessionUser(env.DB, getBearerToken(request));
+    if (!sessionUser) {
+      return errorResponse("Unauthorized", 401, origin, allowed);
+    }
+    return jsonResponse({ stars: await fetchAllMyStars(env.DB, sessionUser.id) }, 200, origin, allowed);
   }
 
   if (request.method === "GET" && pathname === "/api/stars/loved-global") {

@@ -10,7 +10,7 @@ Nothing in progress. **Keep it going** shipped in November: [SHIPPED.md](SHIPPED
 
 ## Next
 
-1. **Liked titles on the daily.** A played title (or show, via a played episode) counts as liked. Daily mail starred cards prefer the player’s stars on those titles, then crowd stars on the same titles. Line of the day stays global. Play 3 stays a random draw, so it keeps offering titles outside that set.
+Open. **Liked titles on the daily** was replaced by your own loved lines, which lead the daily now: [SHIPPED.md](SHIPPED.md#daily-quote-email). The next build is not chosen yet; [2.15 Shared notes](#215-shared-notes) is the leading proposal.
 
 ## Directions
 
@@ -47,7 +47,7 @@ A reason to come back each day, and a streak worth protecting.
 
 - **Today’s three quotes** (shipped)
   - **Daily email** (shipped)
-    - **Liked titles on the daily** ([next](#next))
+    - **Your loved lines on the daily** (shipped)
   - **Day streak**, with Cue on the Home card (shipped)
     - **[Android tile](#212-home-widget)** (built)
       - **iOS tile** (planned, [IOS-WIDGET.md](IOS-WIDGET.md))
@@ -235,7 +235,7 @@ Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
 
 **Movie notes.** *(Idea, Dec 2026. Open: is this scope creep?)* One short note per person per title, a small take on a movie review, using the same `[[` and `((` links. Those links are how you get from a movie or quote you like to another one. Saves to the account the way line notes do. Leaning no, not decided: star ratings, because Letterboxd already does them and “star” means a quiz line here; and a review feed, because it pulls the app away from the next line.
 
-**Top movies.** *(Idea, Dec 2026.)* See the movies a person likes most, worked out from what they already do: starred and loved lines, quotes, notes, mini-games played, and thumbs. No rating to fill in. Shares its signals with **Liked titles on the daily** in [Next](#next), but ranks titles for one person. It does not change crowd line order; that is **Weighted popular**. Open: how much each signal counts, and who can see the list.
+**Top movies.** *(Idea, Dec 2026.)* See the movies a person likes most, worked out from what they already do: starred and loved lines, quotes, notes, mini-games played, and thumbs. No rating to fill in. It does not change crowd line order; that is **Weighted popular**. Open: how much each signal counts, and who can see the list.
 
 Leaning order, not decided: movie notes, then top movies.
 

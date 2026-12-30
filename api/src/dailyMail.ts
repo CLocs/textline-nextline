@@ -1,7 +1,7 @@
 import { createMagicToken } from "./crypto.js";
 import { currentDailyStreak, fetchDailyStreak } from "./dailyStreak.js";
 import { fetchMyQuotes, fetchPopularQuotesGlobal } from "./quotes.js";
-import { fetchLovedStarsGlobal, fetchPopularStarsGlobal } from "./stars.js";
+import { fetchAllMyStars, fetchLovedStarsGlobal, fetchPopularStarsGlobal } from "./stars.js";
 import {
   dailyCardsOn,
   lineKey,
@@ -89,7 +89,7 @@ export function globalDailyPool(
 }
 
 export function personalDailyPool(
-  stars: { titleId: string; lineIndex: number }[],
+  stars: { titleId: string; lineIndex: number; loved: boolean }[],
   framed: Set<string>,
 ): DailyLine[] {
   const seen = new Set<string>();
@@ -102,7 +102,7 @@ export function personalDailyPool(
       titleId: star.titleId,
       lineIndex: star.lineIndex,
       count: 1,
-      loved: false,
+      loved: star.loved,
     });
   }
   return pool;
@@ -436,20 +436,6 @@ async function listOptedInUsers(db: D1Database): Promise<MailUser[]> {
   }));
 }
 
-async function listUserStars(
-  db: D1Database,
-  userId: string,
-): Promise<{ titleId: string; lineIndex: number }[]> {
-  const result = await db
-    .prepare(`SELECT title_id, line_index FROM stars WHERE player_id = ?`)
-    .bind(userId)
-    .all<{ title_id: string; line_index: number }>();
-  return (result.results ?? []).map((row) => ({
-    titleId: row.title_id,
-    lineIndex: row.line_index,
-  }));
-}
-
 async function alreadySent(db: D1Database, userId: string, sentOn: string): Promise<boolean> {
   const row = await db
     .prepare(`SELECT user_id FROM daily_mail_sends WHERE user_id = ? AND sent_on = ?`)
@@ -566,7 +552,7 @@ export async function sendDailyMails(
       skipped += 1;
       continue;
     }
-    const personal = personalDailyPool(await listUserStars(env.DB, user.id), framed);
+    const personal = personalDailyPool(await fetchAllMyStars(env.DB, user.id), framed);
     const cards = cardsForMail(date, cues, globalPool, personal);
     if (cards.length === 0) {
       skipped += 1;
