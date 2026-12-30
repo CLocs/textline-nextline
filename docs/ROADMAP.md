@@ -10,6 +10,8 @@ Nothing in progress. **Keep it going** shipped in November: [SHIPPED.md](SHIPPED
 
 ## Next
 
+[↑ Map](#map)
+
 Open. **Liked titles on the daily** was replaced by your own loved lines, which lead the daily now: [SHIPPED.md](SHIPPED.md#daily-quote-email). The next build is not chosen yet; [2.15 Shared notes](#215-shared-notes) is the leading proposal.
 
 ## Directions
@@ -18,7 +20,84 @@ A direction is somewhere the app is heading. A feature can ship alone, but a dir
 
 Work one direction at a time, from the top of its tree down.
 
+### Map
+
+The big features in each direction. A box builds on the one to its left. Green ✓ is built, yellow ➜ is next or proposed next, and grey is later. Press a box to open its section, and **↑ Map** in a section to come back. The full trees are below.
+
+```mermaid
+flowchart LR
+  T(["Textline Nextline"]):::dir
+  T --> A["Annotate the line<br/>social Genius"]:::dir
+  A --> A1["✓ Star, love, quote a line"]:::done
+  A1 --> A2["✓ Line notes and links"]:::done
+  A2 --> A3["➜ Shared notes"]:::next
+  A3 --> A4["Line page, votes, replies"]:::later
+  A2 --> A5["Parallel from a note"]:::later
+  A2 --> A6["Movie notes"]:::later
+  A --> A7["✓ Parallels"]:::done
+  A7 --> A8["Richer parallels"]:::later
+  A --> A9["✓ Line corrections"]:::done
+  T --> D["Daily habit"]:::dir
+  D --> D1["✓ Today’s three quotes"]:::done
+  D1 --> D2["✓ Daily email"]:::done
+  D2 --> D3["✓ Your loved lines on the daily"]:::done
+  D1 --> D4["✓ Day streak and Cue"]:::done
+  D4 --> D5["✓ Android tile, reminders"]:::done
+  D5 --> D6["iOS tile, reminders"]:::later
+  T --> W["Watch together"]:::dir
+  W --> W1["✓ Star lines while watching"]:::done
+  W1 --> W2["✓ Sync: mic or PC sound"]:::done
+  W1 --> W3["Notes from the room"]:::later
+  W3 --> W4["Who said it"]:::later
+  T --> P["Play together"]:::dir
+  P --> P1["✓ Friends and Chats"]:::done
+  P1 --> P2["✓ Send a line or streak"]:::done
+  P2 --> P3["Quote challenges"]:::later
+  P1 --> P4["Leaderboards"]:::later
+  P --> P5["✓ Shared mini-games"]:::done
+  P5 --> P6["Rooms, 2–4 players"]:::later
+  P5 --> P7["Saved packs"]:::later
+
+  click A href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#211-line-notes"
+  click A3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#215-shared-notes"
+  click A4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A7 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A8 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A9 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#213-line-corrections"
+  click D href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit"
+  click D1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit"
+  click D2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit"
+  click D3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/SHIPPED.md#daily-quote-email"
+  click D4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#214-streak-presence"
+  click D5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#212-home-widget"
+  click D6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#212-home-widget"
+  click W href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together"
+  click W1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#210-watch"
+  click W2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#210-watch"
+  click W3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together"
+  click W4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together"
+  click P href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#rooms-phase-2"
+  click P7 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#curated--saved-mini-game-packs"
+
+  classDef dir fill:#1F4E8C,stroke:#1F4E8C,color:#FFFFFF
+  classDef done fill:#CDEFD6,stroke:#2E8B57,color:#12351F
+  classDef next fill:#FFE08A,stroke:#B8860B,color:#3D2E00
+  classDef later fill:#ECEFF3,stroke:#8A94A3,color:#2B323C,stroke-dasharray:4 3
+```
+
 ### Annotate the line
+
+[↑ Map](#map)
 
 A social Genius for movies and shows. Open a line and see what your friends said about it, what it reminded them of, and which other movie it points to.
 
@@ -43,6 +122,8 @@ Parallels are fun, but hard to find on demand. A note catches one when it occurs
 
 ### Daily habit
 
+[↑ Map](#map)
+
 A reason to come back each day, and a streak worth protecting.
 
 - **Today’s three quotes** (shipped)
@@ -57,17 +138,20 @@ A reason to come back each day, and a streak worth protecting.
 
 ### Watch together
 
+[↑ Map](#map)
+
 Keep the list on the picture, and keep what the room said. It feeds **Annotate the line**: a watch is where many notes come from. Plan: [W2G.md](W2G.md).
 
 - **Star lines while watching** (shipped)
-  - **[Sync](#210-watch)** by mic (shipped)
-    - **Listen to this PC**, for headphones and Plex (shipped)
+  - **[Sync](#210-watch)**, from the mic or from this PC’s sound for headphones and Plex (shipped)
     - **Sync mic note.** Keep what was said on the line it locked (later)
   - **HeyPocket notes** from a recording of the room (later)
     - **Speakers.** Label who said it (later)
       - **Link a speaker to a friend** (later)
 
 ### Play together
+
+[↑ Map](#map)
 
 Guess lines with friends, live or in turns.
 
@@ -133,6 +217,8 @@ Steam, premium GIFs, and automatic SRT/video fill already stop on this same righ
 
 ## 2.10 Watch
 
+[↑ Map](#map)
+
 **w2g** highlight and sync. Plan: [W2G.md](W2G.md). Procedure: [watch-highlight](../.cursor/skills/watch-highlight/SKILL.md).
 
 **Shipped.** One title’s Readwise highlights into `stars-seed.json`, then a dry-run `content:stars-push`. Command: `content:vault-title`. Do not re-import the SRT after stars exist.
@@ -143,11 +229,15 @@ Steam, premium GIFs, and automatic SRT/video fill already stop on this same righ
 
 ## 2.11 Line notes
 
+[↑ Map](#map)
+
 The note half of **w2g**. Same plan: [W2G.md](W2G.md). Procedure: [line-notes](../.cursor/skills/line-notes/SKILL.md).
 
 **Shipped.** A typed note on a starred or quoted line, shown in Curate, saved to the account (D1 `line_notes`). `[[` links a title and `((` links a line. HeyPocket, the Sync mic, and speakers follow, one at a time.
 
 ## 2.12 Home widget
+
+[↑ Map](#map)
 
 A home-screen tile that keeps the daily streak going, in the Duolingo style. Plan: [WIDGET.md](WIDGET.md).
 
@@ -159,6 +249,8 @@ A home-screen tile that keeps the daily streak going, in the Duolingo style. Pla
 
 ## 2.13 Line corrections
 
+[↑ Map](#map)
+
 A signed-in player can suggest a new wording for one cue. You accept it, and you can take it back. The imported transcript stays the file. Plan: [LINE-EDITS.md](LINE-EDITS.md).
 
 **Already usable.** Curate and Play show the cue. Catalog (`#/ops`) is already owner-only. Stars, stills, and shares stay on `titleId` + `lineIndex`.
@@ -168,6 +260,8 @@ A signed-in player can suggest a new wording for one cue. You accept it, and you
 **Spikes.** Another approver. Votes on a suggestion. Splits, inserts, and deletes. Retiming. Auto-fixes from Wikiquote.
 
 ## 2.14 Streak presence
+
+[↑ Map](#map)
 
 The daily streak is the largest thing on Home, and the phone nags before midnight if today is still open. Plan: [STREAK.md](STREAK.md).
 
@@ -180,6 +274,8 @@ The daily streak is the largest thing on Home, and the phone nags before midnigh
 **Spikes.** A happy glance on a finished day with no notification. Whether the installed site may ask too, or only the shell. A third reminder.
 
 ## 2.15 Shared notes
+
+[↑ Map](#map)
 
 The first slice of [Annotate the line](#annotate-the-line). *(Proposed, not started.)*
 
@@ -271,6 +367,8 @@ Questions, not fake phases.
 
 ### Rooms (Phase 2)
 
+[↑ Map](#map)
+
 2–4 players take turns guessing the next line in the same transcript run. Prefer logged-in players (display name from account).
 
 - **Room / session** — host creates a game (title, 2–4 players); join link or short code.
@@ -302,6 +400,8 @@ Sequence: L0 → L1 → L3 (parallel) → L4 as habit → L2 when sharing grows 
 **Open:** public “how we handle accounts” note?; share meta display name vs owner email.
 
 ### Curated / saved mini-game packs
+
+[↑ Map](#map)
 
 Named playlists of quotes (pick 10, save, replay, share) ≠ stars ≠ frozen run-replays. History Share is the cheap prototype. Use that before building an editor.
 
