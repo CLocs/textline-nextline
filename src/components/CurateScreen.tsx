@@ -45,7 +45,13 @@ import { closeNoteDraft, openNoteDraft, type NoteLink } from "../lib/watch/noteL
 import { NoteLinkTextarea, NoteText } from "./NoteLinks";
 import { syncLineNotes, useLineNoteGeneration, useLineNoteSync } from "../lib/watch/lineNotesSync";
 import { createHeardLog } from "../lib/watch/heardLog";
-import { openSpeechListener, speechRecognitionSupported, type SpeechListener } from "../lib/watch/speechListener";
+import { capturePcAudio, pcAudioQuietHint, pcAudioSupported, type PcAudio } from "../lib/watch/pcAudio";
+import {
+  openSpeechListener,
+  speechRecognitionSupported,
+  type SpeechListener,
+  type SpeechSource,
+} from "../lib/watch/speechListener";
 import { matchHeardWindow, matchSpokenLine, type SpokenLine } from "../lib/watch/spokenMatch";
 import { LineSendControl } from "./LineSendControl";
 import { PosterArt } from "./PosterArt";
@@ -135,6 +141,10 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
   const noteSync = useLineNoteSync();
   const noteGeneration = useLineNoteGeneration();
   const listenRef = useRef<SpeechListener | null>(null);
+  const [syncSource, setSyncSource] = useState<SpeechSource>("mic");
+  const pcAudioRef = useRef<PcAudio | null>(null);
+  /** Counts share requests, so a picker answered after they moved on is dropped. */
+  const pcRequestRef = useRef(0);
   const hintTimerRef = useRef(0);
   const heardPreviewRef = useRef("");
   const lastFinalRef = useRef("");
@@ -191,15 +201,14 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     setBrowseLine(null);
     setEditingLine(null);
     skipSpokenRef.current = null;
-    listenRef.current?.close();
-    listenRef.current = null;
+    closeAudio();
   }, [entry.id]);
 
   useEffect(() => {
     return () => {
       window.clearTimeout(hintTimerRef.current);
       window.clearTimeout(reviewTimerRef.current);
-      listenRef.current?.close();
+      closeAudio();
     };
   }, []);
 
@@ -263,6 +272,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
   const sizeMapRef = useRef(new Map<number, number>());
   const prevOffsetsRef = useRef<number[] | null>(null);
   const syncing = syncPhase.kind !== "idle";
+  const canHearPc = pcAudioSupported() && speechRecognitionSupported();
   const layoutKey = `${entry.id}:${showPreviousLines ? 1 : 0}:${showStills ? 1 : 0}:${query.trim() ? 1 : 0}`;
   const layoutKeyRef = useRef(layoutKey);
   if (layoutKeyRef.current !== layoutKey) {
@@ -427,11 +437,28 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     return () => window.clearInterval(id);
   }, [syncPhase, followLines, pinLine]);
 
+  function closeAudio() {
+    pcRequestRef.current += 1;
+    listenRef.current?.close();
+    listenRef.current = null;
+    pcAudioRef.current?.close();
+    pcAudioRef.current = null;
+  }
+
   function stopListening() {
     window.clearTimeout(hintTimerRef.current);
     window.clearTimeout(reviewTimerRef.current);
-    listenRef.current?.close();
-    listenRef.current = null;
+    closeAudio();
+  }
+
+  function scheduleQuietHint() {
+    hintTimerRef.current = window.setTimeout(() => {
+      if (heardPreviewRef.current) return;
+      const pc = pcAudioRef.current;
+      setSyncHint(pc ? pcAudioQuietHint(pc.heardSound()) : QUIET_HINT);
+      // The PC hint changes once the movie starts playing.
+      if (pc) scheduleQuietHint();
+    }, QUIET_HINT_MS);
   }
 
   function scheduleReview() {
@@ -510,13 +537,17 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     lockHeardLine(match.lineIndex, match.heardAt, false);
   };
 
-  function openMic() {
+  /** Listens to the PC while its sound is shared, and to the mic otherwise. */
+  function openListener() {
     if (listenRef.current) return;
     if (!speechRecognitionSupported()) {
       setSyncMessage("This browser has no speech recognition. Open this page in Chrome.");
       return;
     }
+    const track = pcAudioRef.current?.track;
+    setSyncSource(track ? "pc" : "mic");
     listenRef.current = openSpeechListener({
+      track,
       onPhrase: (phrase, isFinal) => {
         heardPreviewRef.current = phrase;
         setHeardPreview(phrase);
@@ -561,8 +592,25 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     linesBeforeSyncRef.current = null;
   }
 
-  function beginListening() {
+  async function listenToPc() {
+    pcRequestRef.current += 1;
+    const request = pcRequestRef.current;
+    setSyncMessage(null);
+    const result = await capturePcAudio();
+    if (request !== pcRequestRef.current) {
+      if (result.ok) result.audio.close();
+      return;
+    }
+    if (!result.ok) {
+      setSyncMessage(result.message);
+      return;
+    }
+    beginListening(result.audio);
+  }
+
+  function beginListening(pcAudio: PcAudio | null = null) {
     stopListening();
+    pcAudioRef.current = pcAudio;
     setQuery("");
     setStarredOnly(false);
     setSyncMessage(null);
@@ -585,11 +633,9 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     const listening = { kind: "listening" as const };
     syncPhaseRef.current = listening;
     setSyncPhase(listening);
-    hintTimerRef.current = window.setTimeout(() => {
-      if (!heardPreviewRef.current) setSyncHint(QUIET_HINT);
-    }, QUIET_HINT_MS);
+    scheduleQuietHint();
     scheduleReview();
-    openMic();
+    openListener();
   }
 
   function jumpToLine(lineIndex: number) {
@@ -626,7 +672,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     reviewWindowRef.current = TRACK_REVIEW_START_MS;
     setQuery("");
     setStarredOnly(false);
-    openMic();
+    openListener();
     scheduleReview();
   }
 
@@ -926,9 +972,19 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
         >
           {syncPhase.kind === "listening" || syncPhase.kind === "tracking" ? "Stop" : "Sync"}
         </button>
+        {canHearPc && syncPhase.kind !== "listening" && syncPhase.kind !== "tracking" ? (
+          <button
+            type="button"
+            className="button ghost"
+            title="Follow the sound this PC is playing, headphones included. In Chrome’s picker, choose Entire screen and share the system audio."
+            onClick={() => void listenToPc()}
+          >
+            Listen to this PC
+          </button>
+        ) : null}
         {syncPhase.kind === "listening" ? (
           <p className="muted curate-sync-status" role="status">
-            {heardPreview ? `Hearing “${heardPreview}”` : "Listening for a line…"}
+            {heardPreview ? `Hearing “${heardPreview}”` : syncSource === "pc" ? "Listening to this PC…" : "Listening for a line…"}
           </p>
         ) : null}
         {syncPhase.kind === "listening" && syncHint ? (
@@ -941,7 +997,9 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
             Following line {highlightLine + 1}.
             {followPaused
               ? " The list stays where you scrolled."
-              : " The mic stays on for the next line."}
+              : syncSource === "pc"
+                ? " Still listening to this PC. After a pause or a seek, tap Not this."
+                : " The mic stays on for the next line."}
           </p>
         ) : null}
         {syncPhase.kind === "tracking" ? (
