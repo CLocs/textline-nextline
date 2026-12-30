@@ -24,6 +24,8 @@ Work one direction at a time, from the top of its tree down.
 
 The big features in each direction. A box builds on the one to its left. Green ✓ is built, yellow ➜ is next or proposed next, and grey is later. Press a box to open its section, and **↑ Map** in a section to come back. The full trees are below.
 
+**Annotate the line** is also kept in [roadmap.map.json](roadmap.map.json), which Internalize opens as a board with each feature tied to its passages here. When a feature is added or its status changes, change it there too.
+
 ```mermaid
 flowchart LR
   T(["Textline Nextline"]):::dir
