@@ -258,6 +258,8 @@ A **star streak** is two or more starred lines in a row (adjacent quiz prompts i
 
 **Send from Curate.** On a line inside a streak, the send menu defaults to **Streak (N)** and can switch back to this line. The share is those prompts in transcript order, trimmed to mini size (10) around the line you opened. Inbox and incoming Chats show one **Play N-line streak** card (`#/play/{shareId}`), not N question cards.
 
+**Keep it going.** A one-line send that sits in a star streak stays one card. A star streak is starred quiz lines with no other quiz prompt between them. **Keep it going** plays only the starred lines after this one, in the order they appear in the film. No button when the line is not in a streak, or when it is the last line of one. After that round, the bottom of the screen offers Play 3 or a mini-game of that title.
+
 ---
 
 ## Friends + question inbox

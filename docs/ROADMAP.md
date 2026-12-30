@@ -6,11 +6,86 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 
 ## Now
 
-**Keep it going.** A one-line send that sits in a star streak stays one card. A star streak is starred quiz lines with no other quiz prompt between them. **Keep it going** plays only the starred lines after this one, in the order they appear in the film. No button when the line is not in a streak, or when it is the last line of one. After that round, the bottom of the screen offers Play 3 or a mini-game of that title.
+Nothing in progress. **Keep it going** shipped in November: [SHIPPED.md](SHIPPED.md#star-streaks-in-mini-games).
 
 ## Next
 
 1. **Liked titles on the daily.** A played title (or show, via a played episode) counts as liked. Daily mail starred cards prefer the player’s stars on those titles, then crowd stars on the same titles. Line of the day stays global. Play 3 stays a random draw, so it keeps offering titles outside that set.
+
+## Directions
+
+A direction is somewhere the app is heading. A feature can ship alone, but a direction gets better with each piece added. **A nested feature builds on the one above it.** The details stay where they were: a numbered section, [Later](#later), or [Open spikes](#open-spikes). *New* means the idea is written down here first.
+
+Work one direction at a time, from the top of its tree down.
+
+### Annotate the line
+
+A social Genius for movies and shows. Open a line and see what your friends said about it, what it reminded them of, and which other movie it points to.
+
+Parallels are fun, but hard to find on demand. A note catches one when it occurs to you: “this is the same beat as…”, with a link to the other line. The good ones become parallels.
+
+- **Star, love, and quote a line** (shipped)
+  - **[Line notes](#211-line-notes)**, saved to the account, seen only by the author (shipped)
+    - **Links in a note** to a title or a line (shipped)
+      - **Linked from.** A title or a line lists the notes that point to it (later, after 2.15)
+      - **Parallel from a note.** Turn a note that links two lines into a parallel (*new*)
+    - **[Shared notes](#215-shared-notes).** Friends read them (**first slice**)
+      - **Line page.** One line with its friends’ notes, links, and parallels together (*new*)
+      - **Votes and replies.** The best note on a line rises (*new*)
+        - **Curator incentives** (later)
+    - **Movie notes.** One short note on a whole title (idea)
+  - **Top movies** (idea)
+- **Parallels Light**: packs, connections, upvotes (shipped)
+  - **Parallels Medium**: situation blurb, links both ways, Home rail (later)
+- **[Line corrections](#213-line-corrections)** (shipped)
+
+**Rights.** Commentary on a short quote is a better position than a quiz over a full transcript, but it does not clear the transcripts underneath. Genius pays publishers for its lyrics. So notes stay among friends, and a page strangers can read waits on the [gate](#rights).
+
+### Daily habit
+
+A reason to come back each day, and a streak worth protecting.
+
+- **Today’s three quotes** (shipped)
+  - **Daily email** (shipped)
+    - **Liked titles on the daily** ([next](#next))
+  - **Day streak**, with Cue on the Home card (shipped)
+    - **[Android tile](#212-home-widget)** (built)
+      - **iOS tile** (planned, [IOS-WIDGET.md](IOS-WIDGET.md))
+    - **[Evening reminders](#214-streak-presence)** on Android (built)
+      - **iOS reminders** (later)
+  - **Daily challenge.** The same start line for everyone (later)
+
+### Watch together
+
+Keep the list on the picture, and keep what the room said. It feeds **Annotate the line**: a watch is where many notes come from. Plan: [W2G.md](W2G.md).
+
+- **Star lines while watching** (shipped)
+  - **[Sync](#210-watch)** by mic (shipped)
+    - **Listen to this PC**, for headphones and Plex (shipped)
+    - **Sync mic note.** Keep what was said on the line it locked (later)
+  - **HeyPocket notes** from a recording of the room (later)
+    - **Speakers.** Label who said it (later)
+      - **Link a speaker to a friend** (later)
+
+### Play together
+
+Guess lines with friends, live or in turns.
+
+- **Friends, groups, and Chats** (shipped)
+  - **Send a line or a streak** (shipped)
+    - **Keep it going** (shipped)
+    - **Attempt chat** and **quote replies** (later)
+    - **Quote challenges** (later)
+  - **Friends of friends** (later)
+  - **Leaderboards** (later)
+- **Shared mini-games** (shipped)
+  - **Curate mini-game builder** (later)
+    - **[Saved packs](#curated--saved-mini-game-packs)** (open)
+  - **Cross-title mini-games** from a chat (later)
+  - **[Rooms](#rooms-phase-2)** for 2–4 players (open)
+    - **Popular-line room** (later)
+
+**Outside the directions.** Catalog growth, stills, rights, and security support all four. Steam, premium GIFs, songs, and YouTube titles are separate bets, and stay parked.
 
 ## Status
 
@@ -27,9 +102,10 @@ App work does **not** wait on new titles. One idea lives here once; do not copy 
 | 2.11 w2g Line notes | Shipped (HeyPocket, speakers, and the Sync mic note later) |
 | Send streaks from Curate | Shipped |
 | **2.12 Home widget** | Android tile in the shell: streak, Done today or Not yet, and the day’s line. Not checked on a phone. No store listing |
-| **2.13 Line corrections** | Not started. Signed-in suggestions, owner accept or revoke, overlay on the imported file. [LINE-EDITS.md](LINE-EDITS.md) |
-| **2.14 Streak presence** | Home shows a half-width streak widget, centered on the record card. Android schedules 10:00 PM and 11:30 PM local reminders when today is open, and cancels them when the three quotes are finished. The character is not built. Not checked on a phone. [STREAK.md](STREAK.md) |
-| **Keep it going** | **Now** |
+| **2.13 Line corrections** | Shipped. Signed-in suggestions, owner accept or revoke, overlay on the imported file. [LINE-EDITS.md](LINE-EDITS.md) |
+| **2.14 Streak presence** | Home shows a half-width streak widget, centered on the record card. Android schedules 10:00 PM and 11:30 PM local reminders when today is open, and cancels them when the three quotes are finished. Cue is the character. Not checked on a phone. [STREAK.md](STREAK.md) |
+| **2.15 Shared notes** | Proposed. Friends read each other’s line notes. [2.15](#215-shared-notes) |
+| Keep it going | Shipped |
 | C3 hygiene | Shipped. Display titles lost `.en`; ids stayed. `year` / `tmdbId` copy from the export |
 | Security L1 | Shipped. Bearer on runs, shares, and me. Magic-link cap counts used links. Claim cannot take an account's stars |
 | **Rights — one site, no shrink** | **Now.** No ads, no launch campaign. PD pilot on the live catalog. Split only before ads or a campaign. [Rights](#rights) |
@@ -87,7 +163,7 @@ A signed-in player can suggest a new wording for one cue. You accept it, and you
 
 **Already usable.** Curate and Play show the cue. Catalog (`#/ops`) is already owner-only. Stars, stills, and shares stay on `titleId` + `lineIndex`.
 
-**First slice.** Suggest the full line from Curate or Play. Five open suggestions per person. Accept, deny, or revoke in Catalog. One live wording per cue. The accepted text is drawn on top of the file for Play, Curate, search, the daily, and shares. A re-import keeps the patch when the cue still matches, marks it absorbed when the file already says the new words, and detaches it when the cue is gone. The backup is `content/line-edits.json`.
+**Shipped.** Suggest the full line from Curate or Play. Five open suggestions per person. Accept, deny, or revoke in Catalog. One live wording per cue. The accepted text is drawn on top of the file for Play, Curate, search, the daily, and shares. A re-import keeps the patch when the cue still matches, marks it absorbed when the file already says the new words, and detaches it when the cue is gone. The backup is `content/line-edits.json`.
 
 **Spikes.** Another approver. Votes on a suggestion. Splits, inserts, and deletes. Retiming. Auto-fixes from Wikiquote.
 
@@ -97,11 +173,23 @@ The daily streak is the largest thing on Home, and the phone nags before midnigh
 
 **Already usable.** Home shows the streak as one mark in the record banner, beside days finished and the other counts. It reads “N-day streak” and adds “done today” after the three quotes. The day is the phone’s calendar day and ends at local midnight. The Android shell schedules two local reminders when today is still open, and cancels them when the three quotes are finished. A browser tab cannot be counted on at 10 PM. Server push stays on [2.12](#212-home-widget).
 
-**First slice.** A streak widget, half the width of the Home record card and centered at the top. The day count is the large type. A small character sits with it. Happy once today is done. Angry when the day is late and today is still open. The other marks stay underneath, smaller.
+**Shipped.** A streak widget, half the width of the Home record card and centered at the top. The day count is the large type. Cue sits with it: happy once today is done, worried and then urgent when the day is late and today is still open. The other marks stay underneath, smaller.
 
 **Then.** In the repo, not checked on a phone: two local reminders from the Android shell, only when today is not done: 10:00 PM (“2 hours left”) and 11:30 PM (“30 minutes left”). Both are cancelled once the three quotes are finished. They use the phone’s clock. iOS is those same two times, later.
 
-**Spikes.** The drawing. When “late” starts. A happy glance on a finished day with no notification. Whether the installed site may ask too, or only the shell. A third reminder.
+**Spikes.** A happy glance on a finished day with no notification. Whether the installed site may ask too, or only the shell. A third reminder.
+
+## 2.15 Shared notes
+
+The first slice of [Annotate the line](#annotate-the-line). *(Proposed, not started.)*
+
+**Already usable.** Line notes save to the account, and `[[` and `((` link them to titles and lines. Only the author sees them. Friends, groups, and blocking already exist.
+
+**First slice.** Share a note with friends. In Curate, a line shows your note, then your friends’ notes with their faces. Notes already written stay private until you share them. Unfriend or block hides them again.
+
+**Then.** A title or a line lists the notes that link to it.
+
+**Spikes.** Whether a new note starts private or shared. All friends, or one group. Whether a note hides until you have played that line, because it can give away the next one. The line page, and turning a linked note into a parallel.
 
 ## Later
 
@@ -143,7 +231,7 @@ Parked. Steer as we go. Full phase writeups stay in [SHIPPED.md](SHIPPED.md).
 
 **Standalone quote ties.** Send a quote in Chats with nothing to guess; quote shelf on the profile; quote marks seeding parallel packs; Quotes filter in global search; cover stills preferring a quote-marked frame. Quote mark on Curate/Play + daily/Home card already shipped.
 
-**Shared notes and mentions.** *(Idea, Dec 2026.)* [Line notes](#211-line-notes) are saved to accounts, but only the author sees them. Let friends read them, and let a title list the notes that link to it. Builds on the `[[` title and `((` line links in PR #99. Open: whether a note is private unless you share it.
+**Shared notes and mentions.** [2.15](#215-shared-notes).
 
 **Movie notes.** *(Idea, Dec 2026. Open: is this scope creep?)* One short note per person per title, a small take on a movie review, using the same `[[` and `((` links. Those links are how you get from a movie or quote you like to another one. Saves to the account the way line notes do. Leaning no, not decided: star ratings, because Letterboxd already does them and “star” means a quiz line here; and a review feed, because it pulls the app away from the next line.
 
