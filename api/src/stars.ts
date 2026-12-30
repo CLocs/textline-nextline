@@ -153,6 +153,27 @@ export async function fetchMyStars(
   }));
 }
 
+/** Every star this person has, across titles. */
+export async function fetchAllMyStars(
+  db: D1Database,
+  playerId: string,
+): Promise<{ titleId: string; lineIndex: number; loved: boolean }[]> {
+  const result = await db
+    .prepare(
+      `SELECT title_id, line_index, loved FROM stars
+       WHERE player_id = ? AND origin != 'wikiquote'
+       ORDER BY title_id ASC, line_index ASC`,
+    )
+    .bind(playerId)
+    .all<{ title_id: string; line_index: number; loved: number }>();
+
+  return (result.results ?? []).map((row) => ({
+    titleId: row.title_id,
+    lineIndex: row.line_index,
+    loved: Number(row.loved) === 1,
+  }));
+}
+
 export async function fetchPopularStars(
   db: D1Database,
   titleId: string,

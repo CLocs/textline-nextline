@@ -4,7 +4,8 @@ import { getNextPlayableLine, isPlayableLine } from "../content/playable.js";
 import { hasSceneFrame } from "../content/stillsLines.js";
 import { fetchPopularQuotesGlobal } from "../quotes/api.js";
 import { hydrateAllQuotes, listQuotes } from "../quotes/sync.js";
-import { fetchLovedStarsGlobal, fetchPopularStarsGlobal } from "../stars/api.js";
+import { getStoredUser, isLocalDevSession, isLoggedIn } from "../auth/session.js";
+import { fetchAllMyStars, fetchLovedStarsGlobal, fetchPopularStarsGlobal } from "../stars/api.js";
 import { listStars } from "../stars/store.js";
 import {
   dailyCardsOn,
@@ -28,8 +29,11 @@ function framed(line: DailyLine): boolean {
   return hasSceneFrame(line.titleId, line.lineIndex) && canPrompt(line.titleId, line.lineIndex);
 }
 
+/** `complete` is false when part of the pool could not be read from the server. */
+type Pool = { lines: DailyLine[]; complete: boolean };
+
 /** Crowd loved + popular lines. The line of the day is chosen from here. */
-async function loadGlobalPool(): Promise<DailyLine[]> {
+async function loadGlobalPool(): Promise<Pool> {
   const popular = await fetchPopularStarsGlobal(400);
   const loved = await fetchLovedStarsGlobal(200);
   const map = new Map<string, DailyLine>();
@@ -71,12 +75,18 @@ async function loadGlobalPool(): Promise<DailyLine[]> {
     }
   }
 
-  return [...map.values()].filter(framed);
+  return { lines: [...map.values()].filter(framed), complete: popular !== null && loved !== null };
 }
 
-/** This player's stars. The two starred cards use these before the global pool. */
-function loadPersonalPool(): DailyLine[] {
-  return listStars()
+/**
+ * This player's stars. The two starred cards use these before the global pool.
+ * They come from the account, so every device and the daily mail see the same lines.
+ * This browser's own copy only knows the titles opened here.
+ */
+async function loadPersonalPool(): Promise<Pool> {
+  const signedIn = isLoggedIn() && !isLocalDevSession();
+  const account = signedIn ? await fetchAllMyStars() : null;
+  const lines = (account ?? listStars())
     .map((star) => ({
       titleId: star.titleId,
       lineIndex: star.lineIndex,
@@ -84,23 +94,65 @@ function loadPersonalPool(): DailyLine[] {
       loved: star.loved,
     }))
     .filter(framed);
+  return { lines, complete: !signedIn || account !== null };
 }
 
+const TODAY_KEY = "textline-nextline-daily-cards";
+
+function todaysOwner(): string {
+  return getStoredUser()?.id ?? "guest";
+}
+
+function readTodaysCards(date: string): DailyLine[] | null {
+  if (typeof localStorage === "undefined") return null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(TODAY_KEY) ?? "null") as {
+      date?: string;
+      owner?: string;
+      cards?: DailyLine[];
+    } | null;
+    if (saved?.date !== date || saved.owner !== todaysOwner()) return null;
+    if (!Array.isArray(saved.cards) || saved.cards.length === 0) return null;
+    return saved.cards.every(framed) ? saved.cards : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveTodaysCards(date: string, cards: DailyLine[]): void {
+  if (typeof localStorage === "undefined" || cards.length === 0) return;
+  try {
+    localStorage.setItem(TODAY_KEY, JSON.stringify({ date, owner: todaysOwner(), cards }));
+  } catch {
+    // Without a saved copy, a line loved today can change today's three.
+  }
+}
+
+/** Today's three stay put once drawn. A line starred or loved today counts from tomorrow. */
 export async function loadTodaysCards(now = new Date()): Promise<DailyLine[]> {
-  return dailyCardsOn(todayIso(now), await loadGlobalPool(), loadPersonalPool());
+  const date = todayIso(now);
+  const saved = readTodaysCards(date);
+  if (saved) return saved;
+  const [global, personal] = await Promise.all([loadGlobalPool(), loadPersonalPool()]);
+  const cards = dailyCardsOn(date, global.lines, personal.lines);
+  if (global.complete && personal.complete) saveTodaysCards(date, cards);
+  return cards;
 }
 
 /** Three quotes that are not today's daily. Personal framed stars fill first. */
 export async function loadInstantCards(now = new Date()): Promise<DailyLine[]> {
-  const personal = loadPersonalPool();
-  const global = await loadGlobalPool();
-  const today = new Set(dailyCardsOn(todayIso(now), global, personal).map(lineKey));
-  return pickInstantCards(personal, global, today);
+  const [global, personal, daily] = await Promise.all([
+    loadGlobalPool(),
+    loadPersonalPool(),
+    loadTodaysCards(now),
+  ]);
+  return pickInstantCards(personal.lines, global.lines, new Set(daily.map(lineKey)));
 }
 
 /** The quote waiting on Home. Personal framed stars, then the shared framed pool. */
 export async function loadVisitLine(): Promise<DailyLine | null> {
-  return pickVisitQuote(loadPersonalPool(), await loadGlobalPool());
+  const [global, personal] = await Promise.all([loadGlobalPool(), loadPersonalPool()]);
+  return pickVisitQuote(personal.lines, global.lines);
 }
 
 function framedQuote(line: DailyLine): boolean {

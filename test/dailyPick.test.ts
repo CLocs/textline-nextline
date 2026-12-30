@@ -57,6 +57,38 @@ describe("dailyCardsOn", () => {
     expect(yours.slice(1).some((card) => card.titleId !== "you")).toBe(true);
   });
 
+  it("plays your loved lines before your other stars", () => {
+    const personal = [
+      line("me", 1, 1),
+      line("me", 2, 1, true),
+      line("me", 3, 1),
+      line("me", 4, 1, true),
+      line("me", 5, 1),
+    ];
+    const first = dailyCardsOn("2026-09-01", pool, personal).slice(1).map(lineKey);
+    expect(first.sort()).toEqual(["me:2", "me:4"]);
+    const next = dailyCardsOn("2026-09-02", pool, personal).slice(1).map(lineKey);
+    expect(next.every((key) => ["me:1", "me:3", "me:5"].includes(key))).toBe(true);
+  });
+
+  it("fills from the crowd's loved lines before its most starred", () => {
+    const crowd = [...pool, line("e", 9, 1, true), line("e", 10, 1, true)];
+    const cards = dailyCardsOn("2026-09-01", crowd);
+    expect(cards.every((card) => card.loved)).toBe(true);
+  });
+
+  it("seldom repeats yesterday’s lines after you love a new one", () => {
+    const personal = Array.from({ length: 30 }, (_, i) => line("me", i, 1, true));
+    let repeats = 0;
+    for (let i = 0; i < 40; i += 1) {
+      const date = addDays("2026-10-01", i);
+      const before = dailyCardsOn(date, pool, personal).slice(1).map(lineKey);
+      const after = dailyCardsOn(addDays(date, 1), pool, [line("me", 99, 1, true), ...personal]);
+      if (after.slice(1).some((card) => before.includes(lineKey(card)))) repeats += 1;
+    }
+    expect(repeats).toBeLessThanOrEqual(2);
+  });
+
   it("does not repeat a line inside a 7-day window", () => {
     const first = dailyCardsOn("2026-09-01", pool).map(lineKey);
     const next = dailyCardsOn("2026-09-02", pool).map(lineKey);

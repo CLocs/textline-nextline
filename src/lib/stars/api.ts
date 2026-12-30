@@ -110,6 +110,21 @@ export async function fetchMyStars(titleId: string): Promise<MyStar[] | null> {
   return [];
 }
 
+/** Every star on the signed-in account. Null when signed out or the server can't be reached. */
+export async function fetchAllMyStars(): Promise<
+  { titleId: string; lineIndex: number; loved: boolean }[] | null
+> {
+  const response = await apiFetch("/api/stars/all-mine");
+  if (!response?.ok) return null;
+  const data = (await response.json()) as {
+    stars?: { titleId: string; lineIndex: number; loved: boolean }[];
+  };
+  if (!Array.isArray(data.stars)) return null;
+  return data.stars.filter(
+    (star) => typeof star.titleId === "string" && typeof star.lineIndex === "number",
+  );
+}
+
 export async function fetchPopularStars(
   titleId: string,
   limit = 50,

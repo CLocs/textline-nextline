@@ -58,6 +58,23 @@ function takeOne(list: DailyLine[], taken: Set<string>, rng: () => number): Dail
   return pick;
 }
 
+/** Like takeOne, but one line added to the list leaves most other days' picks alone. */
+function takeSeeded(list: DailyLine[], taken: Set<string>, seed: string): DailyLine | null {
+  let best: DailyLine | null = null;
+  let bestRank = Infinity;
+  for (const line of list) {
+    const key = lineKey(line);
+    if (taken.has(key)) continue;
+    const rank = rngFor(`${seed}:${key}`)();
+    if (rank < bestRank) {
+      best = line;
+      bestRank = rank;
+    }
+  }
+  if (best) taken.add(lineKey(best));
+  return best;
+}
+
 function place(line: DailyLine, slot: DailySlot): DailyLine {
   return { ...line, slot };
 }
@@ -104,7 +121,10 @@ export function pickGlobalLine(
   return fallback ? place(fallback, "global") : null;
 }
 
-/** Two starred lines. Personal stars fill first; the global pool fills whatever is left. */
+/**
+ * Two cards of this player's own: loved lines first, then starred ones.
+ * The crowd fills whatever is left, again loved first, then most starred.
+ */
 export function pickStarredCards(
   date: string,
   personalPool: DailyLine[],
@@ -118,16 +138,19 @@ export function pickStarredCards(
   const top = globalStarred.slice(0, TOP_STARRED_SLICE);
   const cards: DailyLine[] = [];
 
-  while (cards.length < DAILY_SIZE - 1) {
-    const next = takeOne(personal, taken, rng);
-    if (!next) break;
-    cards.push(place(next, "starred"));
+  for (const tier of [personal.filter((line) => line.loved), personal]) {
+    while (cards.length < DAILY_SIZE - 1) {
+      const next = takeSeeded(tier, taken, `${date}:starred`);
+      if (!next) break;
+      cards.push(place(next, "starred"));
+    }
   }
-  const fillFrom = top.length > 0 ? top : globalStarred;
-  while (cards.length < DAILY_SIZE - 1) {
-    const next = takeOne(fillFrom, taken, rng);
-    if (!next) break;
-    cards.push(place(next, "starred"));
+  for (const tier of [globalStarred.filter((line) => line.loved), top]) {
+    while (cards.length < DAILY_SIZE - 1) {
+      const next = takeOne(tier, taken, rng);
+      if (!next) break;
+      cards.push(place(next, "starred"));
+    }
   }
   return cards;
 }
@@ -135,7 +158,7 @@ export function pickStarredCards(
 /**
  * Line of the day, then two starred lines.
  * The line of the day is one loved line from the global pool.
- * The starred lines use the personal pool first.
+ * The starred lines use the personal pool first, loved before starred.
  */
 export function pickDailyCards(
   date: string,
