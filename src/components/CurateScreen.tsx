@@ -46,6 +46,7 @@ import { NoteLinkTextarea, NoteText } from "./NoteLinks";
 import { syncLineNotes, useLineNoteGeneration, useLineNoteSync } from "../lib/watch/lineNotesSync";
 import { createHeardLog } from "../lib/watch/heardLog";
 import { capturePcAudio, pcAudioQuietHint, pcAudioSupported, type PcAudio } from "../lib/watch/pcAudio";
+import { inferSyncSource, saveSyncSource } from "../lib/watch/syncSource";
 import {
   openSpeechListener,
   speechRecognitionSupported,
@@ -145,6 +146,8 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
   const pcAudioRef = useRef<PcAudio | null>(null);
   /** Counts share requests, so a picker answered after they moved on is dropped. */
   const pcRequestRef = useRef(0);
+  /** The source question is open. `problem` says why the PC did not work, if it was tried. */
+  const [askSource, setAskSource] = useState<{ problem: string | null } | null>(null);
   /** The hint on screen is a speech error. */
   const speechNoticeRef = useRef(false);
   const hintTimerRef = useRef(0);
@@ -203,6 +206,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     setBrowseLine(null);
     setEditingLine(null);
     skipSpokenRef.current = null;
+    setAskSource(null);
     closeAudio();
   }, [entry.id]);
 
@@ -601,39 +605,87 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     linesBeforeSyncRef.current = null;
   }
 
-  async function listenToPc() {
+  /** Asks Chrome for the PC's sound and follows it. Returns why not, or null. */
+  async function listenToPc(): Promise<string | null> {
     pcRequestRef.current += 1;
     const request = pcRequestRef.current;
     setSyncMessage(null);
     const result = await capturePcAudio();
     if (request !== pcRequestRef.current) {
       if (result.ok) result.audio.close();
-      return;
+      return null;
     }
-    if (!result.ok) {
-      setSyncMessage(result.message);
-      return;
-    }
-    if (syncPhaseRef.current.kind === "tracking") {
-      switchToPc(result.audio);
-      return;
-    }
-    beginListening(result.audio);
+    if (!result.ok) return result.message;
+    saveSyncSource("pc");
+    listenTo(result.audio);
+    return null;
   }
 
-  /** Swaps the mic for the PC while the clock keeps running, so they stay on their line. */
-  function switchToPc(pcAudio: PcAudio) {
+  /** Starts from the PC's sound, or from the mic when there is none to pass. */
+  function listenTo(pcAudio: PcAudio | null) {
+    if (syncPhaseRef.current.kind === "tracking") swapSource(pcAudio);
+    else beginListening(pcAudio);
+  }
+
+  /** Changes the source while the clock keeps running, so they stay on their line. */
+  function swapSource(pcAudio: PcAudio | null) {
     stopListening();
     pcAudioRef.current = pcAudio;
     setSyncHint(null);
+    setSyncMessage(null);
     setHeardPreview("");
     heardPreviewRef.current = "";
     lastFinalRef.current = "";
     heardLogRef.current.clear();
     reviewWindowRef.current = TRACK_REVIEW_START_MS;
-    scheduleQuietHint();
+    if (pcAudio) scheduleQuietHint();
     scheduleReview();
     openListener();
+  }
+
+  async function chooseSource(source: SpeechSource) {
+    setAskSource(null);
+    if (source === "pc") {
+      setSyncMessage(await listenToPc());
+      return;
+    }
+    saveSyncSource("mic");
+    listenTo(null);
+  }
+
+  /** Sync, from one button: the source it can work out, and a question when it cannot. */
+  async function startSync() {
+    if (!canHearPc) {
+      beginListening();
+      return;
+    }
+    pcRequestRef.current += 1;
+    const request = pcRequestRef.current;
+    const source = await inferSyncSource();
+    if (request !== pcRequestRef.current) return;
+    if (source === "mic") {
+      beginListening();
+      return;
+    }
+    const problem = source === "pc" ? await listenToPc() : null;
+    if (source === null || problem) setAskSource({ problem });
+  }
+
+  /** Start here already has its line, so an unanswered source falls to the mic and never asks. */
+  async function listenAfterStartHere() {
+    if (listenRef.current) return;
+    pcRequestRef.current += 1;
+    const request = pcRequestRef.current;
+    const source = canHearPc ? await inferSyncSource() : "mic";
+    if (request !== pcRequestRef.current) return;
+    if (source !== "pc") {
+      openListener();
+      return;
+    }
+    const problem = await listenToPc();
+    if (!problem) return;
+    openListener();
+    setSyncMessage(problem);
   }
 
   function beginListening(pcAudio: PcAudio | null = null) {
@@ -700,7 +752,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     reviewWindowRef.current = TRACK_REVIEW_START_MS;
     setQuery("");
     setStarredOnly(false);
-    openListener();
+    void listenAfterStartHere();
     scheduleReview();
   }
 
@@ -832,6 +884,11 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
   pinnedLineRef.current = pinnedLine;
   const onHotkeyRef = useRef<(event: KeyboardEvent) => void>(() => {});
   onHotkeyRef.current = (event: KeyboardEvent) => {
+    // The source question is over the list, so list keys wait. Enter and Tab stay with its buttons.
+    if (askSource) {
+      if (event.key === "Escape") setAskSource(null);
+      return;
+    }
     const noteFocused = isCurateNoteField(event.target);
     const action = curateHotkeyAction({
       key: event.key,
@@ -995,19 +1052,18 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
               if (next.kind === "idle") setPinnedLine(null);
               return;
             }
-            beginListening();
+            void startSync();
           }}
         >
           {syncPhase.kind === "listening" || syncPhase.kind === "tracking" ? "Stop" : "Sync"}
         </button>
-        {canHearPc && !((syncPhase.kind === "listening" || syncPhase.kind === "tracking") && syncSource === "pc") ? (
+        {canHearPc && (syncPhase.kind === "listening" || syncPhase.kind === "tracking") ? (
           <button
             type="button"
             className="button ghost"
-            title="Follow the sound this PC is playing, headphones included. In Chrome’s picker, choose Entire screen and share the system audio."
-            onClick={() => void listenToPc()}
+            onClick={() => void chooseSource(syncSource === "pc" ? "mic" : "pc")}
           >
-            Listen to this PC
+            {syncSource === "pc" ? "Use the mic" : "Use this PC’s sound"}
           </button>
         ) : null}
         {syncPhase.kind === "listening" ? (
@@ -1052,6 +1108,36 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
           </p>
         ) : null}
       </div>
+
+      {askSource ? (
+        <div className="teach-dialog-backdrop" role="presentation" onClick={() => setAskSource(null)}>
+          <div
+            className="teach-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="sync-source-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h3 id="sync-source-title">Where is the movie playing?</h3>
+            {askSource.problem ? (
+              <p className="feedback wrong" role="alert">
+                {askSource.problem}
+              </p>
+            ) : null}
+            <p className="muted">
+              For this PC, Chrome asks what to share. Pick Entire screen with system audio. It works on headphones.
+            </p>
+            <div className="row">
+              <button type="button" className="button primary" autoFocus onClick={() => void chooseSource("pc")}>
+                On this PC
+              </button>
+              <button type="button" className="button ghost" onClick={() => void chooseSource("mic")}>
+                In the room, use the mic
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {selected.length > 0 && (
         <div className="curate-pack-bar">
