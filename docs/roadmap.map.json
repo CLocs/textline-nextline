@@ -1,0 +1,202 @@
+{
+  "id": "roadmap",
+  "title": "Textline Nextline roadmap",
+  "directions": [
+    {
+      "id": "annotate-the-line",
+      "title": "Annotate the line",
+      "note": "Social Genius for movies and shows",
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "text": "A social Genius for movies and shows. Open a line and see what your friends said about it, what it reminded them of, and which other movie it points to."
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "star-love-quote",
+      "title": "Star, love, quote a line",
+      "status": "done",
+      "direction": "annotate-the-line",
+      "builds_on": [],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Star, love, and quote a line",
+          "text": "**Star, love, and quote a line** (shipped)"
+        }
+      ]
+    },
+    {
+      "id": "line-notes",
+      "title": "Line notes and links",
+      "status": "done",
+      "direction": "annotate-the-line",
+      "builds_on": [
+        "star-love-quote"
+      ],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Line notes",
+          "text": "**[Line notes](#211-line-notes)**, saved to the account, seen only by the author (shipped)"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Links in a note",
+          "text": "**Links in a note** to a title or a line (shipped)"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "2.11 Line notes",
+          "label": "Shipped",
+          "text": "**Shipped.** A typed note on a starred or quoted line, shown in Curate, saved to the account (D1 `line_notes`). `[[` links a title and `((` links a line. HeyPocket, the Sync mic, and speakers follow, one at a time."
+        }
+      ]
+    },
+    {
+      "id": "shared-notes",
+      "title": "Shared notes",
+      "status": "next",
+      "direction": "annotate-the-line",
+      "builds_on": [
+        "line-notes"
+      ],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Shared notes",
+          "text": "**[Shared notes](#215-shared-notes).** Friends read them (**first slice**)"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "2.15 Shared notes",
+          "label": "First slice",
+          "text": "**First slice.** Share a note with friends. In Curate, a line shows your note, then your friends’ notes with their faces. Notes already written stay private until you share them. Unfriend or block hides them again."
+        }
+      ]
+    },
+    {
+      "id": "line-page",
+      "title": "Line page, votes, replies",
+      "status": "later",
+      "direction": "annotate-the-line",
+      "builds_on": [
+        "shared-notes"
+      ],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Line page",
+          "text": "**Line page.** One line with its friends’ notes, links, and parallels together (*new*)"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Votes and replies",
+          "text": "**Votes and replies.** The best note on a line rises (*new*)"
+        }
+      ]
+    },
+    {
+      "id": "parallel-from-note",
+      "title": "Parallel from a note",
+      "status": "later",
+      "direction": "annotate-the-line",
+      "builds_on": [
+        "line-notes"
+      ],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Parallel from a note",
+          "text": "**Parallel from a note.** Turn a note that links two lines into a parallel (*new*)"
+        }
+      ]
+    },
+    {
+      "id": "movie-notes",
+      "title": "Movie notes",
+      "status": "later",
+      "direction": "annotate-the-line",
+      "builds_on": [
+        "line-notes"
+      ],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Movie notes",
+          "text": "**Movie notes.** One short note on a whole title (idea)"
+        }
+      ]
+    },
+    {
+      "id": "parallels",
+      "title": "Parallels",
+      "status": "done",
+      "direction": "annotate-the-line",
+      "builds_on": [],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Parallels Light",
+          "text": "**Parallels Light**: packs, connections, upvotes (shipped)"
+        }
+      ]
+    },
+    {
+      "id": "richer-parallels",
+      "title": "Richer parallels",
+      "status": "later",
+      "direction": "annotate-the-line",
+      "builds_on": [
+        "parallels"
+      ],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Parallels Medium",
+          "text": "**Parallels Medium**: situation blurb, links both ways, Home rail (later)"
+        }
+      ]
+    },
+    {
+      "id": "line-corrections",
+      "title": "Line corrections",
+      "status": "done",
+      "direction": "annotate-the-line",
+      "builds_on": [],
+      "excerpts": [
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "Annotate the line",
+          "label": "Line corrections",
+          "text": "**[Line corrections](#213-line-corrections)** (shipped)"
+        },
+        {
+          "file": "docs/ROADMAP.md",
+          "heading": "2.13 Line corrections",
+          "label": "Shipped",
+          "text": "**Shipped.** Suggest the full line from Curate or Play. Five open suggestions per person. Accept, deny, or revoke in Catalog. One live wording per cue. The accepted text is drawn on top of the file for Play, Curate, search, the daily, and shares. A re-import keeps the patch when the cue still matches, marks it absorbed when the file already says the new words, and detaches it when the cue is gone. The backup is `content/line-edits.json`."
+        },
+        {
+          "file": "docs/LINE-EDITS.md",
+          "heading": "What a suggestion is",
+          "text": "The whole line, as spoken. Same cue, same time. The Friday case is this: the subtitle used a word the room did not say, and the correction is that word."
+        }
+      ]
+    }
+  ]
+}
