@@ -53,7 +53,9 @@ In Curate. Tap Sync. The mic stays on. The first matching line is a rough start:
 
 For headphones, or a player outside the browser such as Plex. **Listen to this PC**, beside Sync, matches lines from the sound the PC is playing, and the mic stays off. Chrome opens its share picker: choose **Entire screen** and turn on the system audio switch. Everything after that is the same as Sync, except that a pause or a seek is **Not this**, which searches the whole movie again without a second trip through the picker. Stop, or Chrome's own Stop sharing, ends the share.
 
-It needs desktop Chrome or Edge 135 or later, and the button is hidden elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts`.
+While it follows, the status says which source is on, the PC or the mic, and for the PC it shows the last words heard. **Start here** uses the mic unless the PC is already shared. Tapping **Listen to this PC** while following on the mic swaps the source and keeps your place.
+
+The PC's sound is turned into 16 kHz mono first, the format Chrome sends from the mic. It needs desktop Chrome 135 or later, and the button is hidden elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts`.
 
 ## Notes
 

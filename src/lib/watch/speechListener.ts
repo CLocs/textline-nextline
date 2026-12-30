@@ -60,6 +60,9 @@ export function speechStopReason(code: string, source: SpeechSource = "mic"): st
 
 /** Shown while Sync keeps listening through a hiccup. */
 export function speechRetryNotice(code: string, source: SpeechSource = "mic"): string | null {
+  if (code === "network" && source === "pc") {
+    return "Chrome’s speech service is not taking this PC’s sound (network error). Still trying.";
+  }
   if (code === "network") return "The speech service dropped. Still listening.";
   if (code === "audio-capture") {
     if (source === "pc") return "Chrome lost this PC’s sound. Still trying.";
@@ -73,6 +76,8 @@ export type SpeechListener = {
 };
 
 const RESTART_MS = 300;
+/** The longest wait after the service keeps refusing, so it is not asked several times a second. */
+const MAX_RESTART_MS = 5_000;
 const MAX_START_FAILURES = 8;
 
 async function releaseMic(): Promise<void> {
@@ -97,8 +102,10 @@ export function openSpeechListener(handlers: {
   onError: (message: string) => void;
   onNotice?: (message: string) => void;
   track?: MediaStreamTrack;
+  /** The track whose end means sharing stopped, when that is not `track` itself. */
+  endsWith?: MediaStreamTrack;
 }): SpeechListener {
-  const { track } = handlers;
+  const { track, endsWith = track } = handlers;
   const source: SpeechSource = track ? "pc" : "mic";
   const Ctor = recognitionConstructor();
   if (!Ctor) {
@@ -113,6 +120,7 @@ export function openSpeechListener(handlers: {
   let closed = false;
   let restartTimer = 0;
   let startFailures = 0;
+  let networkFailures = 0;
   let noticed = false;
 
   const startRecognition = () => {
@@ -129,7 +137,7 @@ export function openSpeechListener(handlers: {
   const close = () => {
     if (closed) return;
     closed = true;
-    track?.removeEventListener("ended", onTrackEnded);
+    endsWith?.removeEventListener("ended", onTrackEnded);
     window.clearTimeout(restartTimer);
     recognition.onstart = null;
     recognition.onresult = null;
@@ -164,7 +172,7 @@ export function openSpeechListener(handlers: {
         }
         scheduleRestart();
       }
-    }, RESTART_MS);
+    }, Math.min(RESTART_MS * 2 ** networkFailures, MAX_RESTART_MS));
   };
 
   recognition.onstart = () => {
@@ -177,6 +185,7 @@ export function openSpeechListener(handlers: {
       const result = event.results[i];
       const phrase = result?.[0]?.transcript?.trim() ?? "";
       if (!phrase) continue;
+      networkFailures = 0;
       handlers.onPhrase(phrase, Boolean(result?.isFinal));
     }
   };
@@ -189,6 +198,7 @@ export function openSpeechListener(handlers: {
       handlers.onError(stop);
       return;
     }
+    if (event.error === "network") networkFailures += 1;
     const notice = speechRetryNotice(event.error, source);
     if (notice && !noticed) {
       noticed = true;
@@ -211,7 +221,7 @@ export function openSpeechListener(handlers: {
     }
   };
   if (track) {
-    track.addEventListener("ended", onTrackEnded);
+    endsWith?.addEventListener("ended", onTrackEnded);
     begin();
   } else {
     void releaseMic().then(begin);
