@@ -22,7 +22,7 @@ Work one direction at a time, from the top of its tree down.
 
 ### Map
 
-The big features in each direction. A box builds on the one to its left. Green ✓ is built, yellow ➜ is next or proposed next, and grey is later. Press a box to open its section in a new tab, and **↑ Map** in a section to come back. The full trees are below.
+The big features in each direction. A box builds on the one to its left. Green ✓ is built, yellow ➜ is next or proposed next, and grey is later. Press a box to open its section, and **↑ Map** in a section to come back. The full trees are below.
 
 ```mermaid
 flowchart LR
@@ -58,36 +58,36 @@ flowchart LR
   P5 --> P6["Rooms, 2–4 players"]:::later
   P5 --> P7["Saved packs"]:::later
 
-  click A href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line" _blank
-  click A1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line" _blank
-  click A2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#211-line-notes" _blank
-  click A3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#215-shared-notes" _blank
-  click A4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line" _blank
-  click A5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line" _blank
-  click A6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line" _blank
-  click A7 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line" _blank
-  click A8 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line" _blank
-  click A9 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#213-line-corrections" _blank
-  click D href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit" _blank
-  click D1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit" _blank
-  click D2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit" _blank
-  click D3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#next" _blank
-  click D4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#214-streak-presence" _blank
-  click D5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#212-home-widget" _blank
-  click D6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#212-home-widget" _blank
-  click W href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together" _blank
-  click W1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#210-watch" _blank
-  click W2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#210-watch" _blank
-  click W3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together" _blank
-  click W4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together" _blank
-  click P href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together" _blank
-  click P1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together" _blank
-  click P2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together" _blank
-  click P3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together" _blank
-  click P4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together" _blank
-  click P5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together" _blank
-  click P6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#rooms-phase-2" _blank
-  click P7 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#curated--saved-mini-game-packs" _blank
+  click A href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#211-line-notes"
+  click A3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#215-shared-notes"
+  click A4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A7 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A8 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#annotate-the-line"
+  click A9 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#213-line-corrections"
+  click D href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit"
+  click D1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit"
+  click D2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#daily-habit"
+  click D3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#next"
+  click D4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#214-streak-presence"
+  click D5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#212-home-widget"
+  click D6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#212-home-widget"
+  click W href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together"
+  click W1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#210-watch"
+  click W2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#210-watch"
+  click W3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together"
+  click W4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#watch-together"
+  click P href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P1 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P2 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P3 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P4 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P5 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#play-together"
+  click P6 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#rooms-phase-2"
+  click P7 href "https://github.com/CLocs/textline-nextline/blob/main/docs/ROADMAP.md#curated--saved-mini-game-packs"
 
   classDef dir fill:#1F4E8C,stroke:#1F4E8C,color:#FFFFFF
   classDef done fill:#CDEFD6,stroke:#2E8B57,color:#12351F
