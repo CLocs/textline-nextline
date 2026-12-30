@@ -49,13 +49,19 @@ A filter hit is only the lines whose own words match. Previous lines are never s
 
 In Curate. Tap Sync. The mic stays on. The first matching line is a rough start: the list jumps there and the clock runs from the moment that phrase was heard. The live line sits at the bottom of the list, so the lines just said stay on screen. Scrolling the list parks it there, and the highlight keeps moving. Current line, at the top and the bottom of the list, jumps back and follows again. A clean line locks as soon as it is said, and the clock moves to the end of that cue so the next line is the one on screen. If the speech runs on before the first lock, every 5 seconds the words already heard are checked again, against lines long enough to be a place in the movie. That stretch starts at 5 seconds and grows until one of those lines is close. The clock starts from when those words were heard, so a late lock catches up. While Sync is still searching, the words it hears stay on screen. After a lock, that line hides. The mic keeps listening. Every 5 seconds the words just heard are matched again, against lines a little behind the clock and a little ahead of it, and a hit pulls the highlight back onto the picture. Not this drops the rough start and keeps listening. Stop holds the list. Tap Sync again after a pause, a seek, or a bad lock. The movie file is not required. The transcript timings are the clock.
 
-### Listen to this PC
+### Which sound Sync hears
 
-For headphones, or a player outside the browser such as Plex. **Listen to this PC**, beside Sync, matches lines from the sound the PC is playing, and the mic stays off. Chrome opens its share picker: choose **Entire screen** and turn on the system audio switch. Everything after that is the same as Sync, except that a pause or a seek is **Not this**, which searches the whole movie again without a second trip through the picker. Stop, or Chrome's own Stop sharing, ends the share.
+One **Sync** button, two sources: the sound this PC is playing, or the mic. The PC is for headphones and for players outside the browser such as Plex, and the mic stays off. Sync works out the source in this order:
 
-While it follows, the status says which source is on, the PC or the mic, and for the PC it shows the last words heard. **Start here** uses the mic unless the PC is already shared. Tapping **Listen to this PC** while following on the mic swaps the source and keeps your place.
+1. Windows' default output is named as headphones: the PC. The mic could not hear the movie. Browsers hide device names until the site has been allowed the mic once.
+2. The source used last time in this browser.
+3. Otherwise it asks where the movie is playing, with this PC as the default. It also asks when the PC was tried and nothing usable was shared.
 
-It needs desktop Chrome or Edge 135 or later, and the button is hidden elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts`.
+For the PC, Chrome opens its share picker every time: choose **Entire screen** with system audio. A pause or a seek is **Not this**, which searches the whole movie again without a second trip through the picker. Stop, or Chrome's own Stop sharing, ends the share.
+
+While it runs, the status names the source, and for the PC it shows the last words heard. The button beside Stop changes the source and keeps your place. **Start here** picks a source the same way but never asks: when it cannot tell, it uses the mic.
+
+It needs desktop Chrome or Edge 135 or later, and Sync is mic only elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts` and `syncSource.ts`.
 
 ## Notes
 

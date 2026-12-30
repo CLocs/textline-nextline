@@ -7,6 +7,7 @@ import {
 } from "../src/lib/watch/followClock.js";
 import { createHeardLog } from "../src/lib/watch/heardLog.js";
 import { getLineNotesForTitle, saveLineNote } from "../src/lib/watch/lineNotes.js";
+import { onHeadphones, pickSyncSource } from "../src/lib/watch/syncSource.js";
 import { pcAudioBrowser, pcAudioQuietHint } from "../src/lib/watch/pcAudio.js";
 import { openSpeechListener, speechRetryNotice, speechStopReason } from "../src/lib/watch/speechListener.js";
 import { matchHeardWindow, matchSpokenLine, type HeardToken, type SpokenLine } from "../src/lib/watch/spokenMatch.js";
@@ -219,6 +220,25 @@ describe("listening to the PC", () => {
     expect(starts).toHaveLength(2);
     vi.unstubAllGlobals();
     vi.useRealTimers();
+  });
+});
+
+describe("choosing what Sync hears", () => {
+  const output = (label: string, deviceId = "default") => ({ kind: "audiooutput" as const, deviceId, label });
+
+  it("knows headphones by the name of the default output", () => {
+    expect(onHeadphones([output("Default - Headphones (WH-1000XM4)")])).toBe(true);
+    expect(onHeadphones([output("Default - Headset Earphone (Jabra)")])).toBe(true);
+    expect(onHeadphones([output("Default - Speakers (Realtek Audio)"), output("Headphones", "abc")])).toBe(false);
+    expect(onHeadphones([output("")])).toBe(false);
+    expect(onHeadphones([])).toBe(false);
+  });
+
+  it("lets headphones win, then the last choice, then asks", () => {
+    expect(pickSyncSource(true, "mic")).toBe("pc");
+    expect(pickSyncSource(false, "mic")).toBe("mic");
+    expect(pickSyncSource(false, "pc")).toBe("pc");
+    expect(pickSyncSource(false, null)).toBeNull();
   });
 });
 
