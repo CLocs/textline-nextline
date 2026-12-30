@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { filmsFromTmdbPayload, requestFilm, searchTmdbMovies } from "../api/src/titleRequests.js";
+import {
+  filmsFromTmdbPayload,
+  nearMissQueries,
+  requestFilm,
+  searchTmdbMovies,
+} from "../api/src/titleRequests.js";
 import { findCatalogMovie } from "../src/lib/content/titleRequests.js";
 import type { CatalogEntry } from "../src/types/content.js";
 
@@ -47,6 +52,39 @@ describe("tmdb search payload", () => {
   it("refuses to search without an API key", async () => {
     const result = await searchTmdbMovies(undefined, "inception", fetch);
     expect(result).toEqual({ error: "Movie search is not configured", status: 503 });
+  });
+
+  it("retries a one-letter miss so furiousa can find Furiosa", async () => {
+    expect(nearMissQueries("furiousa")).toContain("furiosa");
+    const fetchImpl: typeof fetch = async (input) => {
+      const url = new URL(String(input));
+      const query = url.searchParams.get("query") ?? "";
+      const results =
+        query === "furiosa"
+          ? [{ id: 786892, title: "Furiosa: A Mad Max Saga", release_date: "2024-05-24" }]
+          : [];
+      return new Response(JSON.stringify({ results }), { status: 200 });
+    };
+    await expect(searchTmdbMovies("test-key", "furiousa", fetchImpl)).resolves.toEqual([
+      { tmdbId: 786892, title: "Furiosa: A Mad Max Saga", year: 2024 },
+    ]);
+  });
+
+  it("does not retry near misses when the first search already found films", async () => {
+    let calls = 0;
+    const fetchImpl: typeof fetch = async () => {
+      calls += 1;
+      return new Response(
+        JSON.stringify({
+          results: [{ id: 27205, title: "Inception", release_date: "2010-07-16" }],
+        }),
+        { status: 200 },
+      );
+    };
+    await expect(searchTmdbMovies("test-key", "inception", fetchImpl)).resolves.toEqual([
+      { tmdbId: 27205, title: "Inception", year: 2010 },
+    ]);
+    expect(calls).toBe(1);
   });
 });
 

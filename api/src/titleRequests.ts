@@ -39,18 +39,37 @@ function filmFromTmdb(row: TmdbMovie): RequestableFilm | null {
   return { tmdbId, title, year };
 }
 
-export async function searchTmdbMovies(
-  apiKey: string | undefined,
-  query: string,
-  fetchImpl: typeof fetch = fetch,
-): Promise<RequestableFilm[] | { error: string; status: number }> {
+/** TMDB movie search is exact. One extra or swapped letter, as in "furiousa", returns nothing. */
+export function nearMissQueries(query: string): string[] {
   const q = query.trim();
-  if (q.length < 2 || q.length > 80) return { error: "Enter at least 2 characters", status: 400 };
-  const key = apiKey?.trim();
-  if (!key) return { error: "Movie search is not configured", status: 503 };
+  if (q.length < 5) return [];
+  const seen = new Set<string>([q.toLowerCase()]);
+  const out: string[] = [];
+  const add = (value: string) => {
+    const next = value.replace(/\s+/g, " ").trim();
+    if (next.length < 2) return;
+    const key = next.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(next);
+  };
+  for (let i = 0; i < q.length; i += 1) {
+    add(q.slice(0, i) + q.slice(i + 1));
+  }
+  for (let i = 0; i < q.length - 1; i += 1) {
+    add(`${q.slice(0, i)}${q[i + 1]}${q[i]}${q.slice(i + 2)}`);
+  }
+  return out;
+}
+
+async function searchTmdbOnce(
+  apiKey: string,
+  query: string,
+  fetchImpl: typeof fetch,
+): Promise<RequestableFilm[] | { error: string; status: number }> {
   const url = new URL("https://api.themoviedb.org/3/search/movie");
-  url.searchParams.set("api_key", key);
-  url.searchParams.set("query", q);
+  url.searchParams.set("api_key", apiKey);
+  url.searchParams.set("query", query);
   url.searchParams.set("include_adult", "false");
   let response: Response;
   try {
@@ -61,6 +80,25 @@ export async function searchTmdbMovies(
   if (!response.ok) return { error: "Movie search is unavailable", status: 502 };
   const payload = (await response.json().catch(() => null)) as unknown;
   return filmsFromTmdbPayload(payload);
+}
+
+export async function searchTmdbMovies(
+  apiKey: string | undefined,
+  query: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<RequestableFilm[] | { error: string; status: number }> {
+  const q = query.trim();
+  if (q.length < 2 || q.length > 80) return { error: "Enter at least 2 characters", status: 400 };
+  const key = apiKey?.trim();
+  if (!key) return { error: "Movie search is not configured", status: 503 };
+  const first = await searchTmdbOnce(key, q, fetchImpl);
+  if ("error" in first || first.length > 0) return first;
+  for (const variant of nearMissQueries(q)) {
+    const next = await searchTmdbOnce(key, variant, fetchImpl);
+    if ("error" in next) continue;
+    if (next.length > 0) return next;
+  }
+  return first;
 }
 
 export async function rememberFilms(db: D1Database, films: RequestableFilm[]): Promise<void> {
