@@ -148,6 +148,8 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
   const pcRequestRef = useRef(0);
   /** The source question is open. `problem` says why the PC did not work, if it was tried. */
   const [askSource, setAskSource] = useState<{ problem: string | null } | null>(null);
+  /** The hint on screen is a speech error. */
+  const speechNoticeRef = useRef(false);
   const hintTimerRef = useRef(0);
   const heardPreviewRef = useRef("");
   const lastFinalRef = useRef("");
@@ -204,6 +206,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     setBrowseLine(null);
     setEditingLine(null);
     skipSpokenRef.current = null;
+    setAskSource(null);
     closeAudio();
   }, [entry.id]);
 
@@ -458,7 +461,8 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     hintTimerRef.current = window.setTimeout(() => {
       if (heardPreviewRef.current) return;
       const pc = pcAudioRef.current;
-      setSyncHint(pc ? pcAudioQuietHint(pc.heardSound()) : QUIET_HINT);
+      // A speech error says more than the quiet hint, so it stays up.
+      if (!speechNoticeRef.current) setSyncHint(pc ? pcAudioQuietHint(pc.heardSound()) : QUIET_HINT);
       // The PC hint changes once the movie starts playing.
       if (pc) scheduleQuietHint();
     }, QUIET_HINT_MS);
@@ -548,10 +552,13 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
       return;
     }
     const track = pcAudioRef.current?.track;
+    speechNoticeRef.current = false;
     setSyncSource(track ? "pc" : "mic");
     listenRef.current = openSpeechListener({
       track,
+      endsWith: pcAudioRef.current?.shared,
       onPhrase: (phrase, isFinal) => {
+        speechNoticeRef.current = false;
         heardPreviewRef.current = phrase;
         setHeardPreview(phrase);
         if (phrase) setSyncHint(null);
@@ -571,7 +578,10 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
         if (!match) return;
         lockHeardLine(match.lineIndex, at, true);
       },
-      onNotice: (message) => setSyncHint(message),
+      onNotice: (message) => {
+        speechNoticeRef.current = true;
+        setSyncHint(message);
+      },
       onError: (message) => {
         stopListening();
         setSyncHint(null);
@@ -874,6 +884,11 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
   pinnedLineRef.current = pinnedLine;
   const onHotkeyRef = useRef<(event: KeyboardEvent) => void>(() => {});
   onHotkeyRef.current = (event: KeyboardEvent) => {
+    // The source question is over the list, so list keys wait. Enter and Tab stay with its buttons.
+    if (askSource) {
+      if (event.key === "Escape") setAskSource(null);
+      return;
+    }
     const noteFocused = isCurateNoteField(event.target);
     const action = curateHotkeyAction({
       key: event.key,

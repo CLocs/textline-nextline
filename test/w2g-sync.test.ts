@@ -178,6 +178,7 @@ describe("listening to the PC", () => {
   it("is offered only where speech can come from a track, so the mic is never opened instead", () => {
     expect(pcAudioBrowser(chrome(135))).toBe(true);
     expect(pcAudioBrowser(chrome(134))).toBe(false);
+    expect(pcAudioBrowser(`${chrome(150)} Edg/150.0.0.0`)).toBe(false);
     expect(pcAudioBrowser(chrome(150, " Mobile"))).toBe(false);
     expect(pcAudioBrowser("Mozilla/5.0 (Windows NT 10.0; rv:140.0) Gecko/20100101 Firefox/140.0")).toBe(false);
   });
@@ -209,12 +210,13 @@ describe("listening to the PC", () => {
     }
     vi.stubGlobal("window", { SpeechRecognition: FakeRecognition, setTimeout, clearTimeout });
     const track = new EventTarget() as MediaStreamTrack;
+    const shared = new EventTarget() as MediaStreamTrack;
     const errors: string[] = [];
-    openSpeechListener({ track, onPhrase() {}, onError: (message) => errors.push(message) });
+    openSpeechListener({ track, endsWith: shared, onPhrase() {}, onError: (message) => errors.push(message) });
     live!.onend?.();
     vi.advanceTimersByTime(1000);
     expect(starts).toEqual([track, track]);
-    track.dispatchEvent(new Event("ended"));
+    shared.dispatchEvent(new Event("ended"));
     vi.advanceTimersByTime(1000);
     expect(errors).toEqual(["Sharing stopped, so Sync stopped too."]);
     expect(starts).toHaveLength(2);

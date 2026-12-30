@@ -61,7 +61,7 @@ For the PC, Chrome opens its share picker every time: choose **Entire screen** w
 
 While it runs, the status names the source, and for the PC it shows the last words heard. The button beside Stop changes the source and keeps your place. **Start here** picks a source the same way but never asks: when it cannot tell, it uses the mic.
 
-It needs desktop Chrome or Edge 135 or later, and Sync is mic only elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts` and `syncSource.ts`.
+The PC's sound is turned into 16 kHz mono first, the format Chrome sends from the mic. It needs desktop Chrome 135 or later, and Sync is mic only elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts` and `syncSource.ts`.
 
 ## Notes
 

@@ -3,7 +3,10 @@
  * and on a player outside the browser. The picture comes with the share and is never read.
  */
 export type PcAudio = {
+  /** What to recognize. */
   track: MediaStreamTrack;
+  /** What Chrome shared. It ends when they stop sharing, and `track` does not. */
+  shared: MediaStreamTrack;
   /** True once any sound has come through. Null when the level cannot be read. */
   heardSound: () => boolean | null;
   close: () => void;
@@ -16,9 +19,11 @@ const FIRST_CHROME = 135;
 /** Byte samples rest at 128. Anything past this distance is sound, not rounding. */
 const SOUND_FLOOR = 2;
 const LEVEL_EVERY_MS = 200;
+const SPEECH_RATE = 16_000;
 
 export function pcAudioBrowser(userAgent: string): boolean {
-  if (/Android|Mobile/i.test(userAgent)) return false;
+  // Edge accepts a track, but others report its captions come back nearly empty.
+  if (/Android|Mobile|Edg\//i.test(userAgent)) return false;
   const version = /\bChrom(?:e|ium)\/(\d+)/.exec(userAgent)?.[1];
   return version !== undefined && Number(version) >= FIRST_CHROME;
 }
@@ -43,29 +48,37 @@ export function pcAudioQuietHint(heardSound: boolean | null): string {
   return "No words yet. It catches on at the next clear line.";
 }
 
-function watchLevel(track: MediaStreamTrack): { heardSound: () => boolean | null; close: () => void } {
-  try {
-    const context = new AudioContext();
-    const analyser = context.createAnalyser();
-    context.createMediaStreamSource(new MediaStream([track])).connect(analyser);
-    const samples = new Uint8Array(analyser.fftSize);
-    let heard = false;
-    const timer = window.setInterval(() => {
-      analyser.getByteTimeDomainData(samples);
-      if (!samples.some((sample) => Math.abs(sample - 128) > SOUND_FLOOR)) return;
-      heard = true;
+type SpeechFeed = { track: MediaStreamTrack; heardSound: () => boolean | null; close: () => void };
+
+/**
+ * Chrome sends mic speech to its service as 16 kHz mono, but passes a shared track on at its
+ * own rate, 48 kHz. This gives the service the format it gets from the mic.
+ */
+async function speechFeed(shared: MediaStreamTrack): Promise<SpeechFeed> {
+  const context = new AudioContext({ sampleRate: SPEECH_RATE });
+  const analyser = context.createAnalyser();
+  const output = new MediaStreamAudioDestinationNode(context, {
+    channelCount: 1,
+    channelCountMode: "explicit",
+  });
+  context.createMediaStreamSource(new MediaStream([shared])).connect(analyser).connect(output);
+  await context.resume();
+  const samples = new Uint8Array(analyser.fftSize);
+  let heard = false;
+  const timer = window.setInterval(() => {
+    analyser.getByteTimeDomainData(samples);
+    if (!samples.some((sample) => Math.abs(sample - 128) > SOUND_FLOOR)) return;
+    heard = true;
+    window.clearInterval(timer);
+  }, LEVEL_EVERY_MS);
+  return {
+    track: output.stream.getAudioTracks()[0]!,
+    heardSound: () => (heard ? true : context.state === "running" ? false : null),
+    close: () => {
       window.clearInterval(timer);
-    }, LEVEL_EVERY_MS);
-    return {
-      heardSound: () => (heard ? true : context.state === "running" ? false : null),
-      close: () => {
-        window.clearInterval(timer);
-        void context.close();
-      },
-    };
-  } catch {
-    return { heardSound: () => null, close() {} };
-  }
+      void context.close();
+    },
+  };
 }
 
 /** Opens Chrome's share picker. Must be called straight from a click. */
@@ -92,19 +105,26 @@ export async function capturePcAudio(): Promise<PcAudioResult> {
   const stopStream = () => {
     for (const item of stream.getTracks()) item.stop();
   };
-  const track = stream.getAudioTracks()[0];
-  if (!track) {
+  const shared = stream.getAudioTracks()[0];
+  if (!shared) {
     stopStream();
     return { ok: false, message: PC_AUDIO_MISSING };
   }
-  const level = watchLevel(track);
+  let feed: SpeechFeed;
+  try {
+    feed = await speechFeed(shared);
+  } catch {
+    stopStream();
+    return { ok: false, message: pcAudioFailure("") };
+  }
   return {
     ok: true,
     audio: {
-      track,
-      heardSound: level.heardSound,
+      track: feed.track,
+      shared,
+      heardSound: feed.heardSound,
       close: () => {
-        level.close();
+        feed.close();
         stopStream();
       },
     },
