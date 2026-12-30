@@ -605,7 +605,26 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
       setSyncMessage(result.message);
       return;
     }
+    if (syncPhaseRef.current.kind === "tracking") {
+      switchToPc(result.audio);
+      return;
+    }
     beginListening(result.audio);
+  }
+
+  /** Swaps the mic for the PC while the clock keeps running, so they stay on their line. */
+  function switchToPc(pcAudio: PcAudio) {
+    stopListening();
+    pcAudioRef.current = pcAudio;
+    setSyncHint(null);
+    setHeardPreview("");
+    heardPreviewRef.current = "";
+    lastFinalRef.current = "";
+    heardLogRef.current.clear();
+    reviewWindowRef.current = TRACK_REVIEW_START_MS;
+    scheduleQuietHint();
+    scheduleReview();
+    openListener();
   }
 
   function beginListening(pcAudio: PcAudio | null = null) {
@@ -972,7 +991,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
         >
           {syncPhase.kind === "listening" || syncPhase.kind === "tracking" ? "Stop" : "Sync"}
         </button>
-        {canHearPc && syncPhase.kind !== "listening" && syncPhase.kind !== "tracking" ? (
+        {canHearPc && !((syncPhase.kind === "listening" || syncPhase.kind === "tracking") && syncSource === "pc") ? (
           <button
             type="button"
             className="button ghost"
@@ -984,10 +1003,10 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
         ) : null}
         {syncPhase.kind === "listening" ? (
           <p className="muted curate-sync-status" role="status">
-            {heardPreview ? `Hearing “${heardPreview}”` : syncSource === "pc" ? "Listening to this PC…" : "Listening for a line…"}
+            {heardPreview ? `Hearing “${heardPreview}”` : syncSource === "pc" ? "Listening to this PC…" : "Listening through the mic…"}
           </p>
         ) : null}
-        {syncPhase.kind === "listening" && syncHint ? (
+        {(syncPhase.kind === "listening" || (syncPhase.kind === "tracking" && syncSource === "pc")) && syncHint ? (
           <p className="muted curate-sync-hint" role="status">
             {syncHint}
           </p>
@@ -995,15 +1014,21 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
         {syncPhase.kind === "tracking" && highlightLine !== null ? (
           <p className="muted curate-sync-status" role="status">
             Following line {highlightLine + 1}.
-            {followPaused
-              ? " The list stays where you scrolled."
-              : syncSource === "pc"
-                ? " Still listening to this PC. After a pause or a seek, tap Not this."
-                : " The mic stays on for the next line."}
+            {syncSource === "pc"
+              ? heardPreview
+                ? ` Hearing this PC: “${heardPreview}”`
+                : " Listening to this PC."
+              : " Listening through the mic."}
+            {followPaused ? " The list stays where you scrolled." : ""}
           </p>
         ) : null}
         {syncPhase.kind === "tracking" ? (
-          <button type="button" className="button ghost" onClick={rejectLock}>
+          <button
+            type="button"
+            className="button ghost"
+            title="Search the whole movie again. Use it for a wrong line, or after a pause or a seek."
+            onClick={rejectLock}
+          >
             Not this
           </button>
         ) : null}
