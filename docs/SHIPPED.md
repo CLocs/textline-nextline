@@ -531,6 +531,7 @@ Players can ask for a movie we don’t have. Letterboxd connect can do that late
 
 - [x] **One title from Readwise** — highlights into `stars-seed.json`, then a dry-run `content:stars-push`. Command: `content:vault-title`. Do not re-import the SRT after stars exist.
 - [x] **Sync, in Curate** — tap Sync, the first heard line starts the clock, and a finished line hands off to the next cue. Every few seconds the words just heard are matched again, behind the clock and ahead of it, so a drift gets pulled back. Stop holds the list. Tap Sync again after a pause, a seek, or a bad lock.
+- [x] **Listen to this PC** — the same Sync, fed by the sound the PC is playing instead of the mic, for headphones and players such as Plex. How: [W2G.md](W2G.md#listen-to-this-pc).
 
 ---
 

@@ -16,7 +16,8 @@ type Recognition = {
   continuous: boolean;
   interimResults: boolean;
   lang: string;
-  start: () => void;
+  /** Without a track, the browser listens to the microphone. */
+  start: (audioTrack?: MediaStreamTrack) => void;
   stop: () => void;
   abort: () => void;
   onstart: (() => void) | null;
@@ -40,9 +41,15 @@ export function speechRecognitionSupported(): boolean {
   return recognitionConstructor() !== null;
 }
 
+/** What Sync hears: the room through the mic, or the sound this PC is playing. */
+export type SpeechSource = "mic" | "pc";
+
 /** A message only when listening cannot continue. Other errors restart. */
-export function speechStopReason(code: string): string | null {
+export function speechStopReason(code: string, source: SpeechSource = "mic"): string | null {
   if (code === "not-allowed" || code === "service-not-allowed") {
+    if (source === "pc") {
+      return "Chrome refused to recognize this PC’s sound. Allow the microphone for this site, then try again.";
+    }
     return "The mic is blocked. Allow the microphone for this site and tap Sync again.";
   }
   if (code === "language-not-supported" || code === "bad-grammar") {
@@ -52,9 +59,10 @@ export function speechStopReason(code: string): string | null {
 }
 
 /** Shown while Sync keeps listening through a hiccup. */
-export function speechRetryNotice(code: string): string | null {
+export function speechRetryNotice(code: string, source: SpeechSource = "mic"): string | null {
   if (code === "network") return "The speech service dropped. Still listening.";
   if (code === "audio-capture") {
+    if (source === "pc") return "Chrome lost this PC’s sound. Still trying.";
     return "No microphone is available. Choose one with the lock icon in the address bar.";
   }
   return null;
@@ -79,7 +87,8 @@ async function releaseMic(): Promise<void> {
 }
 
 /**
- * Mic stays on until `close` or a permission failure.
+ * Mic stays on until `close` or a permission failure. With a `track`, that sound is
+ * recognized and the mic is never opened. The caller owns the track and stops it.
  * Chrome ends a session on its own; that session is started again.
  * Final phrases are match attempts. Interim text is only for the "hearing" line.
  */
@@ -87,7 +96,10 @@ export function openSpeechListener(handlers: {
   onPhrase: (phrase: string, isFinal: boolean) => void;
   onError: (message: string) => void;
   onNotice?: (message: string) => void;
+  track?: MediaStreamTrack;
 }): SpeechListener {
+  const { track } = handlers;
+  const source: SpeechSource = track ? "pc" : "mic";
   const Ctor = recognitionConstructor();
   if (!Ctor) {
     handlers.onError("This browser has no speech recognition. Open this page in Chrome.");
@@ -103,9 +115,21 @@ export function openSpeechListener(handlers: {
   let startFailures = 0;
   let noticed = false;
 
+  const startRecognition = () => {
+    if (track) recognition.start(track);
+    else recognition.start();
+  };
+
+  const onTrackEnded = () => {
+    if (closed) return;
+    close();
+    handlers.onError("Sharing stopped, so Sync stopped too.");
+  };
+
   const close = () => {
     if (closed) return;
     closed = true;
+    track?.removeEventListener("ended", onTrackEnded);
     window.clearTimeout(restartTimer);
     recognition.onstart = null;
     recognition.onresult = null;
@@ -128,7 +152,7 @@ export function openSpeechListener(handlers: {
     restartTimer = window.setTimeout(() => {
       if (closed) return;
       try {
-        recognition.start();
+        startRecognition();
       } catch (err) {
         const name = err instanceof DOMException ? err.name : "";
         if (name === "InvalidStateError") return;
@@ -159,13 +183,13 @@ export function openSpeechListener(handlers: {
 
   recognition.onerror = (event) => {
     if (closed) return;
-    const stop = speechStopReason(event.error);
+    const stop = speechStopReason(event.error, source);
     if (stop) {
       close();
       handlers.onError(stop);
       return;
     }
-    const notice = speechRetryNotice(event.error);
+    const notice = speechRetryNotice(event.error, source);
     if (notice && !noticed) {
       noticed = true;
       handlers.onNotice?.(notice);
@@ -178,14 +202,20 @@ export function openSpeechListener(handlers: {
     scheduleRestart();
   };
 
-  void releaseMic().then(() => {
+  const begin = () => {
     if (closed) return;
     try {
-      recognition.start();
+      startRecognition();
     } catch {
       scheduleRestart();
     }
-  });
+  };
+  if (track) {
+    track.addEventListener("ended", onTrackEnded);
+    begin();
+  } else {
+    void releaseMic().then(begin);
+  }
 
   return { close };
 }

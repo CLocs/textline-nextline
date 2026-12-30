@@ -49,6 +49,12 @@ A filter hit is only the lines whose own words match. Previous lines are never s
 
 In Curate. Tap Sync. The mic stays on. The first matching line is a rough start: the list jumps there and the clock runs from the moment that phrase was heard. The live line sits at the bottom of the list, so the lines just said stay on screen. Scrolling the list parks it there, and the highlight keeps moving. Current line, at the top and the bottom of the list, jumps back and follows again. A clean line locks as soon as it is said, and the clock moves to the end of that cue so the next line is the one on screen. If the speech runs on before the first lock, every 5 seconds the words already heard are checked again, against lines long enough to be a place in the movie. That stretch starts at 5 seconds and grows until one of those lines is close. The clock starts from when those words were heard, so a late lock catches up. While Sync is still searching, the words it hears stay on screen. After a lock, that line hides. The mic keeps listening. Every 5 seconds the words just heard are matched again, against lines a little behind the clock and a little ahead of it, and a hit pulls the highlight back onto the picture. Not this drops the rough start and keeps listening. Stop holds the list. Tap Sync again after a pause, a seek, or a bad lock. The movie file is not required. The transcript timings are the clock.
 
+### Listen to this PC
+
+For headphones, or a player outside the browser such as Plex. **Listen to this PC**, beside Sync, matches lines from the sound the PC is playing, and the mic stays off. Chrome opens its share picker: choose **Entire screen** and turn on the system audio switch. Everything after that is the same as Sync, except that a pause or a seek is **Not this**, which searches the whole movie again without a second trip through the picker. Stop, or Chrome's own Stop sharing, ends the share.
+
+It needs desktop Chrome or Edge 135 or later, and the button is hidden elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts`.
+
 ## Notes
 
 A line note is the room on one quote: a joke, a life story, another movie. Quote parallels stay analogy packs, a curated tie between lines. Friends are a later link for a person. The words can be stored before anyone is linked.

@@ -7,7 +7,8 @@ import {
 } from "../src/lib/watch/followClock.js";
 import { createHeardLog } from "../src/lib/watch/heardLog.js";
 import { getLineNotesForTitle, saveLineNote } from "../src/lib/watch/lineNotes.js";
-import { speechRetryNotice, speechStopReason } from "../src/lib/watch/speechListener.js";
+import { pcAudioBrowser, pcAudioQuietHint } from "../src/lib/watch/pcAudio.js";
+import { openSpeechListener, speechRetryNotice, speechStopReason } from "../src/lib/watch/speechListener.js";
 import { matchHeardWindow, matchSpokenLine, type HeardToken, type SpokenLine } from "../src/lib/watch/spokenMatch.js";
 
 const lines: SpokenLine[] = [
@@ -166,6 +167,58 @@ describe("followClock", () => {
     expect(lineAtMovieMs(timed, 4000)).toBe(2);
     expect(lineAtMovieMs(timed, 20_000)).toBe(5);
     expect(lineAtMovieMs([], 20_000)).toBeNull();
+  });
+});
+
+describe("listening to the PC", () => {
+  const chrome = (version: number, extra = "") =>
+    `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${version}.0.0.0${extra} Safari/537.36`;
+
+  it("is offered only where speech can come from a track, so the mic is never opened instead", () => {
+    expect(pcAudioBrowser(chrome(135))).toBe(true);
+    expect(pcAudioBrowser(chrome(134))).toBe(false);
+    expect(pcAudioBrowser(chrome(150, " Mobile"))).toBe(false);
+    expect(pcAudioBrowser("Mozilla/5.0 (Windows NT 10.0; rv:140.0) Gecko/20100101 Firefox/140.0")).toBe(false);
+  });
+
+  it("tells silence apart from sound with no words in it", () => {
+    expect(pcAudioQuietHint(false)).toMatch(/No sound/);
+    expect(pcAudioQuietHint(true)).toMatch(/No words/);
+    expect(pcAudioQuietHint(null)).toMatch(/No words/);
+  });
+
+  it("does not blame the mic for a lost share", () => {
+    expect(speechRetryNotice("audio-capture", "pc")).not.toMatch(/microphone/);
+  });
+
+  it("recognizes the track, on every restart, and stops when sharing stops", () => {
+    vi.useFakeTimers();
+    const starts: unknown[] = [];
+    let live: { onend: (() => void) | null } | null = null;
+    class FakeRecognition {
+      onend: (() => void) | null = null;
+      constructor() {
+        live = this;
+      }
+      start(track?: unknown) {
+        starts.push(track);
+      }
+      stop() {}
+      abort() {}
+    }
+    vi.stubGlobal("window", { SpeechRecognition: FakeRecognition, setTimeout, clearTimeout });
+    const track = new EventTarget() as MediaStreamTrack;
+    const errors: string[] = [];
+    openSpeechListener({ track, onPhrase() {}, onError: (message) => errors.push(message) });
+    live!.onend?.();
+    vi.advanceTimersByTime(1000);
+    expect(starts).toEqual([track, track]);
+    track.dispatchEvent(new Event("ended"));
+    vi.advanceTimersByTime(1000);
+    expect(errors).toEqual(["Sharing stopped, so Sync stopped too."]);
+    expect(starts).toHaveLength(2);
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
   });
 });
 
