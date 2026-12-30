@@ -55,7 +55,7 @@ For headphones, or a player outside the browser such as Plex. **Listen to this P
 
 While it follows, the status says which source is on, the PC or the mic, and for the PC it shows the last words heard. **Start here** uses the mic unless the PC is already shared. Tapping **Listen to this PC** while following on the mic swaps the source and keeps your place.
 
-It needs desktop Chrome or Edge 135 or later, and the button is hidden elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts`.
+The PC's sound is turned into 16 kHz mono first, the format Chrome sends from the mic. It needs desktop Chrome 135 or later, and the button is hidden elsewhere. Every sound on the PC is heard, so another video or a call can confuse it. The picture that comes with the share is never read. The sound goes to the browser's speech service, as the mic does. Code: `src/lib/watch/pcAudio.ts`.
 
 ## Notes
 

@@ -145,6 +145,8 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
   const pcAudioRef = useRef<PcAudio | null>(null);
   /** Counts share requests, so a picker answered after they moved on is dropped. */
   const pcRequestRef = useRef(0);
+  /** The hint on screen is a speech error. */
+  const speechNoticeRef = useRef(false);
   const hintTimerRef = useRef(0);
   const heardPreviewRef = useRef("");
   const lastFinalRef = useRef("");
@@ -455,7 +457,8 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     hintTimerRef.current = window.setTimeout(() => {
       if (heardPreviewRef.current) return;
       const pc = pcAudioRef.current;
-      setSyncHint(pc ? pcAudioQuietHint(pc.heardSound()) : QUIET_HINT);
+      // A speech error says more than the quiet hint, so it stays up.
+      if (!speechNoticeRef.current) setSyncHint(pc ? pcAudioQuietHint(pc.heardSound()) : QUIET_HINT);
       // The PC hint changes once the movie starts playing.
       if (pc) scheduleQuietHint();
     }, QUIET_HINT_MS);
@@ -545,10 +548,13 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
       return;
     }
     const track = pcAudioRef.current?.track;
+    speechNoticeRef.current = false;
     setSyncSource(track ? "pc" : "mic");
     listenRef.current = openSpeechListener({
       track,
+      endsWith: pcAudioRef.current?.shared,
       onPhrase: (phrase, isFinal) => {
+        speechNoticeRef.current = false;
         heardPreviewRef.current = phrase;
         setHeardPreview(phrase);
         if (phrase) setSyncHint(null);
@@ -568,7 +574,10 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
         if (!match) return;
         lockHeardLine(match.lineIndex, at, true);
       },
-      onNotice: (message) => setSyncHint(message),
+      onNotice: (message) => {
+        speechNoticeRef.current = true;
+        setSyncHint(message);
+      },
       onError: (message) => {
         stopListening();
         setSyncHint(null);
