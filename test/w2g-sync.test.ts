@@ -193,6 +193,46 @@ describe("listening to the PC", () => {
     expect(speechRetryNotice("audio-capture", "pc")).not.toMatch(/microphone/);
   });
 
+  it("mentions the speech service only after three drops in a row", () => {
+    vi.useFakeTimers();
+    let live: Record<string, ((event?: unknown) => void) | null> = {};
+    class FakeRecognition {
+      constructor() {
+        live = this as unknown as typeof live;
+      }
+      start() {}
+      stop() {}
+      abort() {}
+    }
+    vi.stubGlobal("window", { SpeechRecognition: FakeRecognition, setTimeout, clearTimeout });
+    const notices: string[] = [];
+    const listener = openSpeechListener({
+      track: new EventTarget() as MediaStreamTrack,
+      onPhrase() {},
+      onError() {},
+      onNotice: (message) => notices.push(message),
+    });
+    const drop = () => live.onerror?.({ error: "network" });
+    const hear = () => live.onresult?.({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: "hello" } }] });
+    drop();
+    drop();
+    hear();
+    drop();
+    drop();
+    expect(notices).toHaveLength(0);
+    drop();
+    drop();
+    expect(notices).toHaveLength(1);
+    hear();
+    drop();
+    drop();
+    drop();
+    expect(notices).toHaveLength(2);
+    listener.close();
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
   it("recognizes the track, on every restart, and stops when sharing stops", () => {
     vi.useFakeTimers();
     const starts: unknown[] = [];
