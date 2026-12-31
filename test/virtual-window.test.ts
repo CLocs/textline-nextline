@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   followScrollTop,
   offsetsForSizes,
+  revealBelowScrollTop,
   visibleWindow,
 } from "../src/lib/ui/virtualWindow.js";
 
@@ -37,12 +38,25 @@ describe("visibleWindow", () => {
 });
 
 describe("follow scroll", () => {
-  it("parks the live line on the bottom edge", () => {
-    expect(followScrollTop(1000, 80, 400)).toBe(688);
+  it("centers the live line", () => {
+    expect(followScrollTop(1000, 80, 400, 5000)).toBe(840);
   });
 
   it("stays at the top when the line is still on the first screen", () => {
-    expect(followScrollTop(40, 80, 400)).toBe(0);
+    expect(followScrollTop(40, 80, 400, 5000)).toBe(0);
+  });
+
+  it("goes no further than the end of the list", () => {
+    expect(followScrollTop(4900, 80, 400, 5000)).toBe(4600);
+    expect(followScrollTop(100, 80, 400, 300)).toBe(0);
+  });
+
+  it("shows the top of a line taller than the list", () => {
+    expect(followScrollTop(1000, 500, 400, 5000)).toBe(1000);
+  });
+
+  it("brings a line stepped to from above up to the bottom edge", () => {
+    expect(revealBelowScrollTop(1000, 80, 400)).toBe(688);
   });
 
 });

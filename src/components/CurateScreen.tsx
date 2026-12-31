@@ -27,6 +27,7 @@ import {
 import {
   followScrollTop,
   offsetsForSizes,
+  revealBelowScrollTop,
   VIRTUAL_LIST_GAP,
   visibleWindow,
 } from "../lib/ui/virtualWindow";
@@ -423,7 +424,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     const top = offsets[pos] ?? 0;
     const nextTop = offsets[pos + 1] ?? top;
     const lineHeight = Math.max(0, nextTop - top - VIRTUAL_LIST_GAP);
-    const next = followScrollTop(top, lineHeight, el.clientHeight);
+    const next = followScrollTop(top, lineHeight, el.clientHeight, el.scrollHeight);
     if (Math.abs(el.scrollTop - next) <= 1) return;
     ignoreScrollUntilRef.current = performance.now() + 300;
     el.scrollTop = next;
@@ -867,7 +868,7 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
     const lineBottom = top + lineHeight;
     if (top >= viewTop - 1 && lineBottom <= viewBottom + 1) return;
     const next =
-      lineBottom > viewBottom ? followScrollTop(top, lineHeight, el.clientHeight) : Math.max(0, top);
+      lineBottom > viewBottom ? revealBelowScrollTop(top, lineHeight, el.clientHeight) : Math.max(0, top);
     ignoreScrollUntilRef.current = performance.now() + 300;
     el.scrollTop = next;
     setScrollTop(next);
@@ -1212,7 +1213,12 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
             const lineTop = offsets[pos] ?? 0;
             const nextTop = offsets[pos + 1] ?? lineTop;
             const lineHeight = Math.max(0, nextTop - lineTop - VIRTUAL_LIST_GAP);
-            const target = followScrollTop(lineTop, lineHeight, event.currentTarget.clientHeight);
+            const target = followScrollTop(
+              lineTop,
+              lineHeight,
+              event.currentTarget.clientHeight,
+              event.currentTarget.scrollHeight,
+            );
             if (Math.abs(top - target) <= 2) return;
             followHoldRef.current = true;
             setFollowPaused(true);
