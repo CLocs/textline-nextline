@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T09:12:54.320Z",
+  "updatedAt": "2026-12-31T10:26:30.154Z",
   "titles": [
     {
       "id": "american-gangster-2007",
@@ -4252,6 +4252,16 @@
       "importedAt": "2026-09-13T03:32:08.052Z",
       "meta": {
         "year": 2008
+      }
+    },
+    {
+      "id": "rrr-2022",
+      "title": "RRR (2022)",
+      "lineCount": 1179,
+      "sourceFilename": "RRR.2022.eng.srt",
+      "importedAt": "2026-12-31T10:26:30.149Z",
+      "meta": {
+        "year": 2022
       }
     },
     {
