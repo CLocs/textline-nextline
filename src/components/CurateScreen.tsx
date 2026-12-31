@@ -78,7 +78,7 @@ const TRACK_REVIEW_MAX_MS = 16_000;
 /** A final that covers this much speech is a stretch, not one cue. */
 const LONG_PHRASE_MS = 4_000;
 const QUIET_HINT =
-  "Still quiet. Chrome’s microphone for this site is the lock icon in the address bar. This page can’t choose it. If this tab is inside the editor, open it in Chrome.";
+  "Still quiet. Check the microphone under the lock icon in the address bar.";
 
 type SyncPhase =
   | { kind: "idle" }
@@ -279,6 +279,21 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
   const sizeMapRef = useRef(new Map<number, number>());
   const prevOffsetsRef = useRef<number[] | null>(null);
   const syncing = syncPhase.kind !== "idle";
+  const listening = syncPhase.kind === "listening" || syncPhase.kind === "tracking";
+  const lineLabel = highlightLine === null ? "" : `line ${highlightLine + 1}`;
+  // Two lines of fixed height, whatever they say, so the list below never moves.
+  const syncStatus =
+    syncPhase.kind === "held"
+      ? `Held on ${lineLabel}.`
+      : `${syncPhase.kind === "tracking" ? `Following ${lineLabel}` : "Finding your line"}, ${
+          syncSource === "pc" ? "listening to this PC" : "listening through the mic"
+        }.${followPaused ? " Esc returns to it." : ""}`;
+  const heardDetail =
+    heardPreview && (syncPhase.kind === "listening" || syncSource === "pc") ? `Heard “${heardPreview}”` : "";
+  const syncDetail =
+    syncPhase.kind === "held"
+      ? (syncMessage ?? "Tap Sync after a pause or a seek.")
+      : (syncHint ?? (heardDetail || syncMessage || ""));
   const canHearPc = pcAudioSupported() && speechRecognitionSupported();
   const layoutKey = `${entry.id}:${showPreviousLines ? 1 : 0}:${showStills ? 1 : 0}:${query.trim() ? 1 : 0}`;
   const layoutKeyRef = useRef(layoutKey);
@@ -1038,10 +1053,10 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
       <div className="curate-sync">
         <button
           type="button"
-          className={`button${syncPhase.kind === "listening" || syncPhase.kind === "tracking" ? " is-listening" : " primary"}`}
-          aria-pressed={syncPhase.kind === "listening" || syncPhase.kind === "tracking"}
+          className={`button${listening ? " is-listening" : " primary"}`}
+          aria-pressed={listening}
           onClick={() => {
-            if (syncPhase.kind === "listening" || syncPhase.kind === "tracking") {
+            if (listening) {
               stopListening();
               const next = syncPhase.kind === "tracking" ? { kind: "held" as const } : { kind: "idle" as const };
               if (next.kind === "idle") restorePreviousLines();
@@ -1056,9 +1071,9 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
             void startSync();
           }}
         >
-          {syncPhase.kind === "listening" || syncPhase.kind === "tracking" ? "Stop" : "Sync"}
+          {listening ? "Stop" : "Sync"}
         </button>
-        {canHearPc && (syncPhase.kind === "listening" || syncPhase.kind === "tracking") ? (
+        {canHearPc && listening ? (
           <button
             type="button"
             className="button ghost"
@@ -1067,43 +1082,23 @@ export function CurateScreen({ entry, onBack, onOpenParallel, onOpenNoteLink, fo
             {syncSource === "pc" ? "Use the mic" : "Use this PC’s sound"}
           </button>
         ) : null}
-        {syncPhase.kind === "listening" ? (
-          <p className="muted curate-sync-status" role="status">
-            {heardPreview ? `Hearing “${heardPreview}”` : syncSource === "pc" ? "Listening to this PC…" : "Listening through the mic…"}
-          </p>
-        ) : null}
-        {(syncPhase.kind === "listening" || (syncPhase.kind === "tracking" && syncSource === "pc")) && syncHint ? (
-          <p className="muted curate-sync-hint" role="status">
-            {syncHint}
-          </p>
-        ) : null}
-        {syncPhase.kind === "tracking" && highlightLine !== null ? (
-          <p className="muted curate-sync-status" role="status">
-            Following line {highlightLine + 1}.
-            {syncSource === "pc"
-              ? heardPreview
-                ? ` Hearing this PC: “${heardPreview}”`
-                : " Listening to this PC."
-              : " Listening through the mic."}
-            {followPaused ? " The list stays where you scrolled." : ""}
-          </p>
-        ) : null}
-        {syncPhase.kind === "tracking" ? (
+        {listening ? (
           <button
             type="button"
             className="button ghost"
             title="Search the whole movie again. Use it for a wrong line, or after a pause or a seek."
+            disabled={syncPhase.kind !== "tracking"}
             onClick={rejectLock}
           >
             Not this
           </button>
         ) : null}
-        {syncPhase.kind === "held" && highlightLine !== null ? (
-          <p className="muted curate-sync-status" role="status">
-            Held on line {highlightLine + 1}. Tap Sync after a pause or a seek.
-          </p>
-        ) : null}
-        {syncMessage ? (
+        {syncing ? (
+          <div className="curate-sync-status muted" role="status">
+            <p>{syncStatus}</p>
+            <p title={syncDetail}>{syncDetail}</p>
+          </div>
+        ) : syncMessage ? (
           <p className="share-message" role="status">
             {syncMessage}
           </p>

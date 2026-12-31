@@ -43,7 +43,7 @@ export const PC_AUDIO_MISSING =
 
 export function pcAudioQuietHint(heardSound: boolean | null): string {
   if (heardSound === false) {
-    return "No sound is coming from this PC yet. Check that the movie is playing on the output Windows has as its default.";
+    return "No sound from this PC yet. Is the movie on Windows’ default output?";
   }
   return "No words yet. It catches on at the next clear line.";
 }

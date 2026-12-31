@@ -2537,14 +2537,19 @@ code {
   margin-bottom: 0.85rem;
 }
 
-.curate-sync-status,
-.curate-sync-line,
-.curate-sync-hint {
-  margin: 0;
+/* One line each, always both, so changing text never moves the list. */
+.curate-sync-status {
+  flex: 0 0 100%;
+  min-width: 0;
 }
 
-.curate-sync-hint {
-  flex-basis: 100%;
+.curate-sync-status p {
+  margin: 0;
+  height: 1.5em;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .curate-sync-candidate {
@@ -2883,11 +2888,16 @@ code {
 }
 
 .curate-list-frame {
+  position: relative;
   display: flex;
   flex-direction: column;
 }
 
+/* Over the list's edges, not beside them, so showing it does not move the list. */
 .curate-current-line {
+  position: absolute;
+  left: 0;
+  z-index: 2;
   width: 100%;
   margin: 0;
   padding: 0.4rem 0.75rem;
@@ -2900,13 +2910,13 @@ code {
 }
 
 .curate-current-line.is-top {
+  top: 0;
   border-radius: 10px 10px 0 0;
-  border-bottom: none;
 }
 
 .curate-current-line.is-bottom {
+  bottom: 0;
   border-radius: 0 0 10px 10px;
-  border-top: none;
 }
 
 .curate-current-line:hover {

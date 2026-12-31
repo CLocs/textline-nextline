@@ -61,7 +61,7 @@ export function speechStopReason(code: string, source: SpeechSource = "mic"): st
 /** Shown while Sync keeps listening through a hiccup. */
 export function speechRetryNotice(code: string, source: SpeechSource = "mic"): string | null {
   if (code === "network" && source === "pc") {
-    return "Chrome’s speech service is not taking this PC’s sound (network error). Still trying.";
+    return "Speech service not answering (network error). Still trying.";
   }
   if (code === "network") return "The speech service dropped. Still listening.";
   if (code === "audio-capture") {
@@ -79,6 +79,8 @@ const RESTART_MS = 300;
 /** The longest wait after the service keeps refusing, so it is not asked several times a second. */
 const MAX_RESTART_MS = 5_000;
 const MAX_START_FAILURES = 8;
+/** The service drops now and then and comes straight back. Only a run of drops is worth saying. */
+const NOTICE_AFTER_DROPS = 3;
 
 async function releaseMic(): Promise<void> {
   const media = navigator.mediaDevices;
@@ -186,6 +188,7 @@ export function openSpeechListener(handlers: {
       const phrase = result?.[0]?.transcript?.trim() ?? "";
       if (!phrase) continue;
       networkFailures = 0;
+      noticed = false;
       handlers.onPhrase(phrase, Boolean(result?.isFinal));
     }
   };
@@ -200,7 +203,8 @@ export function openSpeechListener(handlers: {
     }
     if (event.error === "network") networkFailures += 1;
     const notice = speechRetryNotice(event.error, source);
-    if (notice && !noticed) {
+    const passing = event.error === "network" && networkFailures < NOTICE_AFTER_DROPS;
+    if (notice && !noticed && !passing) {
       noticed = true;
       handlers.onNotice?.(notice);
     }
